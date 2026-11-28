@@ -7,6 +7,30 @@ The current development candidate is `0.2.13-dev.cee120.1`, targeting CEE
 installation uses CC:Tweaked **1.121.0**. This is a new runtime; prior `.12`
 full headless acceptance and its exact-build graphical exception do not apply.
 
+## Full headless acceptance: 0.2.13-dev.cee120.1
+
+[Run 46193818729](https://github.com/Cha0sCollective/World-Wide-Power-Grid/actions/runs/46193818729)
+passed **286/286 headless entries** on 28 November 2026, with no failures or
+missing coverage, against source `846cafa07624283a0889f87d36be0c01cc136dc0`.
+All eight Windows/Linux, Native/Java and BASE/ADDONS environments passed.
+Each OS passed 160 JVM tests and independently checked the extracted SDK.
+The unchanged strict combined evidence gate validates every planned entry,
+including lifecycle/export reopens and the test-only accurate CEE reference.
+
+Actual bootstrap audits confirm CEE 1.21.1-1.2.0-132, PG 0.6.2,
+NeoForge 21.1.266, Create 6.0.10 and Architectury 13.0.12; optional computer
+processes loaded CC:Tweaked 1.121.0 and Pinout 0.2.1. Their hashes, all original
+observations, frozen inputs, world exports and eight portable reports are
+preserved under `local/headless-0213-1/`. See `final-verification.json`,
+`accepted-inputs.json` and `validation/full-headless-cohort.json`.
+
+The CI player and companion are byte-identical to the local `build/libs/`
+artifacts, with the SHA256 values recorded below. This is new `.13` acceptance;
+it does not reuse `.12` results. No graphical lane was requested or run, no
+graphical exception has been approved for this candidate, and it is unpublished.
+Subsequent acceptance-record edits change documentation only; the tested source
+and frozen artifact identities above remain the acceptance boundary.
+
 ## 0.2.13 baseline alignment
 
 Integrate failed-frame rollback/publication guards, native-allocation diagnostics,

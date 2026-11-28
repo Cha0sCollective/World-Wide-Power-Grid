@@ -2,7 +2,8 @@
 
 The current development candidate is **`0.2.13-dev.cee120.1`**, integrating
 the 0.2.13 baseline with CEE 1.2.0-132 and PG 0.6.2 on NeoForge 21.1.266.
-It is not published and does not inherit the `.12` alpha's full acceptance.
+It is not published. All 286 full headless entries passed on Windows/Linux and
+both solvers; graphical acceptance remains pending.
 Follow the [development installation guide](docs/INSTALL.md).
 
 **WWPG lets Create: Electro Energetics (CEE) and Power Grid (PG) work together in the same stationary factory.** Either mod can power the other's supported equipment using their native wires, controls and tools.

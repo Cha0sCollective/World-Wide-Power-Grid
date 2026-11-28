@@ -2,13 +2,15 @@
 
 The current development candidate is **`0.2.13-dev.cee120.1`**, integrating
 the 0.2.13 baseline with CEE 1.2.0-132 and PG 0.6.2 on NeoForge 21.1.266.
-It is not published and does not inherit the `.12` alpha's full acceptance.
+It is not published. All 286 full headless entries passed on Windows/Linux and
+both solvers; graphical acceptance remains pending.
 
 WWPG lets stationary equipment from **Create: Electro Energetics (CEE)** and **Power Grid (PG)** share power and wires. You can run mixed factories, use either mod's handheld meters, and control equipment with panels and circuit boards.
 
 This guide targets the unpublished **`0.2.13-dev.cee120.1`** candidate for
 CEE **1.2.0-132**. Use a supplied development jar and copies of your saves.
-Its focused checks do not establish full headless or graphical acceptance.
+Its [full headless acceptance record](developer/CEE_120_READINESS.md) names the
+exact tested build. Graphical acceptance remains separate.
 
 The [published `.12` alpha guide](https://github.com/Cha0sCollective/World-Wide-Power-Grid/blob/0.2.12-dev.cee120.1/docs/INSTALL.md)
 retains its NeoForge 21.1.262 / CC:Tweaked 1.120.2 inputs and 286-job result.
@@ -83,7 +85,7 @@ WWPG loads its verified engine from a checksum-named folder inside `.pg-native` 
 | Windows | x86-64 with AVX2 |
 | Linux | x86-64 with AVX2; release testing uses Ubuntu 24.04. Other distributions remain unverified. |
 
-PG can also calculate power with its Java engine, and both engines are supported. The new development candidate has not completed full electrical acceptance on Windows and Linux. An operator can use `/wwpg` to check which one actually loaded. Selecting `NATIVE` in the file does not guarantee that your system can run it.
+PG can also calculate power with its Java engine, and both engines passed this candidate's full headless acceptance on Windows and Linux. An operator can use `/wwpg` to check which one actually loaded. Selecting `NATIVE` in the file does not guarantee that your system can run it.
 
 ## Wires and tools
 

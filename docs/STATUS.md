@@ -2,7 +2,8 @@
 
 The current development candidate is **`0.2.13-dev.cee120.1`**, integrating
 the 0.2.13 baseline with CEE 1.2.0-132 and PG 0.6.2 on NeoForge 21.1.266.
-It is not published and does not inherit the `.12` alpha's full acceptance.
+It is not published. All 286 full headless entries passed on Windows/Linux and
+both solvers; graphical acceptance remains pending.
 
 The published `0.2.12-dev.cee120.1` alpha passed all 286 full headless jobs on
 Windows/Linux and both solvers. Graphical acceptance is pending. Its
