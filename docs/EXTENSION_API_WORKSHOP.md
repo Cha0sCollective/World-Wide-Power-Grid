@@ -1,7 +1,7 @@
 # Extension API Workshop
 
 This world demonstrates machines that add-on developers can connect to WWPG
-0.2.8. You can switch new sources and loads, charge storage, change transformer
+0.2.13. You can switch new sources and loads, charge storage, change transformer
 voltages, and try a new CEE panel indicator and PG board component. You do not
 need programming knowledge to operate the examples.
 
@@ -13,8 +13,8 @@ Download and extract the [example-worlds bundle](https://github.com/Cha0sCollect
 ## Install and enter
 
 Follow the [installation guide](INSTALL.md) for Minecraft 1.21.1, NeoForge
-21.1.262, Java 21, published Create 6.0.10, CEE 1.1.4, Power Grid 0.6.2,
-Architectury 13.0.12 and WWPG 0.2.8. Also put both example mod jars in `mods`
+21.1.266, Java 21, published Create 6.0.10, CEE 1.1.4, Power Grid 0.6.2,
+Architectury 13.0.12 and WWPG 0.2.13. Also put both example mod jars in `mods`
 from the bundle's `workshop-mods` folder on the server and every client:
 
 - `wwpg-api-example-1.0.0.jar`, the new machines.
@@ -22,7 +22,7 @@ from the bundle's `workshop-mods` folder on the server and every client:
 
 These two add-ons are required for this save. Ordinary WWPG factories do not
 require them. The Pinout installation edition additionally requires CC:Tweaked
-1.120.2 and CC;CPG: Pinout 0.2.1. Its workshop stations are the same; the computer
+1.121.0 and CC;CPG: Pinout 0.2.1. Its workshop stations are the same; the computer
 demonstrations live in the Pinout Stationary Yard.
 
 Extract the save folder into your instance's `saves` directory. Keep a clean

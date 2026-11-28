@@ -6,7 +6,7 @@ The combined yard includes all ordinary exhibits and the Pinout computer station
 
 Download and extract the [example-worlds bundle](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/download/0.2.13/wwpg-0.2.13-example-worlds.zip), then extract `wwpg-0.2.13-stationary-yard.zip` into your instance's `saves` directory.
 
-Install the [required mods](INSTALL.md#required-versions), **CC:Tweaked 1.120.2** and **Pinout 0.2.1** on the server and every client. There is one combined yard download. The optional computer mods are not required for ordinary factories.
+Install the [required mods](INSTALL.md#required-versions), **CC:Tweaked 1.121.0** and **Pinout 0.2.1** on the server and every client. There is one combined yard download. The optional computer mods are not required for ordinary factories.
 
 ## Start here
 

@@ -95,10 +95,10 @@ class SelectionChecks(unittest.TestCase):
     def test_full_suite_is_recommended_only_and_cannot_expand_to_other_loaders(self):
         jobs=suites.plan('full-headless')
         self.assertEqual(len(jobs),258)
-        self.assertEqual({j['loader'] for j in jobs if 'loader' in j},{'21.1.262'})
+        self.assertEqual({j['loader'] for j in jobs if 'loader' in j},{'21.1.266'})
         for loaders in (['21.1.231'],['21.1.262','21.1.266']):
             with self.assertRaises(ValueError):suites.plan('full-headless',loaders=loaders)
-        self.assertEqual(suites.catalog()['recommended_runtime'],dict(neoforge='21.1.262',powergrid='0.6.2',electroenergetics='1.21.1-1.1.4'))
+        self.assertEqual(suites.catalog()['recommended_runtime'],dict(neoforge='21.1.266',powergrid='0.6.2',electroenergetics='1.21.1-1.1.4'))
 
     def test_split_keeps_all_original_namespaces_and_lifecycles_once(self):
         old=suites.read(suites.ROOT/'tools/legacy/test-suites-pre-addons.json')
@@ -122,7 +122,8 @@ class SelectionChecks(unittest.TestCase):
         for case in ('register8','memory-bank','shift4','ram4x4','fused-latch','relay-heater','quiet-heater','source-loss'):
             self.assertEqual(len([j for j in new_jobs if j.get('circuit')==case]),4)
         self.assertEqual(len(old_jobs),342)
-        self.assertEqual(suites.plan('graphical',spec=old),suites.plan('graphical'))
+        self.assertEqual([j | {'loader': '21.1.266'} for j in suites.plan('graphical',spec=old)],
+                         suites.plan('graphical'))
         for name in ('regulator','adder3'):
             job=suites.plan('focused',['circuit-'+name],['JAVA'],['BASE'],platforms=['windows-latest'])[0]
             self.assertEqual(job['circuit'],name)
@@ -182,7 +183,7 @@ class SelectionChecks(unittest.TestCase):
                 env=dict(os.environ,GITHUB_OUTPUT=str(output)),check=True)
             matrix=json.loads(output.read_text().removeprefix('matrix='))
         self.assertEqual(matrix,dict(os=suites.catalog()['platforms'],backend=['NATIVE','JAVA'],
-            profile=['BASE','ADDONS'],loader=['21.1.262']))
+            profile=['BASE','ADDONS'],loader=['21.1.266']))
         props=dict(line.split('=',1) for line in (suites.ROOT/'gradle.properties').read_text().splitlines() if '=' in line)
         self.assertEqual(props['neo_version'],suites.catalog()['runtime_loader'])
         lock=suites.read(suites.ROOT/'src/gameTest/resources/data/wwpg_tests/runtime-inputs.json')

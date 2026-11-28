@@ -11,14 +11,14 @@ Release acceptance used this combination, with the same mod versions on the serv
 | Dependency | Version |
 | --- | --- |
 | Minecraft | 1.21.1 |
-| NeoForge | 21.1.262 |
+| NeoForge | 21.1.266 |
 | Create | 6.0.10, published NeoForge 1.21.1 jar |
 | Create: Electro Energetics | 1.21.1-1.1.4 |
 | Power Grid | Minecraft 1.21.1, 0.6.2 |
 | Architectury API | NeoForge 13.0.12 |
 | WWPG | 0.2.13 |
 
-Full release acceptance targets NeoForge 21.1.262. Other loader versions use
+Full release acceptance targets NeoForge 21.1.266. Other loader versions use
 separate focused loading checks. CEE 1.1.3 and minimum SDK compile inputs retain
 separate compatibility roles. See [Version compatibility](VERSION_COMPATIBILITY.md).
 
@@ -28,17 +28,14 @@ requirements; the exact accepted save archives are preserved.
 
 Use the full Create release jar. The [release verification download](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/download/0.2.13/wwpg-0.2.13-verification.zip) records the exact dependency versions and checksums used for this release. WWPG does not include these other mods; download and install them separately.
 
-This release reuses passing headless and graphical acceptance on the listed
-dependencies, with the version-only artifact comparisons recorded in the
-verification download.
+The verification download records headless and graphical acceptance on the listed dependencies.
 No experimental JVM flags are needed. Keep PG at **16 electrical substeps** as shown below.
 
 ## Optional computer-control profile
 
-To control circuits with computers, also install **CC;CPG: Pinout 0.2.1** and **CC:Tweaked 1.120.2** on the server and every client. Use the **Stationary Test Yard — Pinout** world for its ready-made programs. These two mods are optional for ordinary WWPG factories; [Pinout downloads](../release/optional-artifacts.json) and [the compatible CC:Tweaked download](../release/compatibility-artifacts.json) identify the exact files.
+To control circuits with computers, also install **CC;CPG: Pinout 0.2.1** and **CC:Tweaked 1.121.0** on the server and every client. Use the **Stationary Test Yard — Pinout** world for its ready-made programs. These two mods are optional for ordinary WWPG factories; The [optional artifact record](../release/optional-artifacts.json) identifies the exact downloads.
 
-Use CC:Tweaked 1.120.2 with this recommended loader. The newer 1.121.0 jar
-requires NeoForge 21.1.265 or newer and does not fit this dependency set.
+CC:Tweaked 1.121.0 requires NeoForge 21.1.265 or newer. When testing an earlier loader, use its separately documented compatible dependencies.
 
 ## Installation
 

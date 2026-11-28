@@ -73,7 +73,7 @@ placed and powered. Copying a design creates separate components; editing or
 reloading an installed design keeps its existing connections and component
 identities.
 
-With **CC;CPG: Pinout 0.2.1 and CC:Tweaked 1.120.2**, computers can switch all eight
+With **CC;CPG: Pinout 0.2.1 and CC:Tweaked 1.121.0**, computers can switch all eight
 pins and read signed voltages through Pinout's normal Lua API. Lua common pin 9
 maps to PG terminal 0; pins 1–8 retain their numbering. Use either wire system to
 control supported mixed equipment. The [Pinout yard instructions](STATIONARY_YARD.md#computer-controls-in-the-pinout-edition)
