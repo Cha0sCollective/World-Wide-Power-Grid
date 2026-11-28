@@ -4,6 +4,7 @@
   "package": "org.cha0scollective.wwpg.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "LevelTerminalCacheMixin",
     "RegistrateCallbacksMixin",
     "NativeResourceMixin",
     "PgNativeFailureMixin",

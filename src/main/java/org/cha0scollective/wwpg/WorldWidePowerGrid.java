@@ -8,12 +8,14 @@ import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import org.cha0scollective.wwpg.bridge.Bridges;
+import org.cha0scollective.wwpg.wiring.TerminalCache;
 import org.patryk3211.powergrid.collections.ModdedConfigs;
 
 @Mod(WorldWidePowerGrid.ID)
@@ -81,8 +83,7 @@ public final class WorldWidePowerGrid {
         if (event.getLevel() instanceof ServerLevel level) org.cha0scollective.wwpg.bridge.RestorationCoordinator.unload(level);
         if (event.getLevel() instanceof ServerLevel level) org.cha0scollective.wwpg.extension.ApiCircuits.unload(level);
         if (event.getLevel() instanceof ServerLevel level) org.cha0scollective.wwpg.extension.NativeApiReadings.unload(level);
-        if (event.getLevel() instanceof net.minecraft.world.level.Level level) org.cha0scollective.wwpg.wiring.Terminals.unload(level);
-        if (event.getLevel() instanceof net.minecraft.world.level.Level level) org.cha0scollective.wwpg.extension.ApiTerminals.unload(level);
+        if (event.getLevel() instanceof Level level) TerminalCache.unload(level);
     }
     private void stop(ServerStoppedEvent event) {
         org.cha0scollective.wwpg.experimental.CeeStateGeometry.reportAndClear();
@@ -93,8 +94,6 @@ public final class WorldWidePowerGrid {
         org.cha0scollective.wwpg.bridge.RestorationCoordinator.clear();
         org.cha0scollective.wwpg.extension.ApiCircuits.clear();
         org.cha0scollective.wwpg.extension.NativeApiReadings.clear();
-        org.cha0scollective.wwpg.extension.ApiTerminals.clear();
         org.cha0scollective.wwpg.bridge.ServerElectricalSchedule.clear();
-        org.cha0scollective.wwpg.wiring.Terminals.clear();
     }
 }
