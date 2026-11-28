@@ -46,7 +46,7 @@ remain later work. Unsupported electrical constructs are reported and isolated
 from the circuit. [Current status](STATUS.md) lists release limitations; [the
 long-term specification](../SPEC.md) describes the wider project goals.
 
-## Add-ons in 0.2.1
+## Add-ons and the public API
 
 Extension API **1.0.0** lets developers add stationary electrical equipment to
 WWPG. The optional [API Workshop](EXTENSION_API_WORKSHOP.md) shows nine new machine

@@ -1,4 +1,18 @@
-# What the current GameTests actually check
+# What the GameTests check
+
+For WWPG 0.2.13, the [test catalog](../tools/test-suites.json) classifies 77
+namespaces. The [0.2.13 acceptance record](../release/0.2.13/ACCEPTANCE.md)
+records the 258 planned headless entries and 12 separate graphical scenarios
+that passed. Use `python tools/test_suites.py audit` for the live inventory.
+
+| Recent coverage | Where to look |
+| --- | --- |
+| CEE contact damages appropriately, preserves native insulation immunity and withdraws readings on rejection | [Electrocution GameTests](../src/gameTest/java/org/cha0scollective/wwpg/gametest/ElectrocutionGameTests.java) |
+| Floating, grounded and bonded CEE windings report the expected references and differential voltage | [Transformer reference GameTests](../src/gameTest/java/org/cha0scollective/wwpg/gametest/TransformerReferenceGameTests.java) |
+| Rejecting terminal removal during a solve preserves its owner and wires. Rejected electrical updates hold add-on history. | [API ownership GameTests](../src/gameTest/java/org/cha0scollective/wwpg/gametest/ExtensionApiOwnershipGameTests.java) |
+| Cold saves, delayed wire loading, chunk unload and replacement preserve the correct level's terminal ownership | [API lifecycle GameTests](../src/gameTest/java/org/cha0scollective/wwpg/gametest/ExtensionApiLifecycleGameTests.java) |
+
+## Archived method inventory
 
 Source audit: **23 October 2026**, checkout
 `9e7083d0c02c2bd45dd2f9e2f23027cbc9b02eac` (WWPG 0.2.2).
@@ -10,8 +24,8 @@ Inventory updated **4 November 2026** for CIO integration/transition/upgrade/mod
 Inventory updated **2 November 2026** for dev.112 panel/probe/control regressions and the classified addon-only safety namespaces.
 Inventory updated **5 November 2026** for the local dev.117 transformer-probe regressions.
 Inventory updated **6 November 2026** for the local self-excitation and direct-rotor timing regressions.
-Source links below follow that new location. This is a reference to the assertions in the current source, **not a new test
-run or a claim that every entry has passed in every environment**. See
+Source links below follow that location. The counts and detailed entries describe
+that earlier snapshot. See
 [Testing process](TESTING.md) for execution and [published release records](../release/README.md)
 for historical passing evidence.
 
@@ -23,7 +37,7 @@ model guards; see [CIO checks](CIO_COMPATIBILITY.md#developer-checks-and-boundar
 The optional [Sable coordinate fixtures](../src/gameTest/java/org/cha0scollective/wwpg/gametest/SableTerminalPickingGameTests.java)
 cover translated/rotated/scaled/interpolated poses, exposed pins, panel covers,
 reach, obstruction and live sublevel membership. These opt-in namespaces are
-classified separately from ordinary BASE/PINOUT full acceptance.
+classified separately from that snapshot's ordinary BASE/PINOUT acceptance.
 
 ## Inventory and how to read it
 
@@ -35,9 +49,8 @@ classified separately from ordinary BASE/PINOUT full acceptance.
 | Separate short TCP graphical helper | 1 | 1 |
 | **Total** | **396** | **128** |
 
-There are **50 namespaces**. These are annotated entry points, not 391 unique
-device models, 391 simultaneous tests or the number of invocations in a complete
-campaign. A method can operate many devices and check many assertions. Several
+That snapshot recorded **50 namespaces**. The table counts annotated entry
+points. A method can operate many devices and check many assertions. Several
 focused namespaces intentionally delegate to an existing fixture. Compilation,
 JUnit, Python tooling, SDK build checks and native C fault-injection tests are
 outside this GameTest count.

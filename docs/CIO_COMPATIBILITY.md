@@ -37,7 +37,7 @@ known legacy grid-coupler implementations are disabled while WWPG is installed.
 ## Developer checks and boundaries
 
 The companion provides four explicitly selected namespaces. These are not added
-to the ordinary BASE/PINOUT acceptance matrix and never install CIO implicitly.
+to the ordinary BASE/ADDONS headless matrix and never install CIO implicitly.
 
 | Namespace | Required fixture | Checks |
 | --- | --- | --- |

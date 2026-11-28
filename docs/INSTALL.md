@@ -33,7 +33,7 @@ No experimental JVM flags are needed. Keep PG at **16 electrical substeps** as s
 
 ## Optional computer-control profile
 
-To control circuits with computers, also install **CC;CPG: Pinout 0.2.1** and **CC:Tweaked 1.121.0** on the server and every client. Use the **Stationary Test Yard — Pinout** world for its ready-made programs. These two mods are optional for ordinary WWPG factories; The [optional artifact record](../release/optional-artifacts.json) identifies the exact downloads.
+To control circuits with computers, also install **CC;CPG: Pinout 0.2.1** and **CC:Tweaked 1.121.0** on the server and every client. Use the **Stationary Test Yard — Pinout** world for its ready-made programs. These two mods are optional for ordinary WWPG factories. The [optional artifact record](../release/optional-artifacts.json) identifies the exact downloads.
 
 CC:Tweaked 1.121.0 requires NeoForge 21.1.265 or newer. When testing an earlier loader, use its separately documented compatible dependencies.
 
@@ -50,7 +50,7 @@ solverBackend = "NATIVE"
 multiTicks = 16
 ```
 
-These settings use PG's native power-calculation engine and 16 electrical steps per game tick, matching the release's tests. CEE's `microTicks` setting does not control this timing when WWPG is installed. Stop and restart after changing these settings.
+These settings use PG's native power-calculation engine and 16 electrical steps per game tick, matching the release's primary acceptance configuration. Leave CEE's `microTicks` at its default of 1. PG controls the electrical timing when WWPG is installed. WWPG logs a warning at startup if PG is set to a value other than 16 or 32, or if CEE's value has changed. If you see the warning, check `config/powergrid-server.toml`, set `multiTicks = 16`, restore the CEE default, and restart.
 
 Wire batching, bounded saved-wire restoration and the other retained control
 optimizations are enabled by default. No extra launcher arguments are required.

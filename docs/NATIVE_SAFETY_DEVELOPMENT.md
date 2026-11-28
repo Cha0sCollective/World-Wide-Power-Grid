@@ -1,8 +1,6 @@
 # Guarded native solver development
 
-This describes the **beta.4 unload/native safety change**, not the
-binaries in published 0.2.2-beta.3. Public API 1.0.0, save formats, electrical equations,
-precision settings and the sixteen-substep schedule are unchanged.
+The guarded build first shipped with the 0.2.2-beta.4 unload fixes. Later releases added checks for matrix allocation and growth. In 0.2.13, a native allocation failure during matrix preparation clears the old convergence result, keeps the matrix pending rebuild, and identifies the operation, circuit dimension and matrix size in the error. The failure still reaches the server's ordinary shutdown and save path when it cannot recover. API 1.0.0, save formats and electrical equations are unchanged.
 
 When a PG device pauses or unloads, WWPG captures the owners of its internal
 connections and retained external junctions before PG detaches them. It queues

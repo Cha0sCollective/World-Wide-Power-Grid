@@ -37,7 +37,7 @@ a repaired device. The [developer contract](EXTENSION_API.md) explains those rul
 
 ## Current release checks
 
-The dashboard run on main passed 258 headless checks across Windows and Ubuntu, Native and Java, and BASE and ADDONS. All 12 Windows graphical scenarios passed. The release reuses those results after verifying a version-only change.
+The 0.2.13 campaign passed 258 headless checks across Windows and Ubuntu, Native and Java, and BASE and ADDONS. All 12 Windows graphical scenarios passed. These results bind the 0.2.13 gameplay jar and exact world exports. The two API 1.0.0 jars match 0.2.12 byte for byte.
 
 The [0.2.13 acceptance record](../release/0.2.13/ACCEPTANCE.md) records the
 frozen source, tested artifacts and exact world exports. The

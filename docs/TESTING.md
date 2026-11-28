@@ -261,9 +261,9 @@ identity, after checking artifact equivalence. A partial retry is not a fresh
 pass of both installations.
 
 BASE excludes optional integrations and SDK example mods. ADDONS loads the
-recommended pinned CC:Tweaked 1.120.2, Pinout, Gauged Wires and Power Components,
-plus both SDK examples. These same jars are retained when only the loader
-changes; the runtime audit verifies their actual hashes, including on newer loaders.
+locked CC:Tweaked, Pinout, Gauged Wires and Power Components jars, plus both SDK
+examples. The computer dependency uses the pin compatible with the selected
+loader, and the runtime audit verifies the actual loaded hashes.
 The report records the actual existing `PINOUT` installation profile for ADDONS;
 this does not rename historical profiles or mean Pinout is the only addon.
 The loaded jars are checked against the frozen hashes. Small powered probes

@@ -12,7 +12,7 @@
 - Build transformer and variac circuits, regulate voltage, use FE converters and send power through stationary Nether-transformer links.
 - Wire, measure, switch and protect mixed circuits. Both handheld meters work across the two wire systems.
 - Build and reuse saved circuit-board designs, use all 28 built-in PG board components and all 11 built-in CEE panel attachments, and repair native bulbs and fuses.
-- Optionally add CC;CPG: Pinout 0.2.1 and CC:Tweaked 1.120.2 to control eight pins and read signed voltages with the add-on's native Lua API.
+- Optionally add CC;CPG: Pinout 0.2.1 and CC:Tweaked 1.121.0 to control eight pins and read signed voltages with the add-on's native Lua API.
 - Develop new stationary machines and instruments with the public API, or try its example machines, storage, panel attachment and board component in the API Workshop.
 
 The [support list](docs/SUPPORT.md) gives the equipment and workflows covered by this release. It also explains each mod's built-in limits.
@@ -29,7 +29,7 @@ The separate **Extension API Workshop** has eleven stations demonstrating nine n
 
 ## Release status
 
-Release qualification covers 342 headless jobs and 12 separate client scenarios: mixed factories, saving and reopening worlds, chunk loading, native player tools, exact exported worlds and two real TCP clients. [Current status](docs/STATUS.md) explains what was tested and the remaining limits; [release records](release/README.md) contain the detailed evidence.
+Release qualification covers 258 headless checks and 12 separate Windows client scenarios. They verify mixed factories, chunk reload, native tools, exact exported worlds, clean saves and real two-client play. See [current status](docs/STATUS.md) for coverage and [release records](release/README.md) for evidence.
 
 Existing 0.1.0-beta.5 and 0.2.2 prerelease worlds remain compatible. Focused CEE train checks cover actual movement across overhead contacts, meter recovery and dimension-owned state. Other moving contraptions, train dimension travel, train audio, broader mod-version support and large-server testing remain outside that coverage.
 
@@ -48,6 +48,7 @@ PG's native solver is the default on Windows and Linux. WWPG supplies its missin
 | Maintainers | [Development and test commands](docs/DEVELOPMENT.md), [contributing](CONTRIBUTING.md) |
 | Add-on developers | [Extension API contract and SDK](docs/EXTENSION_API.md), [independent examples](examples/), [API Workshop](docs/EXTENSION_API_WORKSHOP.md) |
 | Reviewers checking release evidence | [Current acceptance](release/0.2.13/ACCEPTANCE.md), [release records](release/README.md), [changelog](CHANGELOG.md) |
+| Anyone reporting a security issue | [Private reporting instructions](SECURITY.md) |
 | Readers evaluating the long-term design | [Product specification](SPEC.md) |
 
 The [documentation index](docs/README.md) separates current guides, developer references and archived release history.
