@@ -99,6 +99,7 @@
       ],
       "api": {
         "version": "1.0.0",
+        "hardenReferenceSnapshot": true,
         "packages": [
           "org.cha0scollective.wwpg.api",
           "org.cha0scollective.wwpg.api.neoforge",

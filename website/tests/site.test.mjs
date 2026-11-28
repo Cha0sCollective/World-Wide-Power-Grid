@@ -509,7 +509,7 @@ test('current release pages link only to published top-level downloads, includin
   }
 });
 
-test('generated references preserve released bytes, export only supported packages, and have working local destinations', () => {
+test('generated references verify frozen bytes, export only supported packages, and have working local destinations', () => {
   const parsed = new Map();
   const documentFor = (path) => {
     if (!parsed.has(path))
@@ -525,6 +525,16 @@ test('generated references preserve released bytes, export only supported packag
     assert.equal(manifest.commit, release.commit);
     assert.deepEqual(manifest.packages, release.api.packages);
     assert.deepEqual(manifest.artifacts, release.api.artifacts);
+    if (release.api.hardenReferenceSnapshot) {
+      const searchScripts = release.api.references.map(({ id }) => `${id}/search-page.js`);
+      for (const [file, digest] of Object.entries(manifest.releasedScripts)) {
+        assert.ok(searchScripts.includes(file));
+        assert.match(digest, /^[a-f0-9]{64}$/);
+        assert.notEqual(manifest.files[file], digest);
+      }
+      for (const file of searchScripts)
+        assert.match(readFileSync(resolve(base, 'java-reference', file), 'utf8'), /searchLink\.text\(href\);/);
+    }
     for (const reference of release.api.references) {
       const packages = readFileSync(
         resolve(base, 'java-reference', reference.id, 'element-list'),

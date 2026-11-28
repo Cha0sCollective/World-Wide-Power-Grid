@@ -2,6 +2,7 @@ import data from './project.json' with { type: 'json' };
 
 export interface AddonApi {
   version: string;
+  hardenReferenceSnapshot?: boolean;
   packages: string[];
   verifier: string;
   artifacts: Record<string, { file: string; sha256: string }>;

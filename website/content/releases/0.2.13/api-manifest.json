@@ -117,7 +117,7 @@
     "core/script-dir/jquery-ui.min.css": "ab01f1e5d951f9cfa5fed84d37004ba30724d0befcde1d6b6fcedf7041936244",
     "core/script-dir/jquery-ui.min.js": "4c0b2b6513452adf188402da32faea446b326e0a3362eda6fa8603e73594a567",
     "core/script.js": "32fadb85ff242addcdf29fab11f2bf7b8f54a57940a139cd0c2184cb367d5cff",
-    "core/search-page.js": "37623854ff202a88def5af9b685fe8de58f8ddf26870fcef12580501a6b6b1b8",
+    "core/search-page.js": "787d23d26ef290eb4300b379809f16d23c007f59023bdd87d2612db007df2439",
     "core/search.html": "a398ddd361d48432451593cec7d602b08beda04ef49dcff948eaf4889ed70c29",
     "core/search.js": "086a6cd969229d810a5a43e2f1bbe07ca7bb0ea21bf7d4209a9b6d5c46d27402",
     "core/stylesheet.css": "f295f5a86ebf7ea4c1588d4a59846893ac673dad21d81416ca55119f60ecb558",
@@ -156,11 +156,15 @@
     "cee/script-dir/jquery-ui.min.css": "ab01f1e5d951f9cfa5fed84d37004ba30724d0befcde1d6b6fcedf7041936244",
     "cee/script-dir/jquery-ui.min.js": "4c0b2b6513452adf188402da32faea446b326e0a3362eda6fa8603e73594a567",
     "cee/script.js": "32fadb85ff242addcdf29fab11f2bf7b8f54a57940a139cd0c2184cb367d5cff",
-    "cee/search-page.js": "37623854ff202a88def5af9b685fe8de58f8ddf26870fcef12580501a6b6b1b8",
+    "cee/search-page.js": "787d23d26ef290eb4300b379809f16d23c007f59023bdd87d2612db007df2439",
     "cee/search.html": "08dd79ac84de56a16ba8c34b5f4088b2741ed21a08a344fc70d19133838e58ec",
     "cee/search.js": "086a6cd969229d810a5a43e2f1bbe07ca7bb0ea21bf7d4209a9b6d5c46d27402",
     "cee/stylesheet.css": "f295f5a86ebf7ea4c1588d4a59846893ac673dad21d81416ca55119f60ecb558",
     "cee/tag-search-index.js": "4394bc27c97d0c9018c2fb763bfc045db14433b160e3c1fec16795d1d1967aaf",
     "cee/type-search-index.js": "7012134907e13f4d0263c3f280617b456a92c6f6551379d420a552ed194a436e"
+  },
+  "releasedScripts": {
+    "cee/search-page.js": "37623854ff202a88def5af9b685fe8de58f8ddf26870fcef12580501a6b6b1b8",
+    "core/search-page.js": "37623854ff202a88def5af9b685fe8de58f8ddf26870fcef12580501a6b6b1b8"
   }
 }
