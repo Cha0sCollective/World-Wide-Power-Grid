@@ -129,6 +129,16 @@ class SelectionChecks(unittest.TestCase):
             self.assertEqual(job['circuit'],name)
             self.assertNotIn('circuits',job)
 
+    def test_release_computer_artifact_matches_its_locked_version(self):
+        spec = suites.catalog()
+        selected = suites.external_mods(spec)['computercraft']
+        actual = suites.read(suites.ROOT/'src/gameTest/resources/data/wwpg_tests/runtime-inputs.json')['computercraft']
+        self.assertEqual((selected['version'], selected['sha256']), (actual['version'], actual['sha256']))
+        old = suites.read(suites.ROOT/'tools/legacy/test-suites-pre-addons.json')
+        self.assertNotIn('release_optional_artifacts', old)
+        probe = next(item for item in spec['loader_compatibility']['artifacts'] if item['role'] == 'computercraft')
+        self.assertEqual(probe['sha256'], actual['legacy']['sha256'])
+
     def test_batch_cannot_absorb_a_restart_or_addon_only_fixture(self):
         for change in ('phases','addon','circuits'):
             spec=copy.deepcopy(suites.catalog())

@@ -628,6 +628,16 @@
     "The dev.102 exposed-pin targeting fix has focused headless player-ray coverage while holding PG wires; prior highlight evidence does not certify its real-client rendering or input."
   ],
   "runtime_loader": "21.1.266",
+  "release_optional_artifacts": [
+    {
+      "role": "computercraft",
+      "mod_id": "computercraft",
+      "version": "1.121.0",
+      "filename": "cc-tweaked-1.21.1-forge-1.121.0.jar",
+      "url": "https://cdn.modrinth.com/data/gu7yAYhd/versions/KNdTEfUA/cc-tweaked-1.21.1-forge-1.121.0.jar",
+      "sha256": "bf8dd119701560ea60085cf8c1076d32ffc99a1be5f8b99f6f3b174a88a208f8"
+    }
+  ],
   "planning_revision": "disjoint-headless-addons-v1",
   "minimum_loader": "21.1.231",
   "recommended_runtime": {
