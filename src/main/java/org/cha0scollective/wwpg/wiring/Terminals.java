@@ -18,7 +18,6 @@ import org.patryk3211.powergrid.electricity.wire.BlockWireEndpoint;
 import java.util.*;
 
 public final class Terminals {
-    private static final Map<Level, Map<BlockPos, CeeElectric>> CEE = new IdentityHashMap<>();
     private Terminals() {}
 
     public static BlockState loadedState(Level level, BlockPos pos) {
@@ -43,10 +42,11 @@ public final class Terminals {
     }
 
     public static CeeElectric cee(Level level, BlockPos pos) {
-        if (!level.hasChunkAt(pos)) return null;
+        var cache = TerminalCache.get(level);
+        if (cache == null || !level.hasChunkAt(pos)) return null;
         var block = loadedState(level, pos).getBlock();
         if (!(block instanceof ElectricalDeviceBlock<?>)) return null;
-        var map = CEE.computeIfAbsent(level, l -> new HashMap<>());
+        var map = cache.cee();
         var current = map.get(pos);
         if (current != null && (current.block() == block || current.updateNativeVariant(loadedState(level, pos)))) return current;
         var adapter = new CeeElectric(level, pos.immutable(), (ElectricalDeviceBlock<?>) block);
@@ -173,9 +173,9 @@ public final class Terminals {
 
     public static void refresh(Level level) {
         if (level instanceof ServerLevel server) org.cha0scollective.wwpg.extension.ApiTerminals.refresh(server);
-        var map = CEE.get(level);
-        if (map == null) return;
-        map.entrySet().removeIf(e -> {
+        var cache = TerminalCache.get(level);
+        if (cache == null || cache.cee().isEmpty()) return;
+        cache.cee().entrySet().removeIf(e -> {
             if (!level.hasChunkAt(e.getKey())) return false;
             if (level instanceof ServerLevel server && server.getChunkSource().getChunkNow(e.getKey().getX() >> 4, e.getKey().getZ() >> 4) == null)
                 return false;
@@ -190,6 +190,7 @@ public final class Terminals {
         });
     }
     public static void removeCee(Level level, BlockPos pos) {
+        var cache = TerminalCache.get(level);
         if (level instanceof ServerLevel server) {
             var world = GlobalElectricNetworks.getWorldNetworks(level);
             // The sidecar may not exist yet when saved wire entities are still loading.
@@ -200,17 +201,12 @@ public final class Terminals {
                 if (parts != null) for (var part : List.copyOf(parts))
                     if (part.persistentOwnerId instanceof WorldNetworks.SimpleId id) RemovedWires.get(server).remember(id.id());
             }
-            var map = CEE.get(level);
-            var adapter = map == null ? null : map.remove(pos);
+            var adapter = cache == null ? null : cache.cee().remove(pos);
             if (adapter != null) adapter.behaviour().breakConnections();
             for (var e : endpoints) world.nodeHolderRemoved(e.getValue());
             return;
         }
-        var map = CEE.get(level);
-        if (map == null) return;
-        var adapter = map.remove(pos);
+        var adapter = cache == null ? null : cache.cee().remove(pos);
         if (adapter != null) adapter.behaviour().breakConnections();
     }
-    public static void unload(Level level) { CEE.remove(level); org.cha0scollective.wwpg.extension.ApiTerminals.unload(level); }
-    public static void clear() { CEE.clear(); org.cha0scollective.wwpg.extension.ApiTerminals.clear(); }
 }
