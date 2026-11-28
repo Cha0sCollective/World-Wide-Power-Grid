@@ -81,7 +81,9 @@ export function rewriteLinks(markdown, source, release, repository) {
       // Final acceptance records can be committed after the tagged source.
       const revision = absolute.startsWith(`release/${release.version}/`)
         ? (release.recordsCommit ?? release.commit)
-        : release.commit;
+        : absolute.startsWith('docs/')
+          ? (release.documentationCommit ?? release.commit)
+          : release.commit;
       return `](${repository}/${kind}/${revision}/${absolute}${hash})`;
     },
   );
@@ -94,7 +96,8 @@ for (const release of project.releases) {
   const manifest = JSON.parse(
     readFileSync(resolve(base, 'manifest.json'), 'utf8'),
   );
-  if (manifest.commit !== release.commit || manifest.tag !== release.tag)
+  if (manifest.commit !== release.commit || manifest.tag !== release.tag ||
+      manifest.documentationCommit !== release.documentationCommit)
     throw new Error('Snapshot release mismatch');
   if (release.api) {
     const apiManifest = JSON.parse(
@@ -218,7 +221,7 @@ for (const release of project.releases) {
       guide.title,
       guide.description,
       body +
-        `\n\n[Release-pinned source](${project.repository}/blob/${release.commit}/${guide.source})`,
+        `\n\n[Release-pinned source](${project.repository}/blob/${release.documentationCommit ?? release.commit}/${guide.source})`,
     );
   }
   const prefix = `/docs/${release.version}/`;
@@ -269,7 +272,7 @@ for (const release of project.releases) {
       .replaceAll('{{docs}}', prefix)
       .replaceAll('{{source}}', `${project.repository}/blob/${release.commit}`)
       .replaceAll('{{version}}', release.version)
-      .replaceAll('{{documentationSource}}', `${project.repository}/blob/${project.documentationRevision ?? release.commit}`);
+      .replaceAll('{{documentationSource}}', `${project.repository}/blob/${release.documentationCommit ?? project.documentationRevision ?? release.commit}`);
     writePage(slug, title, description, body);
   }
 }

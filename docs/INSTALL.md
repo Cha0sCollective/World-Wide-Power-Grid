@@ -2,7 +2,7 @@
 
 WWPG lets stationary equipment from **Create: Electro Energetics (CEE)** and **Power Grid (PG)** share power and wires. You can run mixed factories, use either mod's handheld meters, and control equipment with panels and circuit boards.
 
-**WWPG 0.2.12 is the current stable release** with the retained control improvements enabled by default. Start with the [Stationary Test Yard](STATIONARY_YARD.md) if you want ready-built circuits to try. See [supported content](SUPPORT.md) for what works and [current status](STATUS.md) for limitations.
+**This guide covers WWPG 0.2.13.** Start with the [Stationary Test Yard](STATIONARY_YARD.md) if you want ready-built circuits to try. See [supported content](SUPPORT.md) for what works and [current status](STATUS.md) for limitations.
 
 ## Required versions
 
@@ -11,14 +11,14 @@ Release acceptance used this combination, with the same mod versions on the serv
 | Dependency | Version |
 | --- | --- |
 | Minecraft | 1.21.1 |
-| NeoForge | 21.1.262 |
+| NeoForge | 21.1.266 |
 | Create | 6.0.10, published NeoForge 1.21.1 jar |
 | Create: Electro Energetics | 1.21.1-1.1.4 |
 | Power Grid | Minecraft 1.21.1, 0.6.2 |
 | Architectury API | NeoForge 13.0.12 |
-| WWPG | 0.2.12 |
+| WWPG | 0.2.13 |
 
-Full release acceptance targets NeoForge 21.1.262. Other loader versions use
+Full release acceptance targets NeoForge 21.1.266. Other loader versions use
 separate focused loading checks. CEE 1.1.3 and minimum SDK compile inputs retain
 separate compatibility roles. See [Version compatibility](VERSION_COMPATIBILITY.md).
 
@@ -26,23 +26,20 @@ Use these versions for the bundled worlds even when an inner save text file
 lists older versions. The outer bundle's `START-HERE.md` repeats the current
 requirements; the exact accepted save archives are preserved.
 
-Use the full Create release jar. The [release verification download](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/download/0.2.12/wwpg-0.2.12-verification.zip) records the exact dependency versions and checksums used for this release. WWPG does not include these other mods; download and install them separately.
+Use the full Create release jar. The [release verification download](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/download/0.2.13/wwpg-0.2.13-verification.zip) records the exact dependency versions and checksums used for this release. WWPG does not include these other mods; download and install them separately.
 
-This release reuses passing headless and graphical acceptance on the listed
-dependencies, with the version-only artifact comparisons recorded in the
-verification download.
+The verification download records headless and graphical acceptance on the listed dependencies.
 No experimental JVM flags are needed. Keep PG at **16 electrical substeps** as shown below.
 
 ## Optional computer-control profile
 
-To control circuits with computers, also install **CC;CPG: Pinout 0.2.1** and **CC:Tweaked 1.120.2** on the server and every client. Use the **Stationary Test Yard — Pinout** world for its ready-made programs. These two mods are optional for ordinary WWPG factories; [Pinout downloads](../release/optional-artifacts.json) and [the compatible CC:Tweaked download](../release/compatibility-artifacts.json) identify the exact files.
+To control circuits with computers, also install **CC;CPG: Pinout 0.2.1** and **CC:Tweaked 1.121.0** on the server and every client. Use the **Stationary Test Yard — Pinout** world for its ready-made programs. These two mods are optional for ordinary WWPG factories. The [optional artifact record](../release/optional-artifacts.json) identifies the exact downloads.
 
-Use CC:Tweaked 1.120.2 with this recommended loader. The newer 1.121.0 jar
-requires NeoForge 21.1.265 or newer and does not fit this dependency set.
+CC:Tweaked 1.121.0 requires NeoForge 21.1.265 or newer. When testing an earlier loader, use its separately documented compatible dependencies.
 
 ## Installation
 
-1. [Download the WWPG jar](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/download/0.2.12/wwpg-0.2.12.jar).
+1. [Download the WWPG jar](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/download/0.2.13/wwpg-0.2.13.jar).
 2. Put it and the required dependency jars in the instance's `mods` directory.
 3. Launch once to generate configuration, then stop the game or server.
 4. In `config/powergrid-server.toml`, edit the existing solver settings to the values below. Keep the other PG solver settings at their defaults.
@@ -53,7 +50,7 @@ solverBackend = "NATIVE"
 multiTicks = 16
 ```
 
-These settings use PG's native power-calculation engine and 16 electrical steps per game tick, matching the release's tests. CEE's `microTicks` setting does not control this timing when WWPG is installed. Stop and restart after changing these settings.
+These settings use PG's native power-calculation engine and 16 electrical steps per game tick, matching the release's primary acceptance configuration. Leave CEE's `microTicks` at its default of 1. PG controls the electrical timing when WWPG is installed. WWPG logs a warning at startup if PG is set to a value other than 16 or 32, or if CEE's value has changed. If you see the warning, check `config/powergrid-server.toml`, set `multiTicks = 16`, restore the CEE default, and restart.
 
 Wire batching, bounded saved-wire restoration and the other retained control
 optimizations are enabled by default. No extra launcher arguments are required.
@@ -94,7 +91,7 @@ and other CEE controls alone. Put the tool away to operate those controls normal
 
 ## Upgrading an existing world
 
-Stop the game or server, back up your world, and replace the older WWPG jar on the server and every client. Keep only one WWPG gameplay jar in `mods`. Ordinary play does not need the separate `-gametests.jar` companion from the verification bundle. Use the listed solver settings and matching dependency versions on the server and clients. Existing 0.2.5, 0.2.4, 0.2.3, 0.1.0-beta.5, 0.2.2-beta.4, 0.2.2, 0.2.0, 0.2.1 and 0.2.2-alpha.1 worlds remain compatible with 0.2.12; you do not need to download them again.
+Stop the game or server, back up your world, and replace the older WWPG jar on the server and every client. Keep only one WWPG gameplay jar in `mods`. Ordinary play does not need the separate `-gametests.jar` companion from the verification bundle. Use the listed solver settings and matching dependency versions on the server and clients. Existing 0.2.12, 0.2.5, 0.2.4, 0.2.3, 0.1.0-beta.5, 0.2.2-beta.4, 0.2.2, 0.2.0, 0.2.1 and 0.2.2-alpha.1 worlds remain compatible with 0.2.13; you do not need to download them again.
 
 An update cannot restore wires or charge that an older version already lost and saved. The original beta.1 example also has an underpowered heater; use the current Stationary Yard or revised small example for a working burner demonstration.
 
@@ -111,7 +108,7 @@ These diagnostic commands require operator permission level 2:
 
 ## Download a world to try
 
-Download the [example-worlds bundle](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/download/0.2.12/wwpg-0.2.12-example-worlds.zip) and extract it. Its `worlds` folder has one combined `wwpg-0.2.12-stationary-yard.zip`. It includes the ordinary yard and the computer stations. Install CC:Tweaked and Pinout on the server and every client before opening it; ordinary factories still do not require those optional mods.
+Download the [example-worlds bundle](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/download/0.2.13/wwpg-0.2.13-example-worlds.zip) and extract it. Its `worlds` folder has one combined `wwpg-0.2.13-stationary-yard.zip`. It includes the ordinary yard and the computer stations. Install CC:Tweaked and Pinout on the server and every client before opening it; ordinary factories still do not require those optional mods.
 
 Extract the named save folder into your instance's `saves` directory. Goggles and tools are at spawn. Try switching the factory lamps, watching the pump and heater, changing transformer voltages, or operating panels and boards. The [station guide](STATIONARY_YARD.md) explains what to do, what you should see and how to reset each example.
 
@@ -126,7 +123,7 @@ Read the [benchmark guide](BENCHMARK_YARD.md) before opening it. Its actual size
 
 ## Extension API Workshop
 
-The [example-worlds bundle](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/download/0.2.12/wwpg-0.2.12-example-worlds.zip) also contains `wwpg-0.2.12-api-workshop.zip` and its Pinout edition in `worlds`. This separate world requires both example add-ons from the bundle's `workshop-mods` folder on the server and every client:
+The [example-worlds bundle](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/download/0.2.13/wwpg-0.2.13-example-worlds.zip) also contains `wwpg-0.2.13-api-workshop.zip` and its Pinout edition in `worlds`. This separate world requires both example add-ons from the bundle's `workshop-mods` folder on the server and every client:
 
 - `wwpg-api-example-1.0.0.jar` — general API machines
 - `wwpg-upstream-api-example-1.0.0.jar` — native panel and board extensions
@@ -169,7 +166,7 @@ In the pinned CEE 1.1.3 tests, the creative battery's AC mode produces a 20 Hz w
 
 ## Optional CIO and Sable compatibility
 
-WWPG 0.2.12 retains support for the verified CIO 0.1.240-experimental inverter. Connect its
+WWPG 0.2.13 retains support for the verified CIO 0.1.240-experimental inverter. Connect its
 labelled DC input and AC outputs with the usual tools; its native controls still
 apply. Redundant CIO grid couplers stay physically saved but do not transfer
 power. Replace them with direct wiring when updating a build; see

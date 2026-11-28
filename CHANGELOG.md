@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.13
+
+- Restore electrical state after failed callbacks, keep incomplete readings unavailable, and check the solve phase before retiring terminals.
+- Clear stale results after native allocation failures and report the operation, dimension and matrix size. Warn at startup when Power Grid or CEE timing settings need attention.
+- Keep terminal caches separate for each world so shutting down an integrated server leaves the client’s cache available until it unloads.
+- Document private security reporting contacts.
+
 ## 0.2.12 — 21 November 2026
 
 - Fix CEE wire contact so energized bare wires can shock entities and readings

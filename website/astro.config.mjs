@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import sitemap from '@astrojs/sitemap';
 import project from './src/data/project.json' with { type: 'json' };
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
 const pages = [
   ['Overview', ''],
@@ -50,7 +50,7 @@ export default defineConfig({
           collapsed: release.version !== project.currentRelease,
           items: [
             ...pages,
-            ...(['0.2.1', '0.2.2', '0.2.5', '0.2.6', '0.2.7'].includes(release.version) ? [
+            ...(existsSync(new URL(`./content/guides/${release.version}/create-addon.md`, import.meta.url)) ? [
               ['Create your own add-on','create-addon/'],
               ['API validation and limits','api-limits/'],
               ['Build, install and debug','addon-workflow/'],

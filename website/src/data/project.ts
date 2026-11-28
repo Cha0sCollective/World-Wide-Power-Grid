@@ -2,6 +2,7 @@ import data from './project.json' with { type: 'json' };
 
 export interface AddonApi {
   version: string;
+  hardenReferenceSnapshot?: boolean;
   packages: string[];
   verifier: string;
   artifacts: Record<string, { file: string; sha256: string }>;
@@ -18,6 +19,7 @@ export interface Release {
   version: string;
   tag: string;
   commit: string;
+  documentationCommit?: string;
   recordsCommit?: string;
   compatibilityNote?: string;
   channel: string;
@@ -62,4 +64,4 @@ export const assetHref = (asset: string, release = currentRelease) => {
 };
 export const downloadHref = () => project.modrinthUrl ?? assetHref('jar');
 export const sourceHref = (path: string, release = currentRelease) =>
-  `${project.repository}/blob/${release.commit}/${path}`;
+  `${project.repository}/blob/${path.startsWith('docs/') ? (release.documentationCommit ?? release.commit) : release.commit}/${path}`;

@@ -4,12 +4,17 @@ Maintainers: follow [Publishing a release](../docs/RELEASING.md) for the standar
 five-download layout and short notes. Edit [presentation.json](presentation.json)
 for the next release; version-specific records below preserve published history.
 
-**[WWPG 0.2.12](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.12)**
-is the current stable release. To install it or choose a playable world, use the
-[installation guide](../docs/INSTALL.md). This directory is for reviewing what
-was shipped and which checks passed.
+Use the [installation guide](../docs/INSTALL.md) to choose the dependencies and
+world downloads for WWPG 0.2.13. This directory records what shipped and which
+checks passed.
 
-## Current stable: 0.2.12
+## 0.2.13
+
+[Downloads](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.13)
+· [Acceptance](0.2.13/ACCEPTANCE.md) · [Verified file list](0.2.13/download-layout.json).
+Includes the scheduler, native allocation and terminal cache fixes.
+
+## Historical stable: 0.2.12
 
 [Downloads](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.12)
 · [Acceptance](0.2.12/ACCEPTANCE.md).

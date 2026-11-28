@@ -159,6 +159,7 @@ test('release snapshots retain their exact selected source bytes and immutable r
     );
     assert.equal(manifest.commit, release.commit);
     assert.equal(manifest.tag, release.tag);
+    assert.equal(manifest.documentationCommit, release.documentationCommit);
     for (const [path, expected] of Object.entries(manifest.files))
       assert.equal(
         createHash('sha256')
@@ -176,10 +177,10 @@ test('release snapshots retain their exact selected source bytes and immutable r
         'src/main/resources/data/wwpg_pinout/programs/acceptance.lua',
       ].sort(),
     );
-    assert.match(
-      html(`/docs/${release.version}/install/`),
-      new RegExp(release.commit),
-    );
+    const documentationCommit = release.documentationCommit ?? release.commit;
+    assert.ok(html(`/docs/${release.version}/install/`).includes(
+      `${project.repository}/blob/${documentationCommit}/docs/INSTALL.md`,
+    ));
   }
 });
 
@@ -508,7 +509,7 @@ test('current release pages link only to published top-level downloads, includin
   }
 });
 
-test('generated references preserve released bytes, export only supported packages, and have working local destinations', () => {
+test('generated references verify frozen bytes, export only supported packages, and have working local destinations', () => {
   const parsed = new Map();
   const documentFor = (path) => {
     if (!parsed.has(path))
@@ -524,6 +525,16 @@ test('generated references preserve released bytes, export only supported packag
     assert.equal(manifest.commit, release.commit);
     assert.deepEqual(manifest.packages, release.api.packages);
     assert.deepEqual(manifest.artifacts, release.api.artifacts);
+    if (release.api.hardenReferenceSnapshot) {
+      const searchScripts = release.api.references.map(({ id }) => `${id}/search-page.js`);
+      for (const [file, digest] of Object.entries(manifest.releasedScripts)) {
+        assert.ok(searchScripts.includes(file));
+        assert.match(digest, /^[a-f0-9]{64}$/);
+        assert.notEqual(manifest.files[file], digest);
+      }
+      for (const file of searchScripts)
+        assert.match(readFileSync(resolve(base, 'java-reference', file), 'utf8'), /searchLink\.text\(href\);/);
+    }
     for (const reference of release.api.references) {
       const packages = readFileSync(
         resolve(base, 'java-reference', reference.id, 'element-list'),

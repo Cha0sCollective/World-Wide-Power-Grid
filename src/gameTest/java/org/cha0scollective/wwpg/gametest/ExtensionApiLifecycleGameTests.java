@@ -18,6 +18,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.cha0scollective.wwpg.api.MeasurementStatus;
 import org.cha0scollective.wwpg.api.neoforge.ElectricalMeasurements;
+import org.cha0scollective.wwpg.wiring.TerminalCache;
 import org.patryk3211.powergrid.electricity.GlobalElectricNetworks;
 import org.patryk3211.powergrid.electricity.wire.BlockWireEndpoint;
 
@@ -332,7 +333,8 @@ public final class ExtensionApiLifecycleGameTests {
         }).thenExecute(()-> {
             // Reproduce cold startup's fresh sidecar cache without replacing the
             // shared world simulator or affecting another acceptance fixture.
-            forgetTerminalGeometry(level,load);
+            var oldGeometry = TerminalCache.get(level).api().remove(load);
+            h.assertTrue(oldGeometry != null, "Partial replacement needs cached API terminal geometry to discard");
             DelayedEntityLoads.hold(level,chunk,100);level.setChunkForced(chunk.x,chunk.z,true);level.getChunkAt(source);
             h.assertTrue(!level.areEntitiesLoaded(chunk.toLong()),"Partial replacement did not delay real saved wire entities");
             h.assertTrue(saved(h,load).getDouble("StoredVoltage")>1,"Partial replacement lost storage before its first solve");
@@ -365,14 +367,6 @@ public final class ExtensionApiLifecycleGameTests {
         }).thenSucceed();
     }
 
-    @SuppressWarnings("unchecked")
-    private static void forgetTerminalGeometry(net.minecraft.server.level.ServerLevel level,BlockPos pos) {
-        try {
-            var field=org.cha0scollective.wwpg.extension.ApiTerminals.class.getDeclaredField("HOLDERS");field.setAccessible(true);
-            var worlds=(java.util.Map<net.minecraft.world.level.Level,java.util.Map<BlockPos,?>>)field.get(null);
-            var holders=worlds.get(level);if(holders!=null)holders.remove(pos);
-        } catch(ReflectiveOperationException error) {throw new IllegalStateException("Cannot reproduce a scoped cold terminal discovery",error);}
-    }
     private static void example(GameTestHelper h,BlockPos pos,String name) {
         var id=ResourceLocation.fromNamespaceAndPath("wwpg_api_example",name);
         h.assertTrue(BuiltInRegistries.BLOCK.containsKey(id),"Independent API add-on missing: "+id);

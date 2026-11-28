@@ -1,10 +1,10 @@
 # Documentation
 
-These guides describe **WWPG 0.2.12**, its supported stationary factories and
+These guides describe **WWPG 0.2.13**, its supported stationary factories and
 **extension API 1.0.0**.
 Start with the page that matches what you want to do. The [circuit library](CIRCUIT_LIBRARY.md)
 and [control promotion record](developer/CONTROL_PROMOTION_028.md) describe the
-retained improvements; [acceptance](../release/0.2.12/ACCEPTANCE.md) preserves
+retained improvements; [acceptance](../release/0.2.13/ACCEPTANCE.md) preserves
 the completed coverage and actual source and artifact identities.
 
 ## Play and run a server
@@ -33,7 +33,8 @@ The combined Stationary Yard requires Pinout and CC:Tweaked and includes the ord
 | Build WWPG or run development checks | [Development](DEVELOPMENT.md) |
 | Choose focused, full headless or graphical checks | [Testing process](TESTING.md) |
 | See what each current GameTest actually checks | [GameTest coverage reference](GAMETEST_REFERENCE.md) |
-| Work on the unreleased guarded native solver | [Native safety development](NATIVE_SAFETY_DEVELOPMENT.md) |
+| Build or verify the guarded native solver | [Native safety development](NATIVE_SAFETY_DEVELOPMENT.md) |
+| Report a security issue privately | [Security policy](../SECURITY.md) |
 | Submit a change | [Contributing](../CONTRIBUTING.md) |
 | Understand preserved behavior and intentional model differences | [Upstream behavior](UPSTREAM_BEHAVIOR.md) |
 | Understand API release requirements | [API release checks](API_RELEASE_CHECKS.md) and [completed API plan](EXTENSION_API_PLAN.md) |

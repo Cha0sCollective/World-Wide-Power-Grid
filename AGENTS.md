@@ -15,9 +15,9 @@ never relabel old evidence or interrupted runs as fresh passes.
 
 For future release campaigns, freeze the current recommended runtime set before
 running acceptance. Full headless acceptance runs only on that recommended
-loader, across both operating systems, solvers and BASE/PINOUT profiles. Other
+loader, across both operating systems, solvers and BASE/ADDONS profiles. Other
 loaders use separately requested focused loading checks, not full acceptance.
-The current recommendation is NeoForge 21.1.262, PG 0.6.2 and CEE 1.1.4;
+The current recommendation is NeoForge 21.1.266, PG 0.6.2 and CEE 1.1.4;
 compatible optional jars must match that loader. Record actual loaded versions
 and hashes. Keep minimum SDK compile dependencies and historical evidence
 separate. Changing this recommendation does not authorize a suite run.

@@ -21,9 +21,10 @@ lanes, and the publisher validates it without launching tests.
 ## Select release runtime dependencies
 
 Freeze the **current recommended runtime set** rather than adding each new
-loader to full acceptance. The recommendation is **NeoForge 21.1.262, PG 0.6.2
-and CEE 1.1.4**, with Create 6.0.10 and Architectury 13.0.12 for 0.2.9. PINOUT uses
-CC:Tweaked 1.120.2: 1.121.0 requires NeoForge 21.1.265 or newer. Minimum SDK
+loader to full acceptance. The recommendation is **NeoForge 21.1.266, PG 0.6.2
+and CEE 1.1.4**, with Create 6.0.10 and Architectury 13.0.12. The computer profile
+uses the locked CC:Tweaked 1.121.0 jar. Focused probes on older loaders keep
+separate compatible inputs. Minimum SDK
 compile dependencies remain separate; the CEE 1.1.3 compile input does not
 change the locked CEE 1.1.4 gameplay dependency. Record actual loaded versions
 and hashes, not just resolver choices.
@@ -260,9 +261,9 @@ identity, after checking artifact equivalence. A partial retry is not a fresh
 pass of both installations.
 
 BASE excludes optional integrations and SDK example mods. ADDONS loads the
-recommended pinned CC:Tweaked 1.120.2, Pinout, Gauged Wires and Power Components,
-plus both SDK examples. These same jars are retained when only the loader
-changes; the runtime audit verifies their actual hashes, including on newer loaders.
+locked CC:Tweaked, Pinout, Gauged Wires and Power Components jars, plus both SDK
+examples. The computer dependency uses the pin compatible with the selected
+loader, and the runtime audit verifies the actual loaded hashes.
 The report records the actual existing `PINOUT` installation profile for ADDONS;
 this does not rename historical profiles or mean Pinout is the only addon.
 The loaded jars are checked against the frozen hashes. Small powered probes
