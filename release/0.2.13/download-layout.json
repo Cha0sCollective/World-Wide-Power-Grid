@@ -5,7 +5,7 @@
   "api_version": "1.0.0",
   "repository": "Cha0sCollective/World-Wide-Power-Grid",
   "source_sha": "2a98c989028f7070eeafe82e2740824319398fcd",
-  "accepted_bundle_sha256": "f444a7d7fc76952bb82a14b3280853bfc33c73a3d48c3c5f9abb207702d0b2d3",
+  "accepted_bundle_sha256": "776c4d9dcc02ac4a23455bdb6abcf01e4650211d3f11a8d29c3bf16e8b4d5d9a",
   "notes_sha256": "63e67016536295ad0d39ea6539409dae83bf38f3d3407027feb38ea551c9773f",
   "assets": [
     {
@@ -20,17 +20,17 @@
     },
     {
       "filename": "wwpg-0.2.13-developer-sdk.zip",
-      "sha256": "8d41e835eafa3b6aa65b878b219d6a79edc50842085c8fb3135a8c23c02276c9",
-      "bytes": 1059487
+      "sha256": "68c7697bc44c79f3970a3c8d29b9ec7d4e842108951f786f41b01d85f8498112",
+      "bytes": 1059505
     },
     {
       "filename": "wwpg-0.2.13-verification.zip",
-      "sha256": "f444a7d7fc76952bb82a14b3280853bfc33c73a3d48c3c5f9abb207702d0b2d3",
-      "bytes": 80306634
+      "sha256": "776c4d9dcc02ac4a23455bdb6abcf01e4650211d3f11a8d29c3bf16e8b4d5d9a",
+      "bytes": 80307556
     },
     {
       "filename": "wwpg-0.2.13-checksums.txt",
-      "sha256": "ec4d9c4d5e126e6e60da710a9f546ea02f61f9b8b33d423c6368fe4c74bae037",
+      "sha256": "5f766f6e522e66a473b6c04faa360ad7f4e7b59093988b188deeb8e9c2a24e3f",
       "bytes": 370
     }
   ]
