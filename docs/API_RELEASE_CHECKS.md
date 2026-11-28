@@ -1,20 +1,20 @@
 # Extension API release checks
 
-Future `separated-v2` records use the [testing process](TESTING.md): full
+Current `separated-v2` records use the [testing process](TESTING.md). Full
 headless and graphical acceptance are independent gates with named coverage.
-The legacy matrices and screenshot counts below describe their original
-acceptance policy and remain required when validating those historical records.
+The [0.2.13 acceptance record](../release/0.2.13/ACCEPTANCE.md) identifies the
+actual 258 headless checks, 12 graphical scenarios and frozen SDK inputs.
 
 This guide is for maintainers building and verifying a WWPG release. Add-on
 developers should start with the [public API contract](EXTENSION_API.md) and the
 two [example projects](../examples/extension-addon/README.md) and
 [upstream example](../examples/cee-addon/README.md).
 
-WWPG 0.2.1 and extension API 1.0.0 are published. The
-[final verification record](../release/0.2.1/verification.json) identifies the
-accepted artifacts and evidence; the [original acceptance plan](EXTENSION_API_PLAN.md)
-preserves the release requirements. The commands below reproduce those checks.
-Use fresh output paths for a new attempt and keep earlier records unchanged.
+For 0.2.13, use [the publishing guide](RELEASING.md) to package the accepted
+runtime and API 1.0.0. Check the public API jars against the preceding release
+and bind independent example and starter proofs to the frozen SDK. For changes
+to guides alone, use a separate documentation snapshot tied to the accepted
+runtime source. Keep earlier evidence and use fresh paths for any new attempt.
 
 Full-suite runs now require an explicit user request. A version-only runtime
 release may carry forward prior passing acceptance with an `acceptance_reuse`
@@ -25,6 +25,13 @@ executable bytes must remain equivalent. Run focused checks for new SDK content
 and packaging. The release record must distinguish reuse from fresh passes;
 interrupted campaigns remain interrupted. Changed runtime code needs new full
 acceptance when the user requests the end-of-day suite.
+
+## Historical evidence formats
+
+The [0.2.1 verification record](../release/0.2.1/verification.json) and
+[original acceptance plan](EXTENSION_API_PLAN.md) describe the first API 1.0.0
+release. The legacy matrices and screenshot counts below apply to the runs
+recorded under those policies.
 
 For preserved full local Windows acceptance, `retained_windows_acceptance`
 binds its original campaign, hash ledger, 140 process outcomes, 95 unit checks,
@@ -142,7 +149,7 @@ python tools/package_api_release.py --manifest release/0.2.1/verification.json -
 python tools/package_api_release.py --manifest release/0.2.1/verification.json --output build/distributions/wwpg-0.2.1-release.zip --release
 ```
 
-### Manifest fields and artifact roles
+### Historical manifest fields and artifact roles
 
 The input format has `schema: 1`, `wwpg_version: "0.2.1"`,
 `api_version: "1.0.0"`, and
@@ -259,10 +266,10 @@ real-client acceptance, failed-run review, and final package approval remain
 separate. For an already downloaded run, use `--run-json`, `--jobs-json`,
 `--artifact-index`, and `--artifacts` instead of `--collect-ci`.
 
-### Adjustable-load starter in the next SDK
+### Adjustable-load starter proof in the original SDK policy
 
-Do not rebuild existing SDK assets. A future release includes `authoring_starter` with locked `source` ZIP and `proof` descriptors in the accepted manifest. The proof names the frozen `source_sha`, `source_archive_sha256`, `compiled_against_api_sha256`, `uses_wwpg_project_classes: false`, and locked `compiled_output`, `build_log` and `dependency_proof`. The latter is the actual `sdkProvenance` output (`coordinate`, `api_sha256`, `jar_sha256`, empty `wwpg_project_dependencies`).
+The historical policy records `authoring_starter` with locked `source` ZIP and `proof` descriptors in the accepted manifest. The proof names the frozen `source_sha`, `source_archive_sha256`, `compiled_against_api_sha256`, `uses_wwpg_project_classes: false`, and locked `compiled_output`, `build_log` and `dependency_proof`. The latter is the actual `sdkProvenance` output (`coordinate`, `api_sha256`, `jar_sha256`, empty `wwpg_project_dependencies`).
 
 `gameplay` contains four locked reports: Windows/Linux × NATIVE/JAVA, each binding the exact runtime and starter jar hashes. Required `checks` are `controls`, `native_tools`, `unavailable`, `cold_restart_before_solve`, `actual_chunk_reload`, `replacement`, and `dedicated_server`; `evidence` holds actual locked logs and observations. `graphical` holds separate real-client reports for each backend, binding both jar hashes, `controls: true`, `native_tools: true`, and locked logs/screenshots. Summary booleans cannot replace the actual observations. The ZIP must retain Unix origin with executable `gradlew` and ordinary files non-executable.
 
-Documentation publication can proceed before those future release gates. The October 12 starter was subsequently checked in Linux software-rendered clients on both backends through Dev Suite; this does not certify Steam Deck hardware or the next SDK release. Finish the remaining client checks against the next release's frozen artifacts.
+The October 12 starter was subsequently checked in Linux software-rendered clients on both backends through Dev Suite. Those observations apply only to that setup. For the current starter, use the named SDK checks and graphical scenarios in [Testing](TESTING.md).

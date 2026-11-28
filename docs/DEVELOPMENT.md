@@ -21,15 +21,12 @@ Windows wrapper. Use a Python interpreter for the `python` commands.
 
 ## Build and launch locally
 
-The [dependency lock](../release/artifacts.json) records the pinned upstream
-artifacts. The optional `PINOUT` profile adds the
-[locked Pinout and CC:Tweaked versions](../release/optional-artifacts.json).
-The ordinary build produces `build/libs/wwpg-0.2.2-beta.3.jar`.
-
-The compile baseline remains NeoForge 21.1.231. Use `-Pneo_version=21.1.248`
-to build or launch with that loader, including the independent examples.
-[Version compatibility](VERSION_COMPATIBILITY.md) describes the runtime
-declarations and the additional matrix checking a frozen jar on 21.1.248.
+The [dependency lock](../release/artifacts.json) records the upstream inputs.
+The ordinary build produces `build/libs/wwpg-0.2.13.jar`. GameTests use a
+separate companion jar. Release acceptance runs on NeoForge 21.1.266 with
+PG 0.6.2 and CEE 1.1.4. The independent SDK examples retain their own minimum
+compile inputs. See [version compatibility](VERSION_COMPATIBILITY.md) for
+focused loader probes and [testing](TESTING.md) for optional ADDONS inputs.
 
 ```sh
 ./gradlew build --no-daemon
@@ -69,8 +66,9 @@ solve or changes its measurement, storage or gameplay handling.
 
 ## Electrical lifecycle and persistence
 
-`BASE` has 204 inherited packaged checks. `PINOUT` has 208, including the optional
-integration. The API fixtures below add their own checks.
+The headless catalog assigns core electrical checks to `BASE` and checks that
+exercise optional mods to `ADDONS`. For a focused direct Gradle launch,
+`testProfile` still takes `BASE` or `PINOUT` and selects the world edition.
 
 Choose a new run directory, run `SETUP` once, then run `VERIFY` three times. Each
 command starts a separate server process; all three restart passes must succeed.
@@ -90,9 +88,10 @@ overwriting the failure. `run_checked.py` captures thread dumps on a timeout and
 terminates its owned processes. A timeout or successful retry alone does not
 establish a fix.
 
-The [CI workflow](../.github/workflows/build.yml) runs all eight combinations of
-Windows/Linux, native/Java, and base/Pinout. It also runs the reference circuits,
-legacy example worlds, dedicated yards, API fixtures, and extracted-world restarts.
+The manually requested [full headless plan](TESTING.md#inspect-a-selection-first)
+covers Windows/Linux, Native/Java and BASE/ADDONS. Its catalog includes reference
+circuits, API fixtures, dedicated yards and exact archive reopens. Ordinary PRs
+run focused checks.
 
 ## Loading-change regression checks
 
@@ -137,12 +136,12 @@ graphical helper are test-only and excluded from runtime downloads.
 
 ## Build and reopen a Stationary Test Yard
 
-Use a dedicated `wwpg_yard` directory, separate from the regression worlds:
+Use a dedicated `wwpg_yard` directory. The release exports the combined Pinout yard:
 
 ```sh
-./gradlew runPackagedGameTestServer -PtestNamespaces=wwpg_yard -PtestProfile=BASE -PtestDirectory=run/yard-base --no-daemon
-python tools/export_stationary_yard.py --target 0.2.2-beta.3 --run run/yard-base --jar build/libs/wwpg-0.2.2-beta.3.jar --profile BASE --output build/distributions/yard-base.zip
-python tools/reopen_stationary_yard.py build/distributions/yard-base.zip --run run/exact-yard-base
+./gradlew runPackagedGameTestServer -PtestNamespaces=wwpg_yard -PtestProfile=PINOUT -PtestDirectory=run/yard-pinout --no-daemon
+python tools/export_stationary_yard.py --target 0.2.13 --run run/yard-pinout --jar build/libs/wwpg-0.2.13.jar --profile PINOUT --output build/distributions/yard-pinout.zip
+python tools/reopen_stationary_yard.py build/distributions/yard-pinout.zip --run run/exact-yard-pinout
 ```
 
 The exporter requires matching packaged proofs, coverage records for the claimed
@@ -189,37 +188,30 @@ the next launch. An ordinary restart test cannot replace that sequence.
 
 ## Check the playable API Workshop with real clients
 
-The [API Workshop guide](EXTENSION_API_WORKSHOP.md) covers building, exporting,
-reopening, and operating the example save. Its Windows runner starts graphical
-and real two-client sessions against the five frozen runtime/API/example jars:
+The [API Workshop guide](EXTENSION_API_WORKSHOP.md) covers operating the example
+save. For current release checks, bind the frozen exported worlds and starter
+proof as described in [graphical acceptance](TESTING.md#separate-local-graphical-acceptance).
+The Windows runner supports individual integrated and real TCP scenarios. List
+the planned scenarios before choosing one:
 
 ```powershell
-./tools/accept_api_clients.ps1 -Batch api-acceptance -SourceSha <frozen-commit> -Mode Both -ColdRestarts -Python python
+python tools/test_suites.py plan graphical
 ```
 
-Replace `<frozen-commit>` with the full 40-character source SHA. Build and resolve
-the dependencies first; the runner uses offline launches. Use a new batch name
-after a failed attempt. It records the exact world ZIP and artifact hashes for
-each profile and backend. Graphical checks exercise native tools and menus;
-multiplayer checks use a dedicated server and two real TCP clients.
-
-Run one local Gradle build or runtime preparation at a time. The multiplayer JVMs
-launch from one prepared specification, avoiding overlapping Gradle-generated
-response files. Match every process to the same frozen source and jars.
+Use a fresh attempt directory after a failure. The runner records the exact world
+ZIP and artifact hashes for each edition and backend. Run graphical sessions
+serially on the Windows desktop.
 
 ## Verify and package a release
 
-[API release checks](API_RELEASE_CHECKS.md) defines the complete gate: twelve
-locked SDK/runtime/example artifacts, first-release classfile snapshots, eight
-CI jobs, two exact extracted-SDK builds, four accepted world ZIPs, eight
-graphical/two-client API records, and retained failure closures. Counts come from
-executed records. The progress record marks a stage complete only after its gate
-passes.
+[Publishing a release](RELEASING.md) requires independently passing headless
+and graphical records. [API release checks](API_RELEASE_CHECKS.md) explains SDK
+builds and classfile checks. See the [0.2.13 acceptance record](../release/0.2.13/ACCEPTANCE.md)
+for the exact environment and completed coverage.
 
 `tools/package_api_release.py --release` validates the locked manifest and
 assembles the bundle. Its default candidate mode does not establish publication
 or API freeze. Keep earlier artifacts and failed attempts unchanged.
-[Final 0.2.0 verification](../release/0.2.0/verification.json) binds the accepted release.
 
 Follow [Publishing a release](RELEASING.md) to turn that accepted bundle into
 the five public downloads, generate short notes, and upload a verified GitHub draft.

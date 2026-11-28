@@ -85,7 +85,7 @@ class CeeCampaignChecks(unittest.TestCase):
         self.assertEqual(len(jobs),286)
         self.assertEqual({(j['platform'],j['backend'],j['profile']) for j in jobs if 'backend' in j},
                          {(p,b,f) for p in spec['platforms'] for b in spec['backends'] for f in spec['headless_profiles']})
-        self.assertEqual({j['loader'] for j in jobs if 'loader' in j},{'21.1.262'})
+        self.assertEqual({j['loader'] for j in jobs if 'loader' in j},{spec['runtime_loader']})
         self.assertTrue(all(j['lane']=='headless' for j in jobs))
 
     def test_development_keeps_every_baseline_job_and_all_cee_groups(self):

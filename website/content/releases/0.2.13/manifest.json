@@ -1,0 +1,18 @@
+{
+  "version": "0.2.13",
+  "tag": "0.2.13",
+  "commit": "2a98c989028f7070eeafe82e2740824319398fcd",
+  "documentationCommit": "302c911edfcd11852e550a8e1a840fb8e98f2415",
+  "files": {
+    "docs/INSTALL.md": "a5c28e50b8095643580452f647c25cf3c254c7bb2e01fcf35cc9c422fcb01330",
+    "docs/SUPPORT.md": "b8626ff4e807c0129762f7caf3f71d8848ba99fd7913b488bb95215c7b9404cd",
+    "docs/STATIONARY_WIRING.md": "51a3a405ba6cfd152ec2f155045f58c34a74c681324afa411d51da7cb9e803e6",
+    "docs/STATIONARY_YARD.md": "d709cb71f4c863b561337d77f6def205745d6ae43c161dc54d3827ce320ba36b",
+    "docs/EXTENSION_API_WORKSHOP.md": "7835052fbda000cca8976567a4411c16bf13f903636bf103644dc8e5a3bc1bb8",
+    "docs/EXTENSION_API.md": "a9efcbe320620533ce2d01a86b67200f7f97646cc758a4aeac2249b24bf602f6",
+    "examples/extension-addon/README.md": "481d20ad6d40060ff077c33ed778c103a236ae4ebb0b39fffc768a4a7d78387b",
+    "examples/cee-addon/README.md": "bcad6885c67141db82bbfa331e7aec125591a53e61c6725abd85a7895b86991a",
+    "src/main/resources/data/wwpg_pinout/programs/yard/wwpg.lua": "3a0206e10cc6ce5c2dec4d5815d0550ae42ba7787d8ec448af4903533d4e8d79",
+    "src/main/resources/data/wwpg_pinout/programs/acceptance.lua": "f110850ec75e6e623d879b7934c8437aee1854b6283902a8f647633b6ed7e82b"
+  }
+}

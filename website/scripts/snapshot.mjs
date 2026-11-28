@@ -17,9 +17,12 @@ for (const release of project.releases) {
   ).trim();
   if (commit !== release.commit)
     throw new Error(`Tag ${release.tag} does not match its pinned commit`);
-  const files = [
+  const documentationCommit = release.documentationCommit ?? commit;
+  const sources = [
     ...release.guides.map((g) => g.source),
     ...(release.extraSources ?? []),
+  ];
+  const programs = [
     'src/main/resources/data/wwpg_pinout/programs/yard/wwpg.lua',
     'src/main/resources/data/wwpg_pinout/programs/acceptance.lua',
   ];
@@ -27,15 +30,17 @@ for (const release of project.releases) {
     version: release.version,
     tag: release.tag,
     commit,
+    ...(release.documentationCommit ? { documentationCommit } : {}),
     files: {},
   };
   const destination = resolve(website, 'content/releases', release.version);
-  for (const path of files) {
+  for (const path of [...sources, ...programs]) {
+    const revision = programs.includes(path) ? commit : documentationCommit;
     const bytes = execFileSync('git', [
       '-C',
       repo,
       'show',
-      `${commit}:${path}`,
+      `${revision}:${path}`,
     ]);
     const target = resolve(destination, path);
     if (existsSync(target) && !readFileSync(target).equals(bytes))

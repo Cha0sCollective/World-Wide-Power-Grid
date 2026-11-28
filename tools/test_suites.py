@@ -23,7 +23,9 @@ PINOUT_MODS = ('pinout', 'computercraft')
 
 
 def external_mods(spec):
-    return {item['role']: item for item in spec.get('loader_compatibility', {}).get('artifacts', [])}
+    probe_artifacts = {item['role']: item for item in spec.get('loader_compatibility', {}).get('artifacts', [])}
+    release_artifacts = {item['role']: item for item in spec.get('release_optional_artifacts', [])}
+    return probe_artifacts | release_artifacts
 
 
 def read(path):

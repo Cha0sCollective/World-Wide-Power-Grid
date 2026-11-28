@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased
+
+### 0.2.13-dev.cee120.1
+
+- Integrate the 0.2.13 failed-frame recovery, native diagnostics and per-level
+  terminal caches while retaining the CEE 1.2 graph/results adapters and fixes.
+- Align development with NeoForge 21.1.266 and CC:Tweaked 1.121.0. New candidate
+  checks are separate from the published `.12` alpha's acceptance.
+
+## 0.2.13
+
+- Restore electrical state after failed callbacks, keep incomplete readings unavailable, and check the solve phase before retiring terminals.
+- Clear stale results after native allocation failures and report the operation, dimension and matrix size. Warn at startup when Power Grid or CEE timing settings need attention.
+- Keep terminal caches separate for each world so shutting down an integrated server leaves the client’s cache available until it unloads.
+- Document private security reporting contacts.
+
 ## CEE 1.2 development and alpha releases
 
 ### [0.2.12-dev.cee120.1](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.12-dev.cee120.1) — 22 November 2026

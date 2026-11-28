@@ -1,4 +1,20 @@
-# What the current GameTests actually check
+# What the GameTests check
+
+For stable WWPG 0.2.13, its [test catalog](https://github.com/Cha0sCollective/World-Wide-Power-Grid/blob/0.2.13/tools/test-suites.json) classifies 77
+namespaces. The [0.2.13 acceptance record](../release/0.2.13/ACCEPTANCE.md)
+records the 258 planned headless entries and 12 separate graphical scenarios
+that passed on CEE 1.1.4. The CEE 1.2 preparation branch has additional modern
+fixtures and separate acceptance. Use `python tools/test_suites.py audit` for
+its live inventory.
+
+| Recent coverage | Where to look |
+| --- | --- |
+| CEE contact damages appropriately, preserves native insulation immunity and withdraws readings on rejection | [Electrocution GameTests](../src/cee12GameTest/java/org/cha0scollective/wwpg/gametest/cee12/ElectrocutionGameTests.java) |
+| Floating, grounded and bonded CEE windings report the expected references and differential voltage | [Transformer reference GameTests](../src/cee12GameTest/java/org/cha0scollective/wwpg/gametest/cee12/TransformerReferenceGameTests.java) |
+| Rejecting terminal removal during a solve preserves its owner and wires. Rejected electrical updates hold add-on history. | [API ownership GameTests](../src/gameTest/java/org/cha0scollective/wwpg/gametest/ExtensionApiOwnershipGameTests.java) |
+| Cold saves, delayed wire loading, chunk unload and replacement preserve the correct level's terminal ownership | [API lifecycle GameTests](../src/gameTest/java/org/cha0scollective/wwpg/gametest/ExtensionApiLifecycleGameTests.java) |
+
+## Archived method inventory
 
 Source audit: **23 October 2026**, checkout
 `9e7083d0c02c2bd45dd2f9e2f23027cbc9b02eac` (WWPG 0.2.2).
@@ -25,7 +41,7 @@ model guards; see [CIO checks](CIO_COMPATIBILITY.md#developer-checks-and-boundar
 The optional [Sable coordinate fixtures](../src/gameTest/java/org/cha0scollective/wwpg/gametest/SableTerminalPickingGameTests.java)
 cover translated/rotated/scaled/interpolated poses, exposed pins, panel covers,
 reach, obstruction and live sublevel membership. These opt-in namespaces are
-classified separately from ordinary BASE/PINOUT full acceptance.
+classified separately from that snapshot's ordinary BASE/PINOUT acceptance.
 
 ## Inventory and how to read it
 

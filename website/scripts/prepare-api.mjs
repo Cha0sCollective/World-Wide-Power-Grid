@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { assertFrozenManifest } from './frozen-manifest.mjs';
+import { renderReferenceScript } from './reference-script.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const repo = resolve(root, process.argv[2] ?? '..');
@@ -137,6 +138,7 @@ if (
 // Freeze the exact generated reference shipped in the release, rather than a
 // new Javadoc timestamp. The same release's API-only tasks are checked above.
 const files = {};
+const releasedScripts = {};
 const contents = new Map();
 const packageList = (path) =>
   readFileSync(resolve(path, 'element-list'), 'utf8')
@@ -172,7 +174,9 @@ for (const ref of api.references) {
       if (entry.isDirectory())
         collect(resolve(directory, entry.name), relative + '/');
       else {
-        const bytes = readFileSync(resolve(directory, entry.name));
+        const released = readFileSync(resolve(directory, entry.name));
+        const bytes = api.hardenReferenceSnapshot ? renderReferenceScript(relative, released) : released;
+        if (bytes !== released) releasedScripts[relative] = sha(released);
         contents.set(relative, bytes);
         files[relative] = sha(bytes);
       }
@@ -191,6 +195,7 @@ const manifest =
       packages: api.packages,
       artifacts: api.artifacts,
       files,
+      ...(api.hardenReferenceSnapshot ? { releasedScripts } : {}),
     },
     null,
     2,

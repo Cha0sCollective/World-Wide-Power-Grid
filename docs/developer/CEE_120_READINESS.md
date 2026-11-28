@@ -1,9 +1,41 @@
 # CEE 1.2 development readiness
 
-The preparation branch `dev/cee-120-readiness` integrates WWPG **0.2.12**,
-main commit `19b70bdb9f85f957e7d9e4ca0b7def3630577c85` (release source
-`bb7a78f0be2ebd7b43df516a737037389a80a595`). The current development candidate
-is `0.2.12-dev.cee120.1`, targeting CEE **1.2.0-132** and PG **0.6.2**.
+The preparation branch `dev/cee-120-readiness` integrates WWPG **0.2.13**,
+main commit `c5612cd` (release tag `2a98c989028f7070eeafe82e2740824319398fcd`).
+The current development candidate is `0.2.13-dev.cee120.1`, targeting CEE
+**1.2.0-132**, PG **0.6.2** and NeoForge **21.1.266**. The optional computer
+installation uses CC:Tweaked **1.121.0**. This is a new runtime; prior `.12`
+full headless acceptance and its exact-build graphical exception do not apply.
+
+## 0.2.13 baseline alignment
+
+Integrate failed-frame rollback/publication guards, native-allocation diagnostics,
+startup timing guidance and per-level terminal caches. The CEE 1.2 abort path
+uses the prepared compatibility graph and version-specific results factory;
+the legacy builder/result constructor cannot publish modern rejected frames.
+Retain existing modern contact, transformer, wire preview and warning-scope fixes.
+Published tags, alpha assets and historical acceptance remain immutable.
+
+Focused Windows verification on 28 November 2026 passed **47 packaged server
+checks**: 14 existing modern regressions and four terminal-ownership checks on
+each solver, five failed-frame recovery probes on each solver, and one native
+allocation-cleanup probe. The temporary recovery fixtures preserve the baseline
+assertions with CEE 132 property/result API adaptations. Actual bootstrap audits
+confirm CEE 1.2.0-132, PG 0.6.2, NeoForge 21.1.266, Create 6.0.10 and
+Architectury 13.0.12, plus the exact frozen player and companion hashes.
+The optional computer profile was not launched in these focused checks.
+
+All **24 selected JVM checks** and **96 runner/packaging checks** pass.
+The frozen 562-file source/configuration comparison still matches the tested
+build. Logs, helper sources/jars, runtime audits and `verification.json` are
+preserved in `local/baseline-0213/`. No full headless or graphical run was
+requested or performed for this merge. The earlier full `.12` evidence below
+remains historical.
+
+Candidate player SHA256:
+`f07e8cc7aae5087ca85c9b581c3ea2ae0216f0791d419771f5044c681c3dc803`.
+Companion SHA256:
+`b1dbf5929714a85fa7bb1ffe625b20389dc638e8671b0621b371eb41285445e1`.
 
 ## Full headless acceptance: 0.2.12-dev.cee120.1
 

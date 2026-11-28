@@ -51,8 +51,8 @@ class PlanningChecks(unittest.TestCase):
         self.assertTrue(all('operation' not in j and j['lane']=='headless' for j in jobs))
 
     def test_other_loaders_never_enter_full_acceptance(self):
-        self.assertEqual(suites.catalog()['loaders'],['21.1.262'])
-        for value in ('21.1.231','21.1.266'):
+        self.assertEqual(suites.catalog()['loaders'],['21.1.266'])
+        for value in ('21.1.231','21.1.262'):
             with self.assertRaises(ValueError):suites.plan('full-headless',loaders=[value])
             self.assertEqual({j['loader'] for j in loader.plan(value,'JAVA','BASE','windows-latest')},{value})
 

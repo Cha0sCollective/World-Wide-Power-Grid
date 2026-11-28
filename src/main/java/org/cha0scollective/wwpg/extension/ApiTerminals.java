@@ -12,6 +12,7 @@ import org.cha0scollective.wwpg.api.ElectricalDevice;
 import org.cha0scollective.wwpg.api.neoforge.ElectricalCapabilities;
 import org.cha0scollective.wwpg.api.neoforge.ElectricalProviders;
 import org.cha0scollective.wwpg.wiring.RemovedWires;
+import org.cha0scollective.wwpg.wiring.TerminalCache;
 import org.cha0scollective.wwpg.wiring.Terminals;
 import org.patryk3211.powergrid.electricity.GlobalElectricNetworks;
 import org.patryk3211.powergrid.electricity.WorldNetworks;
@@ -19,20 +20,16 @@ import org.patryk3211.powergrid.electricity.wire.BlockWireEndpoint;
 import org.patryk3211.powergrid.electricity.sim.node.OwnedFloatingNode;
 
 import java.util.HashMap;
-import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 
 /** Loaded-only capability discovery and native-wire geometry for stationary extensions. */
 public final class ApiTerminals {
-    private static final Map<Level, Map<BlockPos, ApiElectric>> HOLDERS = new IdentityHashMap<>();
-    private static final Map<Level, Map<BlockPos, String>> FAILURES = new IdentityHashMap<>();
-
     private ApiTerminals() {}
 
     /** Reads a capability without loading chunks, preparing a device, or creating a circuit. */
     public static ElectricalDevice device(Level level, BlockPos pos) {
-        if (level == null || pos == null || !level.hasChunkAt(pos)) return null;
+        if (level == null || pos == null || TerminalCache.get(level) == null || !level.hasChunkAt(pos)) return null;
         if (level instanceof ServerLevel server
                 && server.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) == null) return null;
         // A native PG/CEE device keeps its native simulation ownership. Declared
@@ -74,9 +71,10 @@ public final class ApiTerminals {
 
     /** The safe refresh already resolved this provider; do not query its capability twice. */
     private static ApiElectric updateHolder(Level level,BlockPos pos,ElectricalDevice device) {
-        if (device == null) return null;
+        var cache = TerminalCache.get(level);
+        if (cache == null || device == null) return null;
         try {
-            var entries = HOLDERS.computeIfAbsent(level, ignored -> new HashMap<>());
+            var entries = cache.api();
             var adapter = entries.get(pos);
             if (adapter == null) {
                 adapter = new ApiElectric(level, pos, device);
@@ -92,8 +90,7 @@ public final class ApiTerminals {
                 }
                 adapter.update(device);
             }
-            var failures = FAILURES.get(level);
-            if (failures != null) failures.remove(pos);
+            cache.apiFailures().remove(pos);
             return adapter;
         } catch (RuntimeException | LinkageError error) {
             failure(level, pos, "Electrical terminal discovery failed: " + error.getClass().getSimpleName() + ": " + error.getMessage());
@@ -152,22 +149,22 @@ public final class ApiTerminals {
 
     /** Current observed identities; callers must separately verify chunk readiness. */
     public static Map<BlockPos, ElectricalDevice> known(Level level) {
-        var entries = HOLDERS.get(level);
-        if (entries == null) return Map.of();
+        var cache = TerminalCache.get(level);
+        if (cache == null || cache.api().isEmpty()) return Map.of();
         var result = new HashMap<BlockPos, ElectricalDevice>();
-        for (var entry : entries.entrySet()) result.put(entry.getKey(), entry.getValue().device());
+        for (var entry : cache.api().entrySet()) result.put(entry.getKey(), entry.getValue().device());
         return Map.copyOf(result);
     }
 
     public static Map<BlockPos, String> failures(Level level) {
-        var result = FAILURES.get(level);
-        return result == null ? Map.of() : Map.copyOf(result);
+        var cache = TerminalCache.get(level);
+        return cache == null ? Map.of() : Map.copyOf(cache.apiFailures());
     }
 
     /** Existing geometry only; does not query a capability or allocate a sidecar. */
     public static ApiElectric existing(Level level, BlockPos pos) {
-        var entries = HOLDERS.get(level);
-        return entries == null ? null : entries.get(pos);
+        var cache = TerminalCache.get(level);
+        return cache == null ? null : cache.api().get(pos);
     }
 
     /** Persisted terminal identity lookup used before native CEE geometry can request an owner chunk. */
@@ -227,18 +224,20 @@ public final class ApiTerminals {
     }
 
     private static void failure(Level level, BlockPos pos, String reason) {
+        var cache = TerminalCache.get(level);
+        if (cache == null) return;
         String provider=ElectricalProviders.owner(Terminals.loadedState(level,pos).getBlock()).orElse("undeclared");
         String diagnostic=level.dimension().location()+" "+pos.toShortString()+" provider="+provider+": "+reason;
-        FAILURES.computeIfAbsent(level, ignored -> new HashMap<>()).put(pos.immutable(), ApiDiagnostics.detail(diagnostic));
+        cache.apiFailures().put(pos.immutable(), ApiDiagnostics.detail(diagnostic));
     }
 
     /** Safe-phase refresh. Missing unloaded capabilities retain their saved wire identities. */
     public static void refresh(ServerLevel level) {
         queueReplacedSavedOwners(level);
         retirePending(level);
-        var entries = HOLDERS.get(level);
-        if (entries == null) return;
-        for (var pos : List.copyOf(entries.keySet())) {
+        var cache = TerminalCache.get(level);
+        if (cache == null || cache.api().isEmpty()) return;
+        for (var pos : List.copyOf(cache.api().keySet())) {
             if (!ready(level, pos)) continue;
             try {
                 refreshPosition(level, pos);
@@ -249,8 +248,7 @@ public final class ApiTerminals {
     }
 
     private static ApiElectric refreshPosition(ServerLevel level, BlockPos pos) {
-        var entries = HOLDERS.get(level);
-        var current = entries == null ? null : entries.get(pos);
+        var current = existing(level, pos);
         var provider = device(level, pos);
         // A missing capability on the same loaded block can mean a provider is
         // temporarily unavailable. Air, another block, or a replaced loaded
@@ -284,18 +282,22 @@ public final class ApiTerminals {
     /** Marks only geometry ownership; saved wires and stable identity history survive unloading. */
     public static void chunkUnloaded(ChunkEvent.Unload event) {
         if (!(event.getLevel() instanceof Level level)) return;
-        var entries = HOLDERS.get(level);
-        if (entries == null) return;
+        var cache = TerminalCache.get(level);
+        if (cache == null || cache.api().isEmpty()) return;
         var chunk = event.getChunk().getPos();
-        entries.forEach((pos, adapter) -> {
+        cache.api().forEach((pos, adapter) -> {
             if ((pos.getX() >> 4) == chunk.x && (pos.getZ() >> 4) == chunk.z) adapter.suspended();
         });
     }
 
     /** Permanent replacement/removal only; chunk unload must not call this method. */
     public static void remove(Level level, BlockPos pos) {
-        var entries = HOLDERS.get(level);
-        var adapter = entries == null ? null : entries.remove(pos);
+        var cache = TerminalCache.get(level);
+        if (cache == null) return;
+        var entries = cache.api();
+        if (level instanceof ServerLevel server && entries.containsKey(pos))
+            ApiCircuits.requireRetirementAllowed(server);
+        var adapter = entries.remove(pos);
         if (level instanceof ServerLevel server && adapter != null) {
             adapter.captureReplacementParts();
             // Remove the API stamps and exact-reference couplings before native
@@ -357,8 +359,7 @@ public final class ApiTerminals {
             }
             identities.forget(adapter.persistentOwner());
         }
-        var failures = FAILURES.get(level);
-        if (failures != null) failures.remove(pos);
+        cache.apiFailures().remove(pos);
     }
 
     /** Detect unloaded-history replacements even when no wire tool or native lookup was used. */
@@ -429,6 +430,4 @@ public final class ApiTerminals {
         @Override public OwnedFloatingNode getNode(Level level) { return node; }
     }
 
-    public static void unload(Level level) { HOLDERS.remove(level); FAILURES.remove(level); }
-    public static void clear() { HOLDERS.clear(); FAILURES.clear(); }
 }
