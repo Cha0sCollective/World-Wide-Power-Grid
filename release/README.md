@@ -9,6 +9,11 @@ is the current stable release. To install it or choose a playable world, use the
 [installation guide](../docs/INSTALL.md). This directory is for reviewing what
 was shipped and which checks passed.
 
+## 0.2.13 preparation
+
+[Acceptance record](0.2.13/ACCEPTANCE.md). This candidate contains the
+scheduler, native allocation and terminal cache fixes.
+
 ## Current stable: 0.2.12
 
 [Downloads](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.12)

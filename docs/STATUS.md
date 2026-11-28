@@ -1,6 +1,6 @@
 # Current status
 
-**WWPG 0.2.12 is the current stable release.** Energized bare CEE wires can shock entities again, and isolated CEE transformer windings follow stock voltage readings.
+**WWPG 0.2.13** improves recovery after electrical errors and isolates terminal caches during world shutdown.
 Extension API **1.0.0** is unchanged. Use the [selected dependency set](INSTALL.md).
 
 ## What works
@@ -39,7 +39,7 @@ a repaired device. The [developer contract](EXTENSION_API.md) explains those rul
 
 The dashboard run on main passed 258 headless checks across Windows and Ubuntu, Native and Java, and BASE and ADDONS. All 12 Windows graphical scenarios passed. The release reuses those results after verifying a version-only change.
 
-The [0.2.12 acceptance record](../release/0.2.12/ACCEPTANCE.md) records the
+The [0.2.13 acceptance record](../release/0.2.13/ACCEPTANCE.md) records the
 frozen source, tested artifacts and exact world exports. The
 [0.2.8 acceptance record](../release/0.2.8/ACCEPTANCE.md) retains its historical
 Windows Native/BASE sparse-panel timeout and passing continuation.
