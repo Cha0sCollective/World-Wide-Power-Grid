@@ -159,6 +159,7 @@ test('release snapshots retain their exact selected source bytes and immutable r
     );
     assert.equal(manifest.commit, release.commit);
     assert.equal(manifest.tag, release.tag);
+    assert.equal(manifest.documentationCommit, release.documentationCommit);
     for (const [path, expected] of Object.entries(manifest.files))
       assert.equal(
         createHash('sha256')
@@ -176,10 +177,10 @@ test('release snapshots retain their exact selected source bytes and immutable r
         'src/main/resources/data/wwpg_pinout/programs/acceptance.lua',
       ].sort(),
     );
-    assert.match(
-      html(`/docs/${release.version}/install/`),
-      new RegExp(release.commit),
-    );
+    const documentationCommit = release.documentationCommit ?? release.commit;
+    assert.ok(html(`/docs/${release.version}/install/`).includes(
+      `${project.repository}/blob/${documentationCommit}/docs/INSTALL.md`,
+    ));
   }
 });
 

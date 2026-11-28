@@ -7,8 +7,178 @@
   "description": "Create: Electro Energetics and Power Grid, connected. Build shared stationary electrical circuits with native equipment, wires, and controls.",
   "modrinthUrl": null,
   "publicationReady": true,
-  "currentRelease": "0.2.7",
+  "currentRelease": "0.2.13",
   "releases": [
+    {
+      "version": "0.2.13",
+      "tag": "0.2.13",
+      "commit": "2a98c989028f7070eeafe82e2740824319398fcd",
+      "recordsCommit": "b2b240ab4368b78a590097ddc9e46903aa64318f",
+      "channel": "Stable",
+      "date": "2026-11-28",
+      "requirements": {
+        "Minecraft": "1.21.1",
+        "NeoForge": "21.1.266",
+        "Java": "21",
+        "Create": "6.0.10",
+        "Create: Electro Energetics": "1.1.4",
+        "Power Grid": "0.6.2",
+        "Architectury API": "NeoForge 13.0.12"
+      },
+      "optionalRequirements": {
+        "CC;CPG: Pinout": "0.2.1",
+        "CC:Tweaked": "1.121.0"
+      },
+      "downloads": {
+        "jar": "wwpg-0.2.13.jar",
+        "worlds": "wwpg-0.2.13-example-worlds.zip",
+        "checksums": "wwpg-0.2.13-checksums.txt",
+        "sdk": "wwpg-0.2.13-developer-sdk.zip",
+        "verification": "wwpg-0.2.13-verification.zip"
+      },
+      "bundles": {
+        "sdk": {
+          "file": "wwpg-0.2.13-developer-sdk.zip",
+          "sha256": "68c7697bc44c79f3970a3c8d29b9ec7d4e842108951f786f41b01d85f8498112",
+          "files": {
+            "wwpg-api-1.0.0.jar": "api/wwpg-api-1.0.0.jar",
+            "wwpg-cee-api-1.0.0.jar": "api/wwpg-cee-api-1.0.0.jar",
+            "wwpg-api-1.0.0-javadoc.jar": "api/wwpg-api-1.0.0-javadoc.jar",
+            "wwpg-cee-api-1.0.0-javadoc.jar": "api/wwpg-cee-api-1.0.0-javadoc.jar",
+            "wwpg-api-1.0.0-maven.zip": "maven/wwpg-api-1.0.0-maven.zip",
+            "wwpg-api-example-1.0.0-source.zip": "examples/wwpg-api-example-1.0.0-source.zip",
+            "wwpg-upstream-api-example-1.0.0-source.zip": "examples/wwpg-upstream-api-example-1.0.0-source.zip",
+            "tutorial-load-0.1.0-source.zip": "examples/tutorial-load-0.1.0-source.zip"
+          }
+        },
+        "worlds": {
+          "file": "wwpg-0.2.13-example-worlds.zip",
+          "sha256": "2fc3d6d63d5851b2d610d5ab968edc53aa39abaa43f65cb28e5d9787bcfa98a1",
+          "files": {
+            "wwpg-api-example-1.0.0.jar": "workshop-mods/wwpg-api-example-1.0.0.jar",
+            "wwpg-upstream-api-example-1.0.0.jar": "workshop-mods/wwpg-upstream-api-example-1.0.0.jar",
+            "wwpg-0.2.13-stationary-yard.zip": "worlds/wwpg-0.2.13-stationary-yard.zip",
+            "wwpg-0.2.13-api-workshop.zip": "worlds/wwpg-0.2.13-api-workshop.zip",
+            "wwpg-0.2.13-api-workshop-pinout.zip": "worlds/wwpg-0.2.13-api-workshop-pinout.zip",
+            "wwpg-0.2.13-benchmark-14650-nodes.zip": "worlds/wwpg-0.2.13-benchmark-14650-nodes.zip"
+          }
+        }
+      },
+      "guides": [
+        {
+          "source": "docs/INSTALL.md",
+          "slug": "install",
+          "title": "Install WWPG",
+          "description": "Exact dependencies, solver configuration, and installation for clients and servers."
+        },
+        {
+          "source": "docs/SUPPORT.md",
+          "slug": "compatibility",
+          "title": "Supported content",
+          "description": "Supported stationary equipment, native workflows, and the boundaries of this release."
+        },
+        {
+          "source": "docs/STATIONARY_WIRING.md",
+          "slug": "wiring",
+          "title": "Wiring and native tools",
+          "description": "Connect mixed terminals, use duplex cables, measure circuits, and repair native equipment."
+        },
+        {
+          "source": "docs/STATIONARY_YARD.md",
+          "slug": "example-worlds",
+          "title": "Explore the test yards",
+          "description": "A practical tour of the downloadable stationary worlds and optional computer-control exhibits."
+        },
+        {
+          "source": "docs/EXTENSION_API_WORKSHOP.md",
+          "slug": "workshop",
+          "title": "Extension API Workshop",
+          "description": "Try eleven stations using the two released example addons.",
+          "stopBefore": "## For maintainers: build and verify the save"
+        }
+      ],
+      "api": {
+        "version": "1.0.0",
+        "packages": [
+          "org.cha0scollective.wwpg.api",
+          "org.cha0scollective.wwpg.api.neoforge",
+          "org.cha0scollective.wwpg.api.cee"
+        ],
+        "verifier": "tools/verify_extracted_api_sdk.py",
+        "artifacts": {
+          "runtime": {
+            "file": "wwpg-0.2.13.jar",
+            "sha256": "33b4a756a4cd235433e9b646189c326b24b2aacb291eb7e10dd92ed98ee7121f"
+          },
+          "api": {
+            "file": "wwpg-api-1.0.0.jar",
+            "sha256": "a75b5fe80b58778b8fb871031fb60c829ff7f05d78880e1b8f5ae9eac5af8892"
+          },
+          "cee_api": {
+            "file": "wwpg-cee-api-1.0.0.jar",
+            "sha256": "d5792f888ddd4b72ef127d7dcfe8948ed2dcdcf9002f196ae974b8364dd3360a"
+          },
+          "example": {
+            "file": "wwpg-api-example-1.0.0.jar",
+            "sha256": "17ef99aa7fb06acab09efb67badd3b27aff30250167049177d952ee86b46fcef"
+          },
+          "upstream_example": {
+            "file": "wwpg-upstream-api-example-1.0.0.jar",
+            "sha256": "5ef5ab7ed965923d89834dc9823da5e110307559e11380cb650ec28db1acca11"
+          },
+          "maven": {
+            "file": "wwpg-api-1.0.0-maven.zip",
+            "sha256": "245ddae2fb85ee1fefdc2ddecab1c78c9e1aee2718532c4eb34705a8538fe57f"
+          },
+          "example_source": {
+            "file": "wwpg-api-example-1.0.0-source.zip",
+            "sha256": "cbf5d8f0ff92177dfa0d26ba8cb396dbd3c72aeecf14e9b4044518b29d9c3ff9"
+          },
+          "upstream_source": {
+            "file": "wwpg-upstream-api-example-1.0.0-source.zip",
+            "sha256": "a25d0e54407f0a2d64a51d4ae884ac619fbb8893c31cd260b668706505997dff"
+          },
+          "core_javadoc": {
+            "file": "wwpg-api-1.0.0-javadoc.jar",
+            "sha256": "e6ddb14543b760044aec0ad6fc8bce8cc6876ec491a697798ac8b6fc576f5735"
+          },
+          "cee_javadoc": {
+            "file": "wwpg-cee-api-1.0.0-javadoc.jar",
+            "sha256": "3fa5f76644dcf49f045f9078a5f66f0bd5a6084839f5ac29bbba80ab12eeade3"
+          }
+        },
+        "references": [
+          {
+            "id": "core",
+            "title": "Devices & NeoForge",
+            "artifact": "core_javadoc",
+            "packages": [
+              "org.cha0scollective.wwpg.api",
+              "org.cha0scollective.wwpg.api.neoforge"
+            ],
+            "javadocTask": "apiJavadoc",
+            "referenceDirectory": "build/docs/api"
+          },
+          {
+            "id": "cee",
+            "title": "CEE property adapters",
+            "artifact": "cee_javadoc",
+            "packages": [
+              "org.cha0scollective.wwpg.api.cee"
+            ],
+            "javadocTask": "ceeApiJavadoc",
+            "referenceDirectory": "build/docs/cee-api"
+          }
+        ]
+      },
+      "extraSources": [
+        "docs/EXTENSION_API.md",
+        "examples/extension-addon/README.md",
+        "examples/cee-addon/README.md"
+      ],
+      "compatibilityNote": "Release acceptance passed on NeoForge 21.1.266, PG 0.6.2 and CEE 1.1.4. Headless checks covered Windows and Ubuntu, Native and Java, and BASE and ADDONS. Graphical scenarios ran on Windows.",
+      "documentationCommit": "302c911edfcd11852e550a8e1a840fb8e98f2415"
+    },
     {
       "version": "0.2.7",
       "tag": "0.2.7",
