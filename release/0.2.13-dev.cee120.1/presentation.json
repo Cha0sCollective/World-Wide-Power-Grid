@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "repository": "Cha0sCollective/World-Wide-Power-Grid",
+  "documentation_ref": "0.2.13-dev.cee120.1",
+  "summary": "Updated experimental alpha for CEE 1.2.0 build 132, based on WWPG 0.2.13. All 286 full headless jobs passed; graphical acceptance has not been run for this build.",
+  "changes": [
+    "Improved electrical error handling.",
+    "Added a warning on startup when PG is not configured for 16 or 32 substeps.",
+    "Fixed a shutdown condition causing hangs."
+  ],
+  "installation": "Use Minecraft 1.21.1, Java 21, NeoForge 21.1.266, Create 6.0.10, CEE 1.21.1-1.2.0-132, Power Grid 0.6.2 and Architectury 13.0.12. Replace WWPG on client and server. Set PG multiTicks to 16. Test a copy of your world. The combined yard also requires CC:Tweaked 1.121.0 and Pinout 0.2.1.",
+  "optional_installation": "The combined Stationary Yard requires CC:Tweaked 1.121.0 and Pinout 0.2.1. Both API Workshops require the supplied example add-ons. See the installation guide for other optional mods."
+}

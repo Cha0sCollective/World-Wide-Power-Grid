@@ -26,8 +26,9 @@ preserved under `local/headless-0213-1/`. See `final-verification.json`,
 
 The CI player and companion are byte-identical to the local `build/libs/`
 artifacts, with the SHA256 values recorded below. This is new `.13` acceptance;
-it does not reuse `.12` results. No graphical lane was requested or run, no
-graphical exception has been approved for this candidate, and it is unpublished.
+it does not reuse `.12` results. No graphical lane was requested or run. On
+29 November 2026 the owner approved the notes, publication and a headless-only
+alpha exception for this exact build. The `.13` release record retains that scope.
 Subsequent acceptance-record edits change documentation only; the tested source
 and frozen artifact identities above remain the acceptance boundary.
 

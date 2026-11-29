@@ -58,6 +58,15 @@ it does not manufacture client evidence or broaden earlier alpha exceptions.
 This approval applies only to this exact build. See its
 [release record](../release/0.2.12-dev.cee120.1/README.md).
 
+The owner separately approved the **headless-only alpha exception** for
+`0.2.13-dev.cee120.1`, exact player SHA256
+`f07e8cc7aae5087ca85c9b581c3ea2ae0216f0791d419771f5044c681c3dc803`.
+`release_alpha_0213_exception.py` locks this player, its companion and SDK,
+all 286 headless entries from run 46193818729, 160 passing JVM tests per OS,
+the exact CEE 132 / PG 0.6.2 dependency inputs, fresh world exports/reopens
+and the approved notes. Only graphical acceptance is excepted, with explicit
+disclosure. It does not extend prior exceptions or qualify another build.
+
 Full-suite runs require an explicit user request, including the end-of-day
 run. During development, check the changed area. A release that changes only
 the runtime's version metadata may reuse preserved passing full acceptance:
