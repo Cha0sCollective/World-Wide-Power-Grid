@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "scope": "cee120-0213-headless-alpha-1",
+  "wwpg_version": "0.2.13-dev.cee120.1",
+  "source_sha": "985e57052fedf4d4f69681856940421320dea5de",
+  "runtime_source_sha": "846cafa07624283a0889f87d36be0c01cc136dc0",
+  "runtime_sha256": "f07e8cc7aae5087ca85c9b581c3ea2ae0216f0791d419771f5044c681c3dc803",
+  "gametest_sha256": "b1dbf5929714a85fa7bb1ffe625b20389dc638e8671b0621b371eb41285445e1",
+  "owner_authorization": "those notes look good, i approve the headless-only alpha exception for this exact build, go ahead and publish 0.2.13-dev.cee120.1",
+  "full_headless_acceptance": true,
+  "full_graphical_acceptance": false,
+  "new_graphical_client_run": false,
+  "source_scope": {
+    "path": "alpha-publication-0213-1-final/source-scope.json",
+    "sha256": "8fbb2028710ed6d2c7ce5adbab8351bbc394504195297660f3f2672fe1a49cd4",
+    "bytes": 211
+  },
+  "catalog": {
+    "path": "build/ci-v2/portable/windows-latest-NATIVE-BASE-21.1.266/objects/f94099c10d0ce02595e91181df7c8cf4593ba639069ac8fcb6538f5eda6198dc.json",
+    "sha256": "f94099c10d0ce02595e91181df7c8cf4593ba639069ac8fcb6538f5eda6198dc",
+    "bytes": 17041
+  },
+  "presentation": {
+    "path": "alpha-review-0213-1-notes-02/presentation.json",
+    "sha256": "a29d2cb3432f39c25549db18ce3f600b346a77341a4910d22fbd0ec1417d1f59",
+    "bytes": 1015
+  },
+  "publication_checks": [
+    {
+      "path": "alpha-publication-0213-1-final/publication-exception-checks-02.log",
+      "sha256": "85c4931c83a1593f857e1e42d2888c7786ad52b953d26dee88b903ef08a0f358",
+      "bytes": 130
+    },
+    {
+      "path": "alpha-publication-0213-1-final/publication-packaging-checks-01.log",
+      "sha256": "8ccb1ebf0f4be0530e167430fece8317a11b7b60b7704b0d93ec868b369cbe29",
+      "bytes": 128
+    },
+    {
+      "path": "alpha-publication-0213-1-final/publication-api-checks-01.log",
+      "sha256": "a680934b84545f02aa3be3f20357cedea865047ac8415ae846e0269406baf95b",
+      "bytes": 127
+    }
+  ]
+}
