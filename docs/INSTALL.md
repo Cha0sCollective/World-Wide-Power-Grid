@@ -1,14 +1,15 @@
 # Install and try WWPG
 
-The current development candidate is **`0.2.13-dev.cee120.1`**, integrating
-the 0.2.13 baseline with CEE 1.2.0-132 and PG 0.6.2 on NeoForge 21.1.266.
-It is not published. All 286 full headless entries passed on Windows/Linux and
-both solvers; graphical acceptance remains pending.
+The current [CEE 1.2 alpha: **`0.2.13-dev.cee120.1`**](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.13-dev.cee120.1)
+integrates the 0.2.13 baseline with CEE 1.2.0-132 and PG 0.6.2 on NeoForge 21.1.266.
+All 286 full headless entries passed on Windows/Linux and both solvers.
+Graphical acceptance has not been run; the owner approved a headless-only
+alpha exception for this exact build.
 
 WWPG lets stationary equipment from **Create: Electro Energetics (CEE)** and **Power Grid (PG)** share power and wires. You can run mixed factories, use either mod's handheld meters, and control equipment with panels and circuit boards.
 
-This guide targets the unpublished **`0.2.13-dev.cee120.1`** candidate for
-CEE **1.2.0-132**. Use a supplied development jar and copies of your saves.
+This guide targets the **`0.2.13-dev.cee120.1`** alpha for
+CEE **1.2.0-132**. Install the released alpha jar and test copies of your saves.
 Its [full headless acceptance record](developer/CEE_120_READINESS.md) names the
 exact tested build. Graphical acceptance remains separate.
 
@@ -36,9 +37,9 @@ Power Dock 0.3.0-preview and Sable 2.0.5 are optional for moving connectors.
 The published `.8` alpha's wire-coordinate checks also cover CEE 1.1.3 and 1.1.4; those are
 additional compatibility observations. See [Version compatibility](VERSION_COMPATIBILITY.md).
 
-The published `.12` alpha includes Stationary Yard and API Workshop exports
-that passed its named headless campaign and exact-archive reopens. Their native
-labels and bytes are preserved. They have not been retested on this candidate.
+This alpha includes fresh Stationary Yard and API Workshop exports that passed
+its full headless campaign and exact-archive reopens. Their tested bytes and
+world inventories are preserved in the example-worlds download.
 
 Use the full Create release jar. The [historical .8 alpha verification download](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/download/0.2.10-dev.cee120.8/wwpg-0.2.10-dev.cee120.8-verification.zip) records its dependency versions, checksums and limited test scope. WWPG does not include these other mods; download and install them separately.
 
@@ -53,7 +54,7 @@ Older-loader compatibility checks retain their separate 1.120.2 input.
 
 ## Installation
 
-1. Use the supplied `wwpg-0.2.13-dev.cee120.1.jar` development build. For the published alpha, follow its versioned installation guide above.
+1. Download [wwpg-0.2.13-dev.cee120.1.jar](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/download/0.2.13-dev.cee120.1/wwpg-0.2.13-dev.cee120.1.jar).
 2. Put it and the required dependency jars in the instance's `mods` directory.
 3. Launch once to generate configuration, then stop the game or server.
 4. In `config/powergrid-server.toml`, edit the existing solver settings to the values below. Keep the other PG solver settings at their defaults.

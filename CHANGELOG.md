@@ -1,13 +1,12 @@
 # Changelog
 
-## Unreleased
-
-### 0.2.13-dev.cee120.1
+## [0.2.13-dev.cee120.1](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.13-dev.cee120.1) — 29 November 2026
 
 - Integrate the 0.2.13 failed-frame recovery, native diagnostics and per-level
   terminal caches while retaining the CEE 1.2 graph/results adapters and fixes.
 - Align development with NeoForge 21.1.266 and CC:Tweaked 1.121.0. New candidate
-  checks are separate from the published `.12` alpha's acceptance.
+  acceptance passed all 286 headless entries on Windows/Linux and both solvers.
+  Publication has an owner-approved graphical exception for this exact alpha.
 
 ## 0.2.13
 
