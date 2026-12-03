@@ -29,8 +29,8 @@ original observations, exports and eight portable reports are preserved under
 The CI player and companion match the local `build/libs/` jars byte-for-byte,
 with the SHA256 values recorded in the baseline section below. These are new
 `.14` observations, with no reuse of `.13` acceptance. No graphical lane was
-requested or run, and no graphical exception is approved for this candidate.
-It remains unpublished. Later documentation-only acceptance records retain the
+requested or run. On 3 December 2026 the owner approved the edited notes,
+publication and a headless-only alpha exception for this exact build. Later documentation-only acceptance records retain the
 actual tested source and exact artifact identities above.
 
 ## 0.2.14 baseline alignment

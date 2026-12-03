@@ -67,6 +67,15 @@ the exact CEE 132 / PG 0.6.2 dependency inputs, fresh world exports/reopens
 and the approved notes. Only graphical acceptance is excepted, with explicit
 disclosure. It does not extend prior exceptions or qualify another build.
 
+The owner approved the edited notes, publication and a **headless-only alpha
+exception** for `0.2.14-dev.cee120.1`, exact player SHA256
+`22fa2320c61c219d96d658a580f7b1001a037cfd195eb1784f14e2c75b330b47`.
+`release_alpha_0214_exception.py` locks this player, companion, SDK, all 286
+headless entries from run 47185963616, 164 passing JVM tests per OS, exact runtime
+dependencies, fresh world exports/reopens and the owner-edited notes. Only
+graphical acceptance is excepted. Its scope remains explicit in the verification
+archive and release record. Older exceptions are unchanged.
+
 Full-suite runs require an explicit user request, including the end-of-day
 run. During development, check the changed area. A release that changes only
 the runtime's version metadata may reuse preserved passing full acceptance:

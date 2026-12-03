@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "repository": "Cha0sCollective/World-Wide-Power-Grid",
+  "documentation_ref": "0.2.14-dev.cee120.1",
+  "summary": "Updated experimental alpha for CEE 1.2.0 build 132, based on WWPG 0.2.14. All 286 full headless jobs passed. Power Grid block-to-block schematic fixes are included. Some mirrored terminal models can still draw their tabs away from the connected wire.",
+  "changes": [
+    "Wires rotate with the schematic and meet the terminal tabs after rotation.",
+    "The Schematicannon places wires after the blocks are ready. In survival, supply the required wire to the cannon to continue if it runs out.",
+    "A resumed cannon job skips wires it already placed, so it does not use the same supplies twice."
+  ],
+  "installation": "Use Minecraft 1.21.1, Java 21, NeoForge 21.1.266, Create 6.0.10, CEE 1.21.1-1.2.0-132, Power Grid 0.6.2 and Architectury 13.0.12. Replace WWPG on client and server. Set PG multiTicks to 16. Test a copy of your world. The combined yard also requires CC:Tweaked 1.121.0 and Pinout 0.2.1.",
+  "optional_installation": "The combined Stationary Yard requires CC:Tweaked 1.121.0 and Pinout 0.2.1. Both API Workshops require the supplied example add-ons. See the installation guide for other optional mods."
+}

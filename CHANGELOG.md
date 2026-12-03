@@ -1,8 +1,6 @@
 # Changelog
 
-## Unreleased
-
-### 0.2.14-dev.cee120.1
+## [0.2.14-dev.cee120.1](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.14-dev.cee120.1) — 3 December 2026
 
 - Integrate the 0.2.14 Power Grid schematic placement, rotation and resumed-cannon
   duplicate prevention fixes while retaining CEE 1.2 compatibility changes.

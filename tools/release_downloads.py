@@ -262,7 +262,7 @@ def stage(source, expected_sha, config_path, output):
                          if manifest.get('stationary_yard_policy') == 'combined-pinout-v1' else '')
             alpha_note = ('These are exact exports tested and reopened in this alpha’s full headless campaign.\n'
                           'Graphical acceptance has not been run. Test copies only.\n\n'
-                          if 'alpha_release_exception' in manifest and version in ('0.2.12-dev.cee120.1', '0.2.13-dev.cee120.1') else
+                          if 'alpha_release_exception' in manifest and version in ('0.2.12-dev.cee120.1', '0.2.13-dev.cee120.1', '0.2.14-dev.cee120.1') else
                           f'These are unchanged historical .5 headless exports, not worlds retested on this {version} alpha.\n'
                           'Their inner version labels and original hashes are preserved. Test copies only.\n\n'
                           if 'alpha_release_exception' in manifest else '')
