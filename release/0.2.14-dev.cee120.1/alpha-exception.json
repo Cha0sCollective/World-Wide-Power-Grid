@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "scope": "cee120-0214-headless-alpha-1",
+  "wwpg_version": "0.2.14-dev.cee120.1",
+  "source_sha": "519b0e0becc54284a6d1a03c23a95b46f95c8ee6",
+  "runtime_source_sha": "7a6e003c9b4a1c62eeb16a42de008f71b1a1c15d",
+  "runtime_sha256": "22fa2320c61c219d96d658a580f7b1001a037cfd195eb1784f14e2c75b330b47",
+  "gametest_sha256": "283ba4139277a3cf8e5838cb46386ef4393685d78d6a94bb48c92df653f995e8",
+  "owner_authorization": "i updated the notes, i approve the headless-only alpha exception for this exact build, go ahead and publish 0.2.14-dev.cee120.1",
+  "full_headless_acceptance": true,
+  "full_graphical_acceptance": false,
+  "new_graphical_client_run": false,
+  "source_scope": {
+    "path": "alpha-publication-0214-1-final/source-scope.json",
+    "sha256": "5a7aa3b956486311bb0d183cfe28c364299d095bb4eb53cad3e9fb2bd3a45b3c",
+    "bytes": 211
+  },
+  "catalog": {
+    "path": "build/ci-v2/portable/ubuntu-24.04-JAVA-ADDONS-21.1.266/objects/bae13420b6b77e9b036d051158d8eab7c2c10e29e23eefc53d203f8a4c0e8b3f.json",
+    "sha256": "bae13420b6b77e9b036d051158d8eab7c2c10e29e23eefc53d203f8a4c0e8b3f",
+    "bytes": 17041
+  },
+  "presentation": {
+    "path": "alpha-review-0214-1-approved/presentation.json",
+    "sha256": "c2b75f678dfe1ae4fc8b19b1551084b4502935feb260f2fca847614186950542",
+    "bytes": 1260
+  },
+  "publication_checks": [
+    {
+      "path": "alpha-publication-0214-1-final/publication-exception-checks-01.log",
+      "sha256": "4b73465ac5d5b16b0c877ef82f0fd5e1048e0aef572379193da1ded8ead8d6f3",
+      "bytes": 135
+    },
+    {
+      "path": "alpha-publication-0214-1-final/publication-packaging-checks-01.log",
+      "sha256": "09cf2cebb275f4d2eda0e22f8ea2bcf3af627246aacb64d441aeace4529f100e",
+      "bytes": 128
+    },
+    {
+      "path": "alpha-publication-0214-1-final/publication-api-checks-01.log",
+      "sha256": "93e1feb11c19318e4dde0a7f1f56487bc9e477d613b1a223f39082593ebc38f5",
+      "bytes": 127
+    }
+  ],
+  "owner_edited_notes": {
+    "path": "alpha-publication-0214-1-final/owner-edited-notes.md",
+    "sha256": "1fa6ff036b749bb4130e692e697b3975eb62249f313484cdc2bd36afd896dc0b",
+    "bytes": 2716
+  },
+  "approved_notes_comparison": {
+    "path": "alpha-publication-0214-1-final/approved-notes-comparison.json",
+    "sha256": "e02d163d9970c58f5ef53d04aae767f8eedb7cbdb526a4b7ed22af9eee9dce36",
+    "bytes": 348
+  }
+}

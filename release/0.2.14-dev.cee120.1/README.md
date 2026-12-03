@@ -1,8 +1,20 @@
-# CEE 1.2 alpha preparation: 0.2.14-dev.cee120.1
+# Published CEE 1.2 alpha: 0.2.14-dev.cee120.1
 
-The owner approved the edited notes, publication and the headless-only alpha
-exception on 3 December 2026. The local review downloads remain candidates;
-publication uses a separately validated accepted bundle and five-download staging.
+Published on 3 December 2026 through the five-download publisher with the
+owner-edited notes and exact-build headless-only graphical exception.
+[Public prerelease](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.14-dev.cee120.1)
+was authored and uploaded by `Cha0sArbiter`. All five public downloads were
+downloaded again and verified byte-for-byte against staging.
+
+The release tag targets `519b0e0becc54284a6d1a03c23a95b46f95c8ee6`.
+Only documentation and exact-build release tooling changed after runtime
+acceptance; protected runtime/build inputs and the tested player are unchanged.
+See [publication receipt](publication-receipt.json),
+[verified file list](download-layout.json), [approved edited notes](release-notes.md)
+and [exception record](alpha-exception.json).
+
+Accepted verification bundle SHA256:
+`98063164cef9f9f03344a0cd57022c13f2d2168d67210e5acdf9e9eb4ae24783`.
 
 The player SHA256 is
 `22fa2320c61c219d96d658a580f7b1001a037cfd195eb1784f14e2c75b330b47`.
@@ -24,11 +36,11 @@ exports, ABI comparisons against the published .13 APIs, original reports and
 guides frozen from documentation commit
 `1edd0e1456ecb803f134d6c1f1dece667bfb49d5`.
 
-The candidate and five review downloads are under
+The original candidate and five review downloads remain under
 `local/headless-0214-1/validation/alpha-review-0214-1/`.
 `REVIEW_LAYOUT.json` records all hashes and the review-only state.
 `prepare-alpha-review-01.log` records artifact validation, grouping, byte
-preservation and the 224-word notes. All 24 focused release-process checks pass
+preservation and the original 224-word notes. All 24 focused release-process checks pass
 in `alpha-packaging-checks-01.log`. No headless or graphical suite was rerun.
 
 The three highlights match the current stable 0.2.14 notes: schematic wire
@@ -37,13 +49,17 @@ The mirrored-terminal visual limitation remains explicit; graphical acceptance
 is not claimed. The required runtime remains CEE 1.2.0-132 / PG 0.6.2 /
 NeoForge 21.1.266, with the versions in the installation paragraph.
 
-Intended uploads are the player jar first, example-worlds ZIP, developer SDK
+Published uploads are the player jar first, example-worlds ZIP, developer SDK
 ZIP, verification ZIP and checksums file. The versioned
 [presentation](presentation.json) generates the exact [notes](release-notes.md).
-Their download/tag links become usable after publication. A future approved
-publication must create an accepted bundle and stage it through
-`tools/release_downloads.py`; the local candidates cannot be uploaded as accepted
-releases. All earlier published records remain unchanged.
+Publication used the accepted bundle in
+`local/headless-0214-1/validation/alpha-publication-0214-1-final/` and
+`build/release-cee0214-1-final/` staging. All 31 alpha-boundary checks, 24 publisher
+checks and 23 API packaging checks passed; their logs are included in the
+verification archive. No headless or graphical suite was rerun for packaging.
+The approved-input review set remains in `alpha-review-0214-1-approved/`;
+its candidate ZIP was not uploaded as an accepted release. Earlier published
+records are unchanged.
 
 The owner-edited notes supersede the first review text. Their wording is locked
 by the new exact-build gate. The publisher uses canonical Markdown table spacing

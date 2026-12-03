@@ -8,7 +8,17 @@ Use the [installation guide](../docs/INSTALL.md) to choose the dependencies and
 world downloads for WWPG 0.2.14. This directory records what shipped and which
 checks passed.
 
-## CEE 1.2 alpha: 0.2.13-dev.cee120.1
+## CEE 1.2 alpha: 0.2.14-dev.cee120.1
+
+[Downloads](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.14-dev.cee120.1)
+· [Release record](0.2.14-dev.cee120.1/README.md)
+· [Verified file list](0.2.14-dev.cee120.1/download-layout.json).
+Targets CEE 1.2.0-132 and PG 0.6.2 with the 0.2.14 schematic fixes. All 286
+headless entries passed, with 164 unit tests per OS and independent SDK checks.
+The owner approved the edited notes and a headless-only exception for this exact
+build. All five public downloads were verified byte-for-byte.
+
+## Historical CEE 1.2 alpha: 0.2.13-dev.cee120.1
 
 [Downloads](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.13-dev.cee120.1)
 · [Release record](0.2.13-dev.cee120.1/README.md)
