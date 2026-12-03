@@ -1,6 +1,6 @@
 # Current status
 
-**WWPG 0.2.13** improves recovery after electrical errors and isolates terminal caches during world shutdown.
+**WWPG 0.2.14** fixes Power Grid wire rotation and Schematicannon placement. See [wiring in Create schematics](STATIONARY_WIRING.md#power-grid-wires-in-create-schematics) for the supported connections and the mirrored-tab limitation.
 Extension API **1.0.0** is unchanged. Use the [selected dependency set](INSTALL.md).
 
 ## What works
@@ -37,9 +37,9 @@ a repaired device. The [developer contract](EXTENSION_API.md) explains those rul
 
 ## Current release checks
 
-The 0.2.13 campaign passed 258 headless checks across Windows and Ubuntu, Native and Java, and BASE and ADDONS. All 12 Windows graphical scenarios passed. These results bind the 0.2.13 gameplay jar and exact world exports. The two API 1.0.0 jars match 0.2.12 byte for byte.
+The 0.2.14 campaign passed 258 headless checks across Windows and Ubuntu, Native and Java, and BASE and ADDONS. All 12 Windows graphical scenarios passed. These results bind the 0.2.14 gameplay jar and exact world exports. The two API 1.0.0 jars match 0.2.13 byte for byte.
 
-The [0.2.13 acceptance record](../release/0.2.13/ACCEPTANCE.md) records the
+The [0.2.14 acceptance record](../release/0.2.14/ACCEPTANCE.md) records the
 frozen source, tested artifacts and exact world exports. The
 [0.2.8 acceptance record](../release/0.2.8/ACCEPTANCE.md) retains its historical
 Windows Native/BASE sparse-panel timeout and passing continuation.

@@ -5,10 +5,16 @@ five-download layout and short notes. Edit [presentation.json](presentation.json
 for the next release; version-specific records below preserve published history.
 
 Use the [installation guide](../docs/INSTALL.md) to choose the dependencies and
-world downloads for WWPG 0.2.13. This directory records what shipped and which
+world downloads for WWPG 0.2.14. This directory records what shipped and which
 checks passed.
 
-## 0.2.13
+## 0.2.14
+
+[Downloads](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.14)
+· [Acceptance](0.2.14/ACCEPTANCE.md) · [Verified file list](0.2.14/download-layout.json).
+Fixes Power Grid wire rotation and placement with Create schematics.
+
+## Historical stable: 0.2.13
 
 [Downloads](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.13)
 · [Acceptance](0.2.13/ACCEPTANCE.md) · [Verified file list](0.2.13/download-layout.json).

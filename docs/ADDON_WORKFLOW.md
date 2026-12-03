@@ -1,6 +1,6 @@
 # Build, install and debug an add-on
 
-Build the examples and adjustable-load starter with Java 21, then install them in a separate Minecraft 1.21.1 instance with WWPG 0.2.13 and the [tested dependency set](INSTALL.md). Use that instance to launch the game.
+Build the examples and adjustable-load starter with Java 21, then install them in a separate Minecraft 1.21.1 instance with WWPG 0.2.14 and the [tested dependency set](INSTALL.md). Use that instance to launch the game.
 
 ## Prepare once
 

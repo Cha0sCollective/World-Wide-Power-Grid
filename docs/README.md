@@ -1,10 +1,10 @@
 # Documentation
 
-These guides describe **WWPG 0.2.13**, its supported stationary factories and
+These guides describe **WWPG 0.2.14**, its supported stationary factories and
 **extension API 1.0.0**.
 Start with the page that matches what you want to do. The [circuit library](CIRCUIT_LIBRARY.md)
 and [control promotion record](developer/CONTROL_PROMOTION_028.md) describe the
-retained improvements; [acceptance](../release/0.2.13/ACCEPTANCE.md) preserves
+retained improvements; [acceptance](../release/0.2.14/ACCEPTANCE.md) preserves
 the completed coverage and actual source and artifact identities.
 
 ## Play and run a server
@@ -17,6 +17,7 @@ the completed coverage and actual source and artifact identities.
 | Try working circuits with instructions | [Stationary Test Yard](STATIONARY_YARD.md) |
 | Explore the 14,650-node capacity workload | [Benchmark yard](BENCHMARK_YARD.md) |
 | Learn the native wire and repair controls | [Wiring and repair](STATIONARY_WIRING.md) |
+| Copy or print a build with Power Grid wires | [Wires in Create schematics](STATIONARY_WIRING.md#power-grid-wires-in-create-schematics) |
 | Try the example add-on machines, panel and board | [Extension API Workshop](EXTENSION_API_WORKSHOP.md) |
 | Check current limitations and reported problems | [Current status](STATUS.md) |
 
