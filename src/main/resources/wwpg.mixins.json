@@ -52,6 +52,7 @@
     "PgElectricMixin",
     "PgWireItemReadinessMixin",
     "CreateSchematicSettingsMixin",
+    "CreateCannonWireRequirementMixin",
     "PgSchematicWireLoadMixin",
     "CeeWirePickingMixin",
     "CeeBlockControlToolMixin",
