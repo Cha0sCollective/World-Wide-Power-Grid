@@ -1,6 +1,6 @@
 # Stationary wiring and native tools
 
-With **WWPG 0.2.13, CEE 1.1.4 and Power Grid 0.6.2**, both mods' tools work on
+With **WWPG 0.2.14, CEE 1.1.4 and Power Grid 0.6.2**, both mods' tools work on
 supported stationary circuits. You can wire equipment across mods, measure it,
 cut connections and repair broken parts. Follow the [installation guide](INSTALL.md)
 for the full version list and the [Stationary Test Yard](STATIONARY_YARD.md) for
@@ -27,6 +27,23 @@ terminal.
 
 If a tool says **Device is loading. Try again in a moment.**, wait for the area
 to finish loading, then try again. For readings, see [handheld meter instructions](INSTALL.md#handheld-meters).
+
+## Power Grid wires in Create schematics
+
+Include both connected blocks when you save a Create schematic with Power Grid
+wires. In Creative, rotate the schematic as usual before placing it. The saved
+wires rotate with the blocks, including routed segments at the terminal tabs.
+
+In survival, supply matching Power Grid wire items in the Schematicannon's
+material inventory. The cannon places the wires after the blocks are ready.
+If it runs out, add the missing wire and resume the job. After a restart, you
+can resume without paying again for wires that were already placed.
+
+This covers Power Grid wires between block terminals inside the schematic.
+Place CEE wires, cords, and wires leading to blocks outside the selection by
+hand. When mirroring a schematic, some Power Grid blocks can still show a gap
+between a tab and a wire that conducts. Use a rotated copy if you need the tabs
+and wires to line up visually.
 
 ## Panel terminals and controls
 
@@ -85,5 +102,5 @@ The wiring fixtures check native item costs, all ordinary CEE wire variants, PG 
 
 The [beta.5 evidence](../release/0.1.0-beta.5/evidence/) retains the original
 fixtures, failed controls and corrected runs. The [0.2.2-beta.2 verification record](../release/0.2.2-beta.2/verification.json)
-preserves the inherited workflow checks for that historical jar. The [0.2.13 acceptance record](../release/0.2.13/ACCEPTANCE.md) records the current release and checked world exports.
+preserves the inherited workflow checks for that historical jar. The [0.2.14 acceptance record](../release/0.2.14/ACCEPTANCE.md) records the current release and checked world exports.
 Earlier published artifacts and claims remain unchanged.

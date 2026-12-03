@@ -1,11 +1,49 @@
 # CEE 1.2 development readiness
 
-The preparation branch `dev/cee-120-readiness` integrates WWPG **0.2.13**,
-main commit `c5612cd` (release tag `2a98c989028f7070eeafe82e2740824319398fcd`).
-The current development candidate is `0.2.13-dev.cee120.1`, targeting CEE
+The preparation branch `dev/cee-120-readiness` integrates WWPG **0.2.14**,
+main commit `0b6404398a23c204bdbac798ef09f6c88bc71e9a` (release tag
+`5074a3e812357853b5510d38184d40843f611bd5`).
+The current development candidate is `0.2.14-dev.cee120.1`, targeting CEE
 **1.2.0-132**, PG **0.6.2** and NeoForge **21.1.266**. The optional computer
-installation uses CC:Tweaked **1.121.0**. This is a new runtime; prior `.12`
-full headless acceptance and its exact-build graphical exception do not apply.
+installation uses CC:Tweaked **1.121.0**. This is a new runtime; the published
+`.13` alpha's full headless acceptance and graphical exception do not apply.
+
+## 0.2.14 baseline alignment
+
+Merge the shared PG/Create schematic processor and three placement/cannon hooks
+without changing the CEE 132 implementations. PG block-terminal endpoints and
+routed segments follow the schematic transform; wire material requirements,
+deferred attachment and already-connected/in-flight duplicate prevention are
+retained from the released baseline. Some mirrored PG terminal models can still
+draw their tabs away from an electrically connected wire, as documented upstream
+in the stable 0.2.14 acceptance record. This does not add CEE wire-entity schematic
+support or establish graphical acceptance on CEE 132.
+
+Focused checks and exact input records are preserved in `local/baseline-0214/`.
+No full headless or graphical campaign was requested for this baseline update.
+All `.13` and earlier published tags, assets and acceptance records remain
+attached to their original source and artifact identities.
+
+Focused Windows verification on 3 December 2026 passed **28 JVM checks**,
+including the four inherited schematic transforms, **six packaging checks**,
+and **40 focused server checks** with CEE 1.2.0-132 / PG 0.6.2 / NeoForge
+21.1.266. The server checks comprise 14 retained modern regressions per solver
+and six schematic scenarios per solver: hanging/routed creative transforms,
+routed cannon placement, missing-wire recovery, an in-flight save and its
+reopen. The replay completed with two connected wires and exactly 16 wire items
+used on each solver. The schematic fixture sources are unchanged from main's
+local observer; all processes use new disposable worlds and the frozen player.
+
+`verification.json` checks each original bootstrap audit, the frozen 566-file
+source/configuration snapshot and the local/frozen player and companion hashes.
+The imported schematic source files match the 0.2.14 baseline exactly; the CEE 132
+source sets and published alpha record directories match the previous branch.
+No graphical rendering or complete headless acceptance is claimed for `.14`.
+
+Player SHA256:
+`22fa2320c61c219d96d658a580f7b1001a037cfd195eb1784f14e2c75b330b47`.
+Companion SHA256:
+`283ba4139277a3cf8e5838cb46386ef4393685d78d6a94bb48c92df653f995e8`.
 
 ## Full headless acceptance: 0.2.13-dev.cee120.1
 

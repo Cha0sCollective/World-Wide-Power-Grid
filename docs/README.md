@@ -1,6 +1,11 @@
 # Documentation
 
-The current [CEE 1.2 alpha: **`0.2.13-dev.cee120.1`**](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.13-dev.cee120.1)
+The current development candidate is **`0.2.14-dev.cee120.1`**, integrating
+the 0.2.14 baseline with CEE 1.2.0-132 and PG 0.6.2 on NeoForge 21.1.266.
+It is unpublished and has no full headless or graphical acceptance. The named
+`.13` alpha results and its graphical exception remain specific to that release.
+
+The published [CEE 1.2 alpha: **`0.2.13-dev.cee120.1`**](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.13-dev.cee120.1)
 integrates the 0.2.13 baseline with CEE 1.2.0-132 and PG 0.6.2 on NeoForge 21.1.266.
 All 286 full headless entries passed on Windows/Linux and both solvers.
 Graphical acceptance has not been run; the owner approved a headless-only
@@ -11,16 +16,16 @@ Windows/Linux and both solvers. Graphical acceptance is pending. Its
 [release record](../release/0.2.12-dev.cee120.1/README.md) preserves the exact
 source, artifact hashes, approved graphical exception and publication receipt.
 
-This branch develops **0.2.13-dev.cee120.1** for CEE 1.2.0-132. The previous `.3`
+This branch develops **0.2.14-dev.cee120.1** for CEE 1.2.0-132. The previous `.3`
 [alpha prerelease](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.11-dev.cee120.3) has focused checks only. The
 [installation guide](INSTALL.md) lists the development requirements. The
 published [.8 alpha](../release/0.2.10-dev.cee120.8/README.md) is a historical
 snapshot with its original acceptance scope. The remaining equipment guides
-describe the **WWPG 0.2.13** stable baseline unless labelled otherwise, and
+describe the **WWPG 0.2.14** stable baseline unless labelled otherwise, and
 **extension API 1.0.0**.
 Start with the page that matches what you want to do. The [circuit library](CIRCUIT_LIBRARY.md)
 and [control promotion record](developer/CONTROL_PROMOTION_028.md) describe the
-retained improvements; [acceptance](../release/0.2.13/ACCEPTANCE.md) preserves
+retained improvements; [acceptance](../release/0.2.14/ACCEPTANCE.md) preserves
 the completed coverage and actual source and artifact identities.
 
 ## Play and run a server
@@ -33,6 +38,7 @@ the completed coverage and actual source and artifact identities.
 | Try working circuits with instructions | [Stationary Test Yard](STATIONARY_YARD.md) |
 | Explore the 14,650-node capacity workload | [Benchmark yard](BENCHMARK_YARD.md) |
 | Learn the native wire and repair controls | [Wiring and repair](STATIONARY_WIRING.md) |
+| Copy or print a build with Power Grid wires | [Wires in Create schematics](STATIONARY_WIRING.md#power-grid-wires-in-create-schematics) |
 | Try the example add-on machines, panel and board | [Extension API Workshop](EXTENSION_API_WORKSHOP.md) |
 | Check current limitations and reported problems | [Current status](STATUS.md) |
 

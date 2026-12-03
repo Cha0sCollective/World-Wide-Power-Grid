@@ -1,6 +1,6 @@
 # WWPG extension API
 
-This guide covers **WWPG 0.2.13**, **API 1.0.0**, Java 21 and NeoForge for Minecraft 1.21.1.
+This guide covers **WWPG 0.2.14**, **API 1.0.0**, Java 21 and NeoForge for Minecraft 1.21.1.
 
 Use this guide to add stationary electrical content to WWPG. It defines the
 public API contract: registration, electrical models, measurements, and saved
@@ -70,7 +70,7 @@ Maven repository supports public consumption without GitHub credentials. A hoste
 Maven service is not required.
 
 Download and extract the
-[developer SDK](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/download/0.2.13/wwpg-0.2.13-developer-sdk.zip).
+[developer SDK](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/download/0.2.14/wwpg-0.2.14-developer-sdk.zip).
 Verify its published SHA256, then extract the included `maven/wwpg-api-1.0.0-maven.zip` into a directory such as
 `wwpg-api-maven`. That directory contains `org/cha0scollective/wwpg/...` and is
 the Maven repository root. Use its absolute path in `maven { url = uri(...) }`
@@ -451,7 +451,7 @@ CEE's solver or independently advance history during nonlinear trials.
 
 ## Versioning and compatibility checks
 
-`WWPGApi.version()` returns the installed API version. WWPG 0.2.13 uses API
+`WWPGApi.version()` returns the installed API version. WWPG 0.2.14 uses API
 `1.0.0`, with the same public API jars as 0.2.12. Mod and API versions advance independently.
 The `API_VERSION` field also reads the version at runtime. It is deliberately
 not a Java compile-time constant, so an already compiled add-on observes a later
@@ -471,7 +471,7 @@ semantics or gameplay behavior.
 
 ## Release verification
 
-The [0.2.13 acceptance record](../release/0.2.13/ACCEPTANCE.md) identifies the tested
+The [0.2.14 acceptance record](../release/0.2.14/ACCEPTANCE.md) identifies the tested
 runtime, SDK, independently built examples and playable worlds. The
 [maintainer release guide](API_RELEASE_CHECKS.md) covers classfile checks and SDK
 packaging. To build an add-on, follow the [add-on workflow](ADDON_WORKFLOW.md).

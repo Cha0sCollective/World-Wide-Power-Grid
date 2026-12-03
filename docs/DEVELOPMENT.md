@@ -22,7 +22,7 @@ Windows wrapper. Use a Python interpreter for the `python` commands.
 ## Build and launch locally
 
 The [dependency lock](../release/artifacts.json) records the upstream inputs.
-The ordinary build produces `build/libs/wwpg-0.2.13.jar`. GameTests use a
+The ordinary build produces `build/libs/wwpg-0.2.14.jar`. GameTests use a
 separate companion jar. Release acceptance runs on NeoForge 21.1.266 with
 PG 0.6.2 and CEE 1.1.4. The independent SDK examples retain their own minimum
 compile inputs. See [version compatibility](VERSION_COMPATIBILITY.md) for
@@ -140,7 +140,7 @@ Use a dedicated `wwpg_yard` directory. The release exports the combined Pinout y
 
 ```sh
 ./gradlew runPackagedGameTestServer -PtestNamespaces=wwpg_yard -PtestProfile=PINOUT -PtestDirectory=run/yard-pinout --no-daemon
-python tools/export_stationary_yard.py --target 0.2.13 --run run/yard-pinout --jar build/libs/wwpg-0.2.13.jar --profile PINOUT --output build/distributions/yard-pinout.zip
+python tools/export_stationary_yard.py --target 0.2.14 --run run/yard-pinout --jar build/libs/wwpg-0.2.14.jar --profile PINOUT --output build/distributions/yard-pinout.zip
 python tools/reopen_stationary_yard.py build/distributions/yard-pinout.zip --run run/exact-yard-pinout
 ```
 
@@ -206,7 +206,7 @@ serially on the Windows desktop.
 
 [Publishing a release](RELEASING.md) requires independently passing headless
 and graphical records. [API release checks](API_RELEASE_CHECKS.md) explains SDK
-builds and classfile checks. See the [0.2.13 acceptance record](../release/0.2.13/ACCEPTANCE.md)
+builds and classfile checks. See the [0.2.14 acceptance record](../release/0.2.14/ACCEPTANCE.md)
 for the exact environment and completed coverage.
 
 `tools/package_api_release.py --release` validates the locked manifest and

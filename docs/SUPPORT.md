@@ -1,6 +1,11 @@
 # Supported stationary content
 
-The current [CEE 1.2 alpha: **`0.2.13-dev.cee120.1`**](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.13-dev.cee120.1)
+The current development candidate is **`0.2.14-dev.cee120.1`**, integrating
+the 0.2.14 baseline with CEE 1.2.0-132 and PG 0.6.2 on NeoForge 21.1.266.
+It is unpublished and has no full headless or graphical acceptance. The named
+`.13` alpha results and its graphical exception remain specific to that release.
+
+The published [CEE 1.2 alpha: **`0.2.13-dev.cee120.1`**](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.13-dev.cee120.1)
 integrates the 0.2.13 baseline with CEE 1.2.0-132 and PG 0.6.2 on NeoForge 21.1.266.
 All 286 full headless entries passed on Windows/Linux and both solvers.
 Graphical acceptance has not been run; the owner approved a headless-only
@@ -11,14 +16,14 @@ Windows/Linux and both solvers. Graphical acceptance is pending. Its
 [release record](../release/0.2.12-dev.cee120.1/README.md) preserves the exact
 source, artifact hashes, approved graphical exception and publication receipt.
 
-This branch develops **0.2.13-dev.cee120.1** for CEE 1.2.0-132. It integrates
-the stable 0.2.13 fixes, but does not inherit stable acceptance evidence.
+This branch develops **0.2.14-dev.cee120.1** for CEE 1.2.0-132. It integrates
+the stable 0.2.14 fixes, but does not inherit stable acceptance evidence.
 The [development installation guide](INSTALL.md) lists its requirements.
 The previous [.3 alpha prerelease](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.11-dev.cee120.3) is experimental and has focused server checks only.
 The published [.8 alpha](../release/0.2.10-dev.cee120.8/README.md) retains its
 original identity and acceptance scope.
 
-WWPG 0.2.13 lets **Create: Electro Energetics (CEE)** and **Power Grid (PG)** work
+WWPG 0.2.14 lets **Create: Electro Energetics (CEE)** and **Power Grid (PG)** work
 together in stationary factories: equipment built in the world that stays in
 place. Either mod can supply power to the other's supported equipment, and you
 can connect and measure circuits with either mod's tools.
@@ -122,7 +127,7 @@ The release retains **164 base behavior groups, or 165 with optional Pinout**.
 The [beta.5 support matrix](../release/0.1.0-beta.5/supported-content.json) and
 [registry inventory](../release/0.1.0-beta.5/registry-inventory.json) provide the
 item-by-item baseline, including cosmetic variants, ingredients, assembly parts
-and deferred moving content. The [release acceptance record](../release/0.2.13/ACCEPTANCE.md)
+and deferred moving content. The [release acceptance record](../release/0.2.14/ACCEPTANCE.md)
 tracks checks of that baseline with the new jar and worlds, alongside the add-on examples.
 Older published artifacts, support claims and check records remain unchanged.
 

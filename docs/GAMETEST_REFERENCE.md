@@ -1,7 +1,7 @@
 # What the GameTests check
 
-For stable WWPG 0.2.13, its [test catalog](https://github.com/Cha0sCollective/World-Wide-Power-Grid/blob/0.2.13/tools/test-suites.json) classifies 77
-namespaces. The [0.2.13 acceptance record](../release/0.2.13/ACCEPTANCE.md)
+For stable WWPG 0.2.14, its [test catalog](https://github.com/Cha0sCollective/World-Wide-Power-Grid/blob/0.2.14/tools/test-suites.json) classifies 77
+namespaces. The [0.2.14 acceptance record](../release/0.2.14/ACCEPTANCE.md)
 records the 258 planned headless entries and 12 separate graphical scenarios
 that passed on CEE 1.1.4. The CEE 1.2 preparation branch has additional modern
 fixtures and separate acceptance. Use `python tools/test_suites.py audit` for
