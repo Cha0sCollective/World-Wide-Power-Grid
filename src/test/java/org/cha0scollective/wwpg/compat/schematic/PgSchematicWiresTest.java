@@ -34,6 +34,7 @@ class PgSchematicWiresTest {
         var original = routedWire();
         var placed = transform(original, new StructurePlaceSettings().setRotation(Rotation.CLOCKWISE_90));
 
+        assertEquals(new Vec3(-20.5625, 70.75, 41.375), placed.pos);
         assertArrayEquals(new int[]{-21, 70, 41}, placed.nbt.getCompound("Endpoint1").getIntArray("Pos"));
         assertArrayEquals(new int[]{-21, 70, 45}, placed.nbt.getCompound("Endpoint2").getIntArray("Pos"));
         assertEquals(1, placed.nbt.getCompound("Endpoint2").getInt("Terminal"));
@@ -52,6 +53,7 @@ class PgSchematicWiresTest {
     void mirrorsBeforeApplyingRotation() {
         var placed = transform(routedWire(), new StructurePlaceSettings().setMirror(Mirror.FRONT_BACK)
                 .setRotation(Rotation.CLOCKWISE_90));
+        assertEquals(new Vec3(-20.5625, 70.75, 39.5625), placed.pos);
         assertArrayEquals(new int[]{-21, 70, 39}, placed.nbt.getCompound("Endpoint1").getIntArray("Pos"));
         assertArrayEquals(new int[]{-21, 70, 35}, placed.nbt.getCompound("Endpoint2").getIntArray("Pos"));
         assertEquals(Direction.NORTH.get3DDataValue(),

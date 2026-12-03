@@ -15,6 +15,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlac
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import org.patryk3211.powergrid.collections.ModdedEntities;
 import org.patryk3211.powergrid.electricity.wire.WireEndpointType;
@@ -23,6 +24,7 @@ import org.patryk3211.powergrid.electricity.wire.WireEntity;
 public final class PgSchematicWires extends StructureProcessor {
     public static final PgSchematicWires INSTANCE = new PgSchematicWires();
     public static final String DEFER_ATTACHMENT = "wwpg:SchematicWire";
+    private static final Vec3 ROUTED_WIRE_GRID_CENTER = new Vec3(1.0 / 32, 1.0 / 32, 1.0 / 32);
 
     private PgSchematicWires() {
     }
@@ -69,9 +71,15 @@ public final class PgSchematicWires extends StructureProcessor {
 
         // PG normally translates endpoints by the difference from LastKnownPos.
         // The transformed endpoints are already world coordinates for this placement.
-        wire.put("LastKnownPos", NbtUtils.writeBlockPos(BlockPos.containing(placed.pos)));
+        // PG stores routed geometry from the low corner of a 1/16-block cell.
+        // Transform the center of that cell, then return to its new low corner.
+        var position = routed ? StructureTemplate.transform(original.pos.add(ROUTED_WIRE_GRID_CENTER),
+                settings.getMirror(), settings.getRotation(), settings.getRotationPivot())
+                .add(Vec3.atLowerCornerOf(anchor)).subtract(ROUTED_WIRE_GRID_CENTER) : placed.pos;
+        var blockPosition = BlockPos.containing(position);
+        wire.put("LastKnownPos", NbtUtils.writeBlockPos(blockPosition));
         wire.putBoolean(DEFER_ATTACHMENT, true);
-        return new StructureTemplate.StructureEntityInfo(placed.pos, placed.blockPos, wire);
+        return new StructureTemplate.StructureEntityInfo(position, routed ? blockPosition : placed.blockPos, wire);
     }
 
     private static boolean transformEndpoint(CompoundTag endpoint, BlockPos originalOrigin, BlockPos anchor,
