@@ -2,8 +2,8 @@
 
 The current development candidate is **`0.2.14-dev.cee120.1`**, integrating
 the 0.2.14 baseline with CEE 1.2.0-132 and PG 0.6.2 on NeoForge 21.1.266.
-It is unpublished and has no full headless or graphical acceptance. The named
-`.13` alpha results and its graphical exception remain specific to that release.
+It is unpublished. All 286 full headless entries passed on Windows/Linux and
+both solvers; graphical acceptance remains pending.
 
 The published [CEE 1.2 alpha: **`0.2.13-dev.cee120.1`**](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.13-dev.cee120.1)
 integrates the 0.2.13 baseline with CEE 1.2.0-132 and PG 0.6.2 on NeoForge 21.1.266.
@@ -16,7 +16,7 @@ WWPG lets stationary equipment from **Create: Electro Energetics (CEE)** and **P
 This guide targets the unpublished **`0.2.14-dev.cee120.1`** candidate for
 CEE **1.2.0-132**. Use the supplied development jar and copies of your saves.
 The [development readiness record](developer/CEE_120_READINESS.md) separates
-focused candidate checks from earlier full acceptance.
+this candidate's full headless result from earlier acceptance and graphical testing.
 
 The [published `.12` alpha guide](https://github.com/Cha0sCollective/World-Wide-Power-Grid/blob/0.2.12-dev.cee120.1/docs/INSTALL.md)
 retains its NeoForge 21.1.262 / CC:Tweaked 1.120.2 inputs and 286-job result.
@@ -42,9 +42,10 @@ Power Dock 0.3.0-preview and Sable 2.0.5 are optional for moving connectors.
 The published `.8` alpha's wire-coordinate checks also cover CEE 1.1.3 and 1.1.4; those are
 additional compatibility observations. See [Version compatibility](VERSION_COMPATIBILITY.md).
 
-The published `.13` alpha includes Stationary Yard and API Workshop exports
-that passed its full headless campaign and exact-archive reopens. Those exact
-archives remain available; they have not been retested on this candidate.
+This candidate has fresh Stationary Yard and API Workshop exports that passed
+its full headless campaign and exact-archive reopens. They are preserved with
+the development acceptance record. Published `.13` downloads retain their own
+original world archives.
 
 Use the full Create release jar. The [historical .8 alpha verification download](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/download/0.2.10-dev.cee120.8/wwpg-0.2.10-dev.cee120.8-verification.zip) records its dependency versions, checksums and limited test scope. WWPG does not include these other mods; download and install them separately.
 
@@ -91,7 +92,7 @@ WWPG loads its verified engine from a checksum-named folder inside `.pg-native` 
 | Windows | x86-64 with AVX2 |
 | Linux | x86-64 with AVX2; release testing uses Ubuntu 24.04. Other distributions remain unverified. |
 
-PG can also calculate power with its Java engine, and both engines are supported. This new candidate has not completed full headless acceptance on Windows and Linux. An operator can use `/wwpg` to check which one actually loaded. Selecting `NATIVE` in the file does not guarantee that your system can run it.
+PG can also calculate power with its Java engine, and both engines are supported. Both engines passed this candidate's full headless acceptance on Windows and Linux. An operator can use `/wwpg` to check which one actually loaded. Selecting `NATIVE` in the file does not guarantee that your system can run it.
 
 ## Wires and tools
 

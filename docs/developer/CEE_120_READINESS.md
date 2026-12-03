@@ -8,6 +8,31 @@ The current development candidate is `0.2.14-dev.cee120.1`, targeting CEE
 installation uses CC:Tweaked **1.121.0**. This is a new runtime; the published
 `.13` alpha's full headless acceptance and graphical exception do not apply.
 
+## Full headless acceptance: 0.2.14-dev.cee120.1
+
+[Run 47185963616](https://github.com/Cha0sCollective/World-Wide-Power-Grid/actions/runs/47185963616)
+passed **286/286 headless entries** on 3 December 2026, against source
+`7a6e003c9b4a1c62eeb16a42de008f71b1a1c15d`. All eight Windows/Linux,
+Native/Java and BASE/ADDONS environments passed on the first workflow attempt,
+with no failed or missing entries. Each OS passed **164 JVM tests**, including
+the four new schematic transforms, and independently checked the extracted SDK.
+The unchanged strict combined gate validates all original reports, lifecycle
+and export reopens, and the test-only accurate CEE reference.
+
+Bootstrap logs confirm CEE 1.21.1-1.2.0-132, PG 0.6.2, NeoForge 21.1.266,
+Create 6.0.10 and Architectury 13.0.12; optional computer processes loaded
+CC:Tweaked 1.121.0 and Pinout 0.2.1. Their actual hashes, frozen inputs,
+original observations, exports and eight portable reports are preserved under
+`local/headless-0214-1/`. See `final-verification.json`, `accepted-inputs.json`,
+`preparation-verification.json` and `validation/full-headless-cohort.json`.
+
+The CI player and companion match the local `build/libs/` jars byte-for-byte,
+with the SHA256 values recorded in the baseline section below. These are new
+`.14` observations, with no reuse of `.13` acceptance. No graphical lane was
+requested or run, and no graphical exception is approved for this candidate.
+It remains unpublished. Later documentation-only acceptance records retain the
+actual tested source and exact artifact identities above.
+
 ## 0.2.14 baseline alignment
 
 Merge the shared PG/Create schematic processor and three placement/cannon hooks
@@ -20,7 +45,8 @@ in the stable 0.2.14 acceptance record. This does not add CEE wire-entity schema
 support or establish graphical acceptance on CEE 132.
 
 Focused checks and exact input records are preserved in `local/baseline-0214/`.
-No full headless or graphical campaign was requested for this baseline update.
+At the baseline merge, no full headless or graphical campaign had been requested;
+the subsequently requested full headless result is recorded above.
 All `.13` and earlier published tags, assets and acceptance records remain
 attached to their original source and artifact identities.
 

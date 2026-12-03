@@ -2,8 +2,8 @@
 
 The current development candidate is **`0.2.14-dev.cee120.1`**, integrating
 the 0.2.14 baseline with CEE 1.2.0-132 and PG 0.6.2 on NeoForge 21.1.266.
-It is unpublished and has no full headless or graphical acceptance. The named
-`.13` alpha results and its graphical exception remain specific to that release.
+It is unpublished. All 286 full headless entries passed on Windows/Linux and
+both solvers; graphical acceptance remains pending.
 
 The published [CEE 1.2 alpha: **`0.2.13-dev.cee120.1`**](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.13-dev.cee120.1)
 integrates the 0.2.13 baseline with CEE 1.2.0-132 and PG 0.6.2 on NeoForge 21.1.266.
