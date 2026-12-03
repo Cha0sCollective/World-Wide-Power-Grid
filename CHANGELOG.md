@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.14
+
+- Rotate Power Grid wires with Create schematics and align their rendered ends
+  with the terminal tabs after rotation.
+- Place saved Power Grid wires after the Schematicannon finishes the blocks.
+  Survival placement consumes wire from the cannon's supplies and resumes
+  when missing supplies are added.
+- Keep already printed wires from being placed or charged twice when a saved
+  cannon job resumes after a restart.
+
+This covers Power Grid wires between block terminals. On mirrored schematics,
+some terminal models can still render their tabs away from the connected wire.
+
 ## 0.2.13
 
 - Restore electrical state after failed callbacks, keep incomplete readings unavailable, and check the solve phase before retiring terminals.

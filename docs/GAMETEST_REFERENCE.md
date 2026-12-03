@@ -1,7 +1,7 @@
 # What the GameTests check
 
-For WWPG 0.2.13, the [test catalog](../tools/test-suites.json) classifies 77
-namespaces. The [0.2.13 acceptance record](../release/0.2.13/ACCEPTANCE.md)
+For WWPG 0.2.14, the [test catalog](../tools/test-suites.json) classifies 77
+namespaces. The [0.2.14 acceptance record](../release/0.2.14/ACCEPTANCE.md)
 records the 258 planned headless entries and 12 separate graphical scenarios
 that passed. Use `python tools/test_suites.py audit` for the live inventory.
 

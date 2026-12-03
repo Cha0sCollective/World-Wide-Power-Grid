@@ -2,7 +2,7 @@
 
 Current `separated-v2` records use the [testing process](TESTING.md). Full
 headless and graphical acceptance are independent gates with named coverage.
-The [0.2.13 acceptance record](../release/0.2.13/ACCEPTANCE.md) identifies the
+The [0.2.14 acceptance record](../release/0.2.14/ACCEPTANCE.md) identifies the
 actual 258 headless checks, 12 graphical scenarios and frozen SDK inputs.
 
 This guide is for maintainers building and verifying a WWPG release. Add-on
@@ -10,7 +10,7 @@ developers should start with the [public API contract](EXTENSION_API.md) and the
 two [example projects](../examples/extension-addon/README.md) and
 [upstream example](../examples/cee-addon/README.md).
 
-For 0.2.13, use [the publishing guide](RELEASING.md) to package the accepted
+For 0.2.14, use [the publishing guide](RELEASING.md) to package the accepted
 runtime and API 1.0.0. Check the public API jars against the preceding release
 and bind independent example and starter proofs to the frozen SDK. For changes
 to guides alone, use a separate documentation snapshot tied to the accepted

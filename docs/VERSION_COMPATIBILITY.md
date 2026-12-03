@@ -1,6 +1,6 @@
 # Version compatibility
 
-**WWPG 0.2.13** targets Minecraft **1.21.1**. Use matching mod versions on
+**WWPG 0.2.14** targets Minecraft **1.21.1**. Use matching mod versions on
 server and clients, following the [installation guide](INSTALL.md).
 
 | Dependency | Minimum accepted by WWPG | Selected release input |
@@ -13,7 +13,7 @@ server and clients, following the [installation guide](INSTALL.md).
 
 The optional computer profile uses CC:Tweaked **1.121.0** and Pinout **0.2.1**.
 CC:Tweaked 1.121.0 requires NeoForge 21.1.265 or newer.
-See the [0.2.13 acceptance record](../release/0.2.13/ACCEPTANCE.md) for the
+See the [0.2.14 acceptance record](../release/0.2.14/ACCEPTANCE.md) for the
 headless and graphical scope. Earlier release records retain their actual dependencies.
 
 CEE 1.1.4 corrected its variac voltage lookup. WWPG recognizes that corrected
