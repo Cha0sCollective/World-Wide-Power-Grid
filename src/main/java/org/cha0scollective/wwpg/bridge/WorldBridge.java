@@ -15,18 +15,25 @@ import com.george_vi.electroenergetics.content.energy_meter.EnergyMeterDevice;
 import com.george_vi.electroenergetics.content.energy_meter.TriPolarEnergyMeterDevice;
 import com.george_vi.electroenergetics.content.frequency_meter.FrequencyMeterDevice;
 import com.george_vi.electroenergetics.content.fuse.FuseDevice;
+import com.george_vi.electroenergetics.content.fuse.FuseHolderDevice;
 import com.george_vi.electroenergetics.content.gauge.GaugeDevice;
 import com.george_vi.electroenergetics.content.ground_rod.GroundRodDevice;
 import com.george_vi.electroenergetics.content.indicator_bulb.IndicatorBulbDevice;
+import com.george_vi.electroenergetics.content.pole.ConcretePoleDevice;
 import com.george_vi.electroenergetics.content.potentiometer.PotentiometerDevice;
 import com.george_vi.electroenergetics.content.redstone_relay.RedstoneRelayDevice;
 import com.george_vi.electroenergetics.content.relay.RelayDevice;
 import com.george_vi.electroenergetics.content.resistive_heater.ResistiveHeaterDevice;
 import com.george_vi.electroenergetics.content.rotor.AlternatorBrushesDevice;
 import com.george_vi.electroenergetics.content.rotor.ThreePhaseAlternatorBrushesDevice;
+import com.george_vi.electroenergetics.content.transmission_distribution.current_transformer.CurrentTransformerDevice;
 import com.george_vi.electroenergetics.content.transmission_distribution.hv_capacitor.HVCapacitorDevice;
+import com.george_vi.electroenergetics.content.transmission_distribution.hv_switch.HVSwitchDevice;
+import com.george_vi.electroenergetics.content.transmission_distribution.sf6_breaker.SF6BreakerDevice;
+import com.george_vi.electroenergetics.content.transmission_distribution.transformer.TransformerCoreDevice;
 import com.george_vi.electroenergetics.content.transmission_distribution.transformer.TransformerDevice;
 import com.george_vi.electroenergetics.content.transmission_distribution.transformer.TransformerElectricalProperties;
+import com.george_vi.electroenergetics.content.transmission_distribution.voltage_regulator.VoltageRegulatorDevice;
 import com.george_vi.electroenergetics.content.variac.VariacDevice;
 import com.george_vi.electroenergetics.devices.device.DevicesSavedData;
 import com.george_vi.electroenergetics.devices.device.SimulatedDevice;
@@ -115,11 +122,14 @@ public final class WorldBridge {
     private int substeps, activeStep, completedInStep, expectedNetworks;
     private long created, removed, preparedTicks, committedTicks, solvedSubsteps;
 
+    // Exact stock types with verified saved-circuit behavior.
     private static final Set<Class<? extends SimulatedDevice>> UNLOADED_CEE_DEVICES = Set.of(
             GroundRodDevice.class, ResistorDevice.class, AccumulatorDevice.class, ConverterDevice.class,
-            TransformerDevice.class, VariacDevice.class, PotentiometerDevice.class,
+            TransformerDevice.class, TransformerCoreDevice.class, CurrentTransformerDevice.class, VoltageRegulatorDevice.class,
+            VariacDevice.class, PotentiometerDevice.class,
             DiodeDevice.class, InductorDevice.class, CapacitorDevice.class, HVCapacitorDevice.class,
-            CutOffSwitchDevice.class, FuseDevice.class, RelayDevice.class, RedstoneRelayDevice.class,
+            ConcretePoleDevice.class, CutOffSwitchDevice.class, HVSwitchDevice.class, SF6BreakerDevice.class,
+            FuseDevice.class, FuseHolderDevice.class, RelayDevice.class, RedstoneRelayDevice.class,
             BulbDevice.class, IndicatorBulbDevice.class, ResistiveHeaterDevice.class, BuzzerDevice.class,
             GaugeDevice.class, FrequencyMeterDevice.class, EnergyMeterDevice.class, TriPolarEnergyMeterDevice.class);
 
@@ -258,11 +268,11 @@ public final class WorldBridge {
     private boolean participatesInElectricalTick(SimulatedDevice device) {
         if (isSavedAlternator(device) || device.getClass() == CreativeBatteryDevice.class) return true;
         var chunks = level.getChunkSource();
-        if (chunks.getChunkNow(device.pos.getX() >> 4, device.pos.getZ() >> 4) == null)
-            return UNLOADED_CEE_DEVICES.contains(device.getClass());
-        // A present but non-ticking chunk can still have partially restored PG endpoints.
         long chunk = net.minecraft.world.level.ChunkPos.asLong(device.pos);
-        return chunks.isPositionTicking(chunk) && level.areEntitiesLoaded(chunk);
+        if (chunks.isPositionTicking(chunk) && level.areEntitiesLoaded(chunk)) return true;
+        // A present but non-ticking chunk can still have partially restored PG endpoints.
+        return UNLOADED_CEE_DEVICES.contains(device.getClass())
+                && chunks.getChunkNow(device.pos.getX() >> 4, device.pos.getZ() >> 4) == null;
     }
 
     /** Existing endpoint identities only; used when a coupled world is restoring. */
