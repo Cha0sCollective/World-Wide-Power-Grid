@@ -2,6 +2,8 @@ package org.cha0scollective.wwpg.bridge;
 
 import com.george_vi.electroenergetics.CEESimulatedDeviceFeatureTypes;
 import com.george_vi.electroenergetics.content.accumulator.AccumulatorDevice;
+import com.george_vi.electroenergetics.content.bulb.BulbDevice;
+import com.george_vi.electroenergetics.content.buzzer.BuzzerDevice;
 import com.george_vi.electroenergetics.content.converter.ConverterDevice;
 import com.george_vi.electroenergetics.content.creative_battery.CreativeBatteryDevice;
 import com.george_vi.electroenergetics.content.cut_off_switch.CutOffSwitchDevice;
@@ -9,10 +11,17 @@ import com.george_vi.electroenergetics.content.electronic_components.capacitor.C
 import com.george_vi.electroenergetics.content.electronic_components.diode.DiodeDevice;
 import com.george_vi.electroenergetics.content.electronic_components.inductor.InductorDevice;
 import com.george_vi.electroenergetics.content.electronic_components.resistor.ResistorDevice;
+import com.george_vi.electroenergetics.content.energy_meter.EnergyMeterDevice;
+import com.george_vi.electroenergetics.content.energy_meter.TriPolarEnergyMeterDevice;
+import com.george_vi.electroenergetics.content.frequency_meter.FrequencyMeterDevice;
 import com.george_vi.electroenergetics.content.fuse.FuseDevice;
 import com.george_vi.electroenergetics.content.gauge.GaugeDevice;
 import com.george_vi.electroenergetics.content.ground_rod.GroundRodDevice;
+import com.george_vi.electroenergetics.content.indicator_bulb.IndicatorBulbDevice;
 import com.george_vi.electroenergetics.content.potentiometer.PotentiometerDevice;
+import com.george_vi.electroenergetics.content.redstone_relay.RedstoneRelayDevice;
+import com.george_vi.electroenergetics.content.relay.RelayDevice;
+import com.george_vi.electroenergetics.content.resistive_heater.ResistiveHeaterDevice;
 import com.george_vi.electroenergetics.content.rotor.AlternatorBrushesDevice;
 import com.george_vi.electroenergetics.content.rotor.ThreePhaseAlternatorBrushesDevice;
 import com.george_vi.electroenergetics.content.transmission_distribution.hv_capacitor.HVCapacitorDevice;
@@ -110,7 +119,9 @@ public final class WorldBridge {
             GroundRodDevice.class, ResistorDevice.class, AccumulatorDevice.class, ConverterDevice.class,
             TransformerDevice.class, VariacDevice.class, PotentiometerDevice.class,
             DiodeDevice.class, InductorDevice.class, CapacitorDevice.class, HVCapacitorDevice.class,
-            CutOffSwitchDevice.class, FuseDevice.class, GaugeDevice.class);
+            CutOffSwitchDevice.class, FuseDevice.class, RelayDevice.class, RedstoneRelayDevice.class,
+            BulbDevice.class, IndicatorBulbDevice.class, ResistiveHeaterDevice.class, BuzzerDevice.class,
+            GaugeDevice.class, FrequencyMeterDevice.class, EnergyMeterDevice.class, TriPolarEnergyMeterDevice.class);
 
     private static final Set<String> DYNAMIC_TYPES = Set.of(
             "com.george_vi.electroenergetics.foundation.electrical_properties.CapacitorProperties",
