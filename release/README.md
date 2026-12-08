@@ -10,7 +10,9 @@ checks passed.
 
 ## 0.2.15
 
-[Acceptance](0.2.15/ACCEPTANCE.md) for the CEE chunk-unload fixes and stock
+[Downloads](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.15)
+· [Acceptance](0.2.15/ACCEPTANCE.md) · [Verified file list](0.2.15/download-layout.json).
+Includes the CEE chunk-unload fixes and stock
 momentary-switch release timing.
 
 ## Historical stable: 0.2.14
