@@ -1,6 +1,6 @@
 # Current status
 
-**WWPG 0.2.14** fixes Power Grid wire rotation and Schematicannon placement. See [wiring in Create schematics](STATIONARY_WIRING.md#power-grid-wires-in-create-schematics) for the supported connections and the mirrored-tab limitation.
+**WWPG 0.2.15** keeps supported CEE circuits working when device chunks unload and restores stock release timing for momentary switches. Short pulses can still deliver less power while a circuit waits for chunk readiness or solver warm-up.
 Extension API **1.0.0** is unchanged. Use the [selected dependency set](INSTALL.md).
 
 ## What works
@@ -37,9 +37,9 @@ a repaired device. The [developer contract](EXTENSION_API.md) explains those rul
 
 ## Current release checks
 
-The 0.2.14 campaign passed 258 headless checks across Windows and Ubuntu, Native and Java, and BASE and ADDONS. All 12 Windows graphical scenarios passed. These results bind the 0.2.14 gameplay jar and exact world exports. The two API 1.0.0 jars match 0.2.13 byte for byte.
+For 0.2.15, GitHub passed 258 headless checks across Windows and Ubuntu, Native and Java, and BASE and ADDONS. All 12 local Windows graphical scenarios passed with CEE 1.1.4. Both lanes ran on the same unload-fix build, which matches the release jar apart from version metadata.
 
-The [0.2.14 acceptance record](../release/0.2.14/ACCEPTANCE.md) records the
+The [0.2.15 acceptance record](../release/0.2.15/ACCEPTANCE.md) records the
 frozen source, tested artifacts and exact world exports. The
 [0.2.8 acceptance record](../release/0.2.8/ACCEPTANCE.md) retains its historical
 Windows Native/BASE sparse-panel timeout and passing continuation.
