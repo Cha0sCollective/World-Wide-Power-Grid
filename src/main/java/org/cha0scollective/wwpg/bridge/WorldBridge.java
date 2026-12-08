@@ -1,7 +1,11 @@
 package org.cha0scollective.wwpg.bridge;
 
 import com.george_vi.electroenergetics.CEESimulatedDeviceFeatureTypes;
+import com.george_vi.electroenergetics.content.accumulator.AccumulatorDevice;
+import com.george_vi.electroenergetics.content.converter.ConverterDevice;
 import com.george_vi.electroenergetics.content.creative_battery.CreativeBatteryDevice;
+import com.george_vi.electroenergetics.content.electronic_components.resistor.ResistorDevice;
+import com.george_vi.electroenergetics.content.ground_rod.GroundRodDevice;
 import com.george_vi.electroenergetics.content.rotor.AlternatorBrushesDevice;
 import com.george_vi.electroenergetics.content.rotor.ThreePhaseAlternatorBrushesDevice;
 import com.george_vi.electroenergetics.content.transmission_distribution.transformer.TransformerElectricalProperties;
@@ -92,6 +96,9 @@ public final class WorldBridge {
     private int substeps, activeStep, completedInStep, expectedNetworks;
     private long created, removed, preparedTicks, committedTicks, solvedSubsteps;
 
+    private static final Set<Class<? extends SimulatedDevice>> UNLOADED_CEE_DEVICES = Set.of(
+            GroundRodDevice.class, ResistorDevice.class, AccumulatorDevice.class, ConverterDevice.class);
+
     private static final Set<String> DYNAMIC_TYPES = Set.of(
             "com.george_vi.electroenergetics.foundation.electrical_properties.CapacitorProperties",
             "com.george_vi.electroenergetics.foundation.electrical_properties.InductorProperties",
@@ -139,14 +146,7 @@ public final class WorldBridge {
                     disabledCouplers.add(device.pos.immutable());
                     return false;
                 })
-                // These stock CEE sources generate from their saved device state.
-                // Their endpoints still participate in normal restoration holds.
-                // Other devices can depend on PG endpoints already detached
-                // when entity IO still reports ready.
-                .filter(device -> isSavedAlternator(device) || device.getClass() == CreativeBatteryDevice.class
-                        || level.getChunkSource().getChunkNow(device.pos.getX() >> 4, device.pos.getZ() >> 4) != null
-                        && level.getChunkSource().isPositionTicking(net.minecraft.world.level.ChunkPos.asLong(device.pos))
-                        && level.areEntitiesLoaded(net.minecraft.world.level.ChunkPos.asLong(device.pos)))
+                .filter(this::participatesInElectricalTick)
                 .toList();
         var collector = new BridgeCollector(builder, infrastructure, substeps);
         deviceOwners.clear();
@@ -229,6 +229,16 @@ public final class WorldBridge {
     private static boolean isSavedAlternator(SimulatedDevice device) {
         return device.getClass() == AlternatorBrushesDevice.class
                 || device.getClass() == ThreePhaseAlternatorBrushesDevice.class;
+    }
+
+    private boolean participatesInElectricalTick(SimulatedDevice device) {
+        if (isSavedAlternator(device) || device.getClass() == CreativeBatteryDevice.class) return true;
+        var chunks = level.getChunkSource();
+        if (chunks.getChunkNow(device.pos.getX() >> 4, device.pos.getZ() >> 4) == null)
+            return UNLOADED_CEE_DEVICES.contains(device.getClass());
+        // A present but non-ticking chunk can still have partially restored PG endpoints.
+        long chunk = net.minecraft.world.level.ChunkPos.asLong(device.pos);
+        return chunks.isPositionTicking(chunk) && level.areEntitiesLoaded(chunk);
     }
 
     /** Existing endpoint identities only; used when a coupled world is restoring. */
@@ -871,7 +881,7 @@ public final class WorldBridge {
                 for (var device : devices) pausedDevices.add(device.pos);
             }
             for (var device : devices)
-                if (isSavedAlternator(device) || device instanceof com.george_vi.electroenergetics.content.converter.ConverterDevice)
+                if (isSavedAlternator(device) || device instanceof ConverterDevice)
                     statefulDevices.add(device.pos);
             for (var dynamic : dynamics) for (int ordinal : new int[]{dynamic.first, dynamic.second}) {
                 var owner = ownerOf(preparedKeys.get(builder.getNode(ordinal).node)); if (owner != null) statefulDevices.add(owner);
