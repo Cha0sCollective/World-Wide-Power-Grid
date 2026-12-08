@@ -1,6 +1,7 @@
 package org.cha0scollective.wwpg.bridge;
 
 import com.george_vi.electroenergetics.CEESimulatedDeviceFeatureTypes;
+import com.george_vi.electroenergetics.content.creative_battery.CreativeBatteryDevice;
 import com.george_vi.electroenergetics.content.rotor.AlternatorBrushesDevice;
 import com.george_vi.electroenergetics.content.rotor.ThreePhaseAlternatorBrushesDevice;
 import com.george_vi.electroenergetics.content.transmission_distribution.transformer.TransformerElectricalProperties;
@@ -138,11 +139,11 @@ public final class WorldBridge {
                     disabledCouplers.add(device.pos.immutable());
                     return false;
                 })
-                // Stock CEE alternators generate from their saved device state.
+                // These stock CEE sources generate from their saved device state.
                 // Their endpoints still participate in normal restoration holds.
                 // Other devices can depend on PG endpoints already detached
                 // when entity IO still reports ready.
-                .filter(device -> isSavedAlternator(device)
+                .filter(device -> isSavedAlternator(device) || device.getClass() == CreativeBatteryDevice.class
                         || level.getChunkSource().getChunkNow(device.pos.getX() >> 4, device.pos.getZ() >> 4) != null
                         && level.getChunkSource().isPositionTicking(net.minecraft.world.level.ChunkPos.asLong(device.pos))
                         && level.areEntitiesLoaded(net.minecraft.world.level.ChunkPos.asLong(device.pos)))
