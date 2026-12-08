@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.15
+
+- Keep CEE Creative Batteries, grounds, storage, and supported circuit
+  components working after their chunks unload, consistent with stock CEE.
+- Preserve unloaded CEE panel circuits, protection, and synchroscope inputs.
+  Panel meters resume updating when their chunk returns.
+- Keep standalone and panel momentary switches on their stock release timing.
+  Short pulses may deliver less power while a circuit waits for chunk
+  readiness or solver warm-up. Unavailable readings remain unavailable.
+
 ## 0.2.14
 
 - Rotate Power Grid wires with Create schematics and align their rendered ends
