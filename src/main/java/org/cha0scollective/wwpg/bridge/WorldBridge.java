@@ -7,6 +7,21 @@ import com.george_vi.electroenergetics.content.buzzer.BuzzerDevice;
 import com.george_vi.electroenergetics.content.converter.ConverterDevice;
 import com.george_vi.electroenergetics.content.creative_battery.CreativeBatteryDevice;
 import com.george_vi.electroenergetics.content.cut_off_switch.CutOffSwitchDevice;
+import com.george_vi.electroenergetics.content.cut_off_switch.MomentarySwitchDevice;
+import com.george_vi.electroenergetics.content.electrical_panel.attachments.AltitudeSensorPanelAttachment;
+import com.george_vi.electroenergetics.content.electrical_panel.attachments.CutOffSwitchPanelAttachment;
+import com.george_vi.electroenergetics.content.electrical_panel.attachments.EnergyMeterAttachment;
+import com.george_vi.electroenergetics.content.electrical_panel.attachments.EStopPanelAttachment;
+import com.george_vi.electroenergetics.content.electrical_panel.attachments.GaugePanelAttachment;
+import com.george_vi.electroenergetics.content.electrical_panel.attachments.IndicatorBulbPanelAttachment;
+import com.george_vi.electroenergetics.content.electrical_panel.attachments.MCBPanelAttachment;
+import com.george_vi.electroenergetics.content.electrical_panel.attachments.MomentarySwitchPanelAttachment;
+import com.george_vi.electroenergetics.content.electrical_panel.attachments.PanelAttachment;
+import com.george_vi.electroenergetics.content.electrical_panel.attachments.TriPolarEnergyMeterAttachment;
+import com.george_vi.electroenergetics.content.electrical_panel.attachments.VelocitySensorPanelAttachment;
+import com.george_vi.electroenergetics.content.electrical_panel.ElectricalPanelDevice;
+import com.george_vi.electroenergetics.content.electrical_panel.special_interaction.AnalogLeverPanelAttachment;
+import com.george_vi.electroenergetics.content.electrical_panel.special_interaction.SteeringWheelPanelAttachment;
 import com.george_vi.electroenergetics.content.electronic_components.capacitor.CapacitorDevice;
 import com.george_vi.electroenergetics.content.electronic_components.diode.DiodeDevice;
 import com.george_vi.electroenergetics.content.electronic_components.inductor.InductorDevice;
@@ -26,6 +41,7 @@ import com.george_vi.electroenergetics.content.relay.RelayDevice;
 import com.george_vi.electroenergetics.content.resistive_heater.ResistiveHeaterDevice;
 import com.george_vi.electroenergetics.content.rotor.AlternatorBrushesDevice;
 import com.george_vi.electroenergetics.content.rotor.ThreePhaseAlternatorBrushesDevice;
+import com.george_vi.electroenergetics.content.synchroscope.SynchroscopeDevice;
 import com.george_vi.electroenergetics.content.transmission_distribution.current_transformer.CurrentTransformerDevice;
 import com.george_vi.electroenergetics.content.transmission_distribution.hv_capacitor.HVCapacitorDevice;
 import com.george_vi.electroenergetics.content.transmission_distribution.hv_switch.HVSwitchDevice;
@@ -99,6 +115,7 @@ public final class WorldBridge {
     private final Map<ElectricalNetwork, List<Branch>> resultBranches = new IdentityHashMap<>();
     private final Map<ElectricalNetwork, List<Winding>> resultWindings = new IdentityHashMap<>();
     private List<SimulatedDevice> devices = List.of();
+    private final List<SimulatedDevice> momentaryWithoutSolve = new ArrayList<>();
     private final Set<net.minecraft.core.BlockPos> disabledCouplers = new HashSet<>();
     private Set<Node> disabledCouplerNodes = Set.of();
     private List<Dynamic> dynamics = List.of();
@@ -129,9 +146,17 @@ public final class WorldBridge {
             VariacDevice.class, PotentiometerDevice.class,
             DiodeDevice.class, InductorDevice.class, CapacitorDevice.class, HVCapacitorDevice.class,
             ConcretePoleDevice.class, CutOffSwitchDevice.class, HVSwitchDevice.class, SF6BreakerDevice.class,
-            FuseDevice.class, FuseHolderDevice.class, RelayDevice.class, RedstoneRelayDevice.class,
+            FuseDevice.class, FuseHolderDevice.class, MomentarySwitchDevice.class, RelayDevice.class, RedstoneRelayDevice.class,
             BulbDevice.class, IndicatorBulbDevice.class, ResistiveHeaterDevice.class, BuzzerDevice.class,
-            GaugeDevice.class, FrequencyMeterDevice.class, EnergyMeterDevice.class, TriPolarEnergyMeterDevice.class);
+            GaugeDevice.class, FrequencyMeterDevice.class, SynchroscopeDevice.class,
+            EnergyMeterDevice.class, TriPolarEnergyMeterDevice.class);
+
+    private static final Set<Class<? extends PanelAttachment>> UNLOADED_PANEL_ATTACHMENTS = Set.of(
+            CutOffSwitchPanelAttachment.class, EStopPanelAttachment.class, MCBPanelAttachment.class,
+            MomentarySwitchPanelAttachment.class, GaugePanelAttachment.class, IndicatorBulbPanelAttachment.class,
+            EnergyMeterAttachment.class, TriPolarEnergyMeterAttachment.class,
+            AnalogLeverPanelAttachment.class, SteeringWheelPanelAttachment.class,
+            AltitudeSensorPanelAttachment.class, VelocitySensorPanelAttachment.class);
 
     private static final Set<String> DYNAMIC_TYPES = Set.of(
             "com.george_vi.electroenergetics.foundation.electrical_properties.CapacitorProperties",
@@ -174,13 +199,18 @@ public final class WorldBridge {
         ticker.microTicks = substeps;
         builder = infrastructure.wireSimulationState.createCircuitBuilder();
         disabledCouplers.clear();
+        momentaryWithoutSolve.clear();
         devices = DevicesSavedData.load(level).getDevices(CEESimulatedDeviceFeatureTypes.TICKING_ELECTRICAL.get()).stream()
                 .filter(device -> {
                     if (!org.cha0scollective.wwpg.compat.cio.CioCompatibility.gridCoupler(device)) return true;
                     disabledCouplers.add(device.pos.immutable());
                     return false;
                 })
-                .filter(this::participatesInElectricalTick)
+                .filter(device -> {
+                    if (participatesInElectricalTick(device)) return true;
+                    if (hasActiveMomentaryControl(device)) momentaryWithoutSolve.add(device);
+                    return false;
+                })
                 .toList();
         var collector = new BridgeCollector(builder, infrastructure, substeps);
         deviceOwners.clear();
@@ -271,8 +301,44 @@ public final class WorldBridge {
         long chunk = net.minecraft.world.level.ChunkPos.asLong(device.pos);
         if (chunks.isPositionTicking(chunk) && level.areEntitiesLoaded(chunk)) return true;
         // A present but non-ticking chunk can still have partially restored PG endpoints.
-        return UNLOADED_CEE_DEVICES.contains(device.getClass())
+        return supportsUnloadedTick(device)
                 && chunks.getChunkNow(device.pos.getX() >> 4, device.pos.getZ() >> 4) == null;
+    }
+
+    private static boolean supportsUnloadedTick(SimulatedDevice device) {
+        if (device.getClass() != ElectricalPanelDevice.class) return UNLOADED_CEE_DEVICES.contains(device.getClass());
+
+        // CEE runs attachments together and initializes the whole panel once. Keep panels with
+        // unknown callbacks on the loaded path so those callbacks initialize with their block present.
+        var panel = (ElectricalPanelDevice) device;
+        for (var attachment : panel.attachments) {
+            if (attachment != null && !UNLOADED_PANEL_ATTACHMENTS.contains(attachment.getClass())) return false;
+        }
+        return true;
+    }
+
+    private static boolean hasActiveMomentaryControl(SimulatedDevice device) {
+        if (device.getClass() == MomentarySwitchDevice.class) return ((MomentarySwitchDevice) device).closedTicks >= 0;
+        if (device.getClass() != ElectricalPanelDevice.class) return false;
+        for (var attachment : ((ElectricalPanelDevice) device).attachments) {
+            if (attachment != null && attachment.getClass() == MomentarySwitchPanelAttachment.class
+                    && ((MomentarySwitchPanelAttachment) attachment).closedTicks >= 0) return true;
+        }
+        return false;
+    }
+
+    private static void tickMomentaryControlsWithoutSample(SimulatedDevice device) {
+        // The companion mixin lets CEE advance its own timer and feedback while
+        // withholding voltage-dependent contact updates until a sample is accepted.
+        if (device.getClass() == MomentarySwitchDevice.class) {
+            var momentary = (MomentarySwitchDevice) device;
+            if (momentary.closedTicks >= 0) momentary.postTick(null);
+        } else if (device.getClass() == ElectricalPanelDevice.class) {
+            for (var attachment : ((ElectricalPanelDevice) device).attachments) {
+                if (attachment != null && attachment.getClass() == MomentarySwitchPanelAttachment.class
+                        && ((MomentarySwitchPanelAttachment) attachment).closedTicks >= 0) attachment.postTick(null);
+            }
+        }
     }
 
     /** Existing endpoint identities only; used when a coupled world is restoring. */
@@ -981,11 +1047,17 @@ public final class WorldBridge {
         SimulationResults pausedResults = pausedDevices.isEmpty() ? null : new SimulationResults(new double[voltages.length], substeps,
                 new Object2DoubleOpenHashMap<DirectionalNodeConnection>(), builder, infrastructure);
         for (var device : devices) {
-            if (!device.isValid() || failedAdapterDevices.contains(device.pos)) continue;
+            if (!device.isValid()) continue;
+            if (failedAdapterDevices.contains(device.pos)) {
+                tickMomentaryControlsWithoutSample(device);
+                continue;
+            }
             if (pausedDevices.contains(device.pos)) {
                 if (!statefulDevices.contains(device.pos)) ((TickingElectricalDevice) device).postTick(pausedResults);
             } else ((TickingElectricalDevice) device).postTick(results);
         }
+        for (var device : momentaryWithoutSolve)
+            if (device.isValid()) tickMomentaryControlsWithoutSample(device);
         // Results retain rejected-node availability. The lifetime hook skips their
         // wires and masked voltage sync clears old client numbers, while unrelated
         // healthy circuits still receive normal gameplay and meter publication.
