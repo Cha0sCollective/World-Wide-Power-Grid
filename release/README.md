@@ -5,10 +5,17 @@ five-download layout and short notes. Edit [presentation.json](presentation.json
 for the next release; version-specific records below preserve published history.
 
 Use the [installation guide](../docs/INSTALL.md) to choose the dependencies and
-world downloads for WWPG 0.2.14. This directory records what shipped and which
+world downloads for WWPG 0.2.15. This directory records what shipped and which
 checks passed.
 
-## 0.2.14
+## 0.2.15
+
+[Downloads](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.15)
+· [Acceptance](0.2.15/ACCEPTANCE.md) · [Verified file list](0.2.15/download-layout.json).
+Includes the CEE chunk-unload fixes and stock
+momentary-switch release timing.
+
+## Historical stable: 0.2.14
 
 [Downloads](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.14)
 · [Acceptance](0.2.14/ACCEPTANCE.md) · [Verified file list](0.2.14/download-layout.json).

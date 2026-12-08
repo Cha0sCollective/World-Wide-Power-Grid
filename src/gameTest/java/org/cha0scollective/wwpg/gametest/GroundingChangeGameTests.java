@@ -160,8 +160,8 @@ public final class GroundingChangeGameTests {
                     }
                     case 4 -> {
                         if (elapsed < 5) return;
-                        near(h, endpoint(level, source, 0).getVoltage(), 10, "Source after ground chunk unload");
-                        near(h, endpoint(level, source, 1).getVoltage(), 0, "Earth return after ground chunk unload");
+                        near(h, endpoint(level, source, 0).getVoltage(), grounded[0], "Source with the saved ground rod");
+                        near(h, endpoint(level, source, 1).getVoltage(), grounded[1], "Earth return with the saved ground rod");
                         unchanged(h, level, source, load, connector, remoteRod, endpoints, stamps, network[0]);
                         level.setChunkForced(remoteChunk.x, remoteChunk.z, true); level.getChunk(remoteChunk.x, remoteChunk.z);
                         // GameTest ticks are uncapped: drain Minecraft's real

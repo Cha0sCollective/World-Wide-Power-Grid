@@ -1,6 +1,7 @@
 package org.cha0scollective.wwpg.gametest;
 
 import com.george_vi.electroenergetics.CEEBlocks;
+import com.george_vi.electroenergetics.content.creative_battery.CreativeBatteryDevice;
 import com.george_vi.electroenergetics.content.electronic_components.resistor.ResistorDevice;
 import com.george_vi.electroenergetics.devices.device.DevicesSavedData;
 import com.george_vi.electroenergetics.simulation.electrical_properties.ElectricalProperties;
@@ -37,12 +38,32 @@ public final class AlternatorUnloadGameTests {
 
     @GameTest(template = "empty", batch = "unload_alternators", timeoutTicks = 420)
     public static void unloadedAlternatorPowersLiveLoad(GameTestHelper h) {
-        new Fixture(h, false).run();
+        new Fixture(h, Source.ALTERNATOR).run();
     }
 
     @GameTest(template = "empty", batch = "unload_alternators", timeoutTicks = 420)
     public static void unloadedThreePhaseAlternatorPowersLiveLoads(GameTestHelper h) {
-        new Fixture(h, true).run();
+        new Fixture(h, Source.THREE_PHASE).run();
+    }
+
+    @GameTest(template = "empty", batch = "unload_alternators", timeoutTicks = 420)
+    public static void unloadedCreativeBatteryPowersLiveLoad(GameTestHelper h) {
+        new Fixture(h, Source.CREATIVE_DC).run();
+    }
+
+    @GameTest(template = "empty", batch = "unload_alternators", timeoutTicks = 420)
+    public static void unloadedAcCreativeBatteryPowersLiveLoad(GameTestHelper h) {
+        new Fixture(h, Source.CREATIVE_AC).run();
+    }
+
+    private enum Source {
+        ALTERNATOR(512), THREE_PHASE(1024), CREATIVE_DC(1536), CREATIVE_AC(2048);
+
+        private final int offset;
+
+        Source(int offset) { this.offset = offset; }
+
+        boolean creativeBattery() { return this == CREATIVE_DC || this == CREATIVE_AC; }
     }
 
     private record Lead(BlockPos from, int fromTerminal, BlockPos to, int toTerminal) {}
@@ -50,7 +71,7 @@ public final class AlternatorUnloadGameTests {
     private static final class Fixture {
         private final GameTestHelper test;
         private final ServerLevel level;
-        private final boolean threePhase;
+        private final Source source;
         private final BlockPos brush, drive;
         private final ChunkPos brushChunk, driveChunk;
         private final List<BlockPos> loads = new ArrayList<>();
@@ -63,13 +84,12 @@ public final class AlternatorUnloadGameTests {
         private double[] warmPower;
         private boolean restorationObserved;
 
-        Fixture(GameTestHelper test, boolean threePhase) {
+        Fixture(GameTestHelper test, Source source) {
             this.test = test;
             this.level = test.getLevel();
-            this.threePhase = threePhase;
+            this.source = source;
             var origin = test.absolutePos(BlockPos.ZERO);
-            int offset = threePhase ? 1024 : 512;
-            brush = new BlockPos(((origin.getX() + offset) & ~15) + 14, origin.getY() + 3,
+            brush = new BlockPos(((origin.getX() + source.offset) & ~15) + 14, origin.getY() + 3,
                     ((origin.getZ() + 512) & ~15) + 8);
             drive = brush.east(2);
             brushChunk = new ChunkPos(brush);
@@ -78,7 +98,7 @@ public final class AlternatorUnloadGameTests {
                 forced.add(new ChunkPos(brush.south(dz)));
                 forced.add(new ChunkPos(drive.south(dz)));
             }
-            for (int phase = 0; phase < (threePhase ? 3 : 1); phase++) {
+            for (int phase = 0; phase < (source == Source.THREE_PHASE ? 3 : 1); phase++) {
                 var load = brush.south(512).east(4 * phase);
                 loads.add(load);
                 forced.add(new ChunkPos(load));
@@ -126,23 +146,32 @@ public final class AlternatorUnloadGameTests {
                 test.assertTrue(now < 80, "Fixture chunks never started ticking");
                 if (!forced.stream().allMatch(this::ticking)) return;
                 started = now;
-                GenerationGameTests.assemble(level, brush, threePhase);
+                if (source.creativeBattery()) place(brush, CEEBlocks.CREATIVE_BATTERY.get());
+                else GenerationGameTests.assemble(level, brush, source == Source.THREE_PHASE);
                 for (var pos : connectors) place(pos, CEEBlocks.CONNECTOR.get());
                 for (var pos : loads) place(pos, CEEBlocks.CREATIVE_RESISTOR.get());
             }
             long age = now - started;
             if (age == 10) {
-                ((SmartBlockEntity) level.getBlockEntity(drive)).getBehaviour(ScrollValueBehaviour.TYPE)
-                        .setValue(threePhase ? 128 : 64);
+                if (source.creativeBattery()) {
+                    var battery = battery();
+                    battery.voltage = 120;
+                    battery.acFrequency = source == Source.CREATIVE_AC ? 20 : 0;
+                } else {
+                    ((SmartBlockEntity) level.getBlockEntity(drive)).getBehaviour(ScrollValueBehaviour.TYPE)
+                            .setValue(source == Source.THREE_PHASE ? 128 : 64);
+                }
                 resistance(1000);
                 for (var lead : leads)
                     WiringGameTests.connect(test, level, lead.from, lead.fromTerminal, lead.to, lead.toTerminal, false);
             }
             if (age == 95) {
                 warmPower = loads.stream().mapToDouble(pos -> power(pos, 1000)).toArray();
-                for (double power : warmPower) test.assertTrue(power > 5, "Alternator never powered a real load");
-                test.assertTrue(level.getBlockEntity(drive) instanceof KineticBlockEntity motor
-                        && Math.abs(motor.getSpeed()) == (threePhase ? 128 : 64), "Drive never reached its target speed");
+                for (double power : warmPower) test.assertTrue(power > 5, "Source never powered a real load");
+                if (!source.creativeBattery())
+                    test.assertTrue(level.getBlockEntity(drive) instanceof KineticBlockEntity motor
+                            && Math.abs(motor.getSpeed()) == (source == Source.THREE_PHASE ? 128 : 64),
+                            "Drive never reached its target speed");
                 originalBrushChunk = chunk(brushChunk);
                 originalDriveChunk = chunk(driveChunk);
                 test.assertTrue(originalBrushChunk != null && originalDriveChunk != null
@@ -177,19 +206,21 @@ public final class AlternatorUnloadGameTests {
                 if (reloadAge == 65) {
                     test.assertTrue(chunk(brushChunk) != originalBrushChunk && chunk(driveChunk) != originalDriveChunk
                             && ticking(brushChunk) && ticking(driveChunk), "Source and drive must reload into new live chunks");
-                    test.assertTrue(restorationObserved, "Reload did not exercise the restoration hold");
+                    if (!source.creativeBattery())
+                        test.assertTrue(restorationObserved, "Reload did not exercise the restoration hold");
                     expectPower(1000);
-                    level.setBlockAndUpdate(drive, Blocks.AIR.defaultBlockState());
+                    if (source.creativeBattery()) battery().voltage = 0;
+                    else level.setBlockAndUpdate(drive, Blocks.AIR.defaultBlockState());
                 }
                 if (reloadAge == 115) {
                     for (var load : loads) test.assertTrue(power(load, 1000) < 0.0001,
-                            "Alternator kept powering its load after the live drive stopped");
+                            "Source kept powering its load after it was switched off");
                     sourceSide.forEach(chunk -> force(chunk, false));
                 }
                 if (reloadAge == 150) {
                     test.assertTrue(absent(brushChunk) && absent(driveChunk), "Stopped generator and drive must unload again");
                     for (var load : loads) test.assertTrue(power(load, 1000) < 0.0001,
-                            "Unloading a stopped alternator restored stale power");
+                            "Unloading an inactive source restored stale power");
                     DynamicGameTests.audit(test);
                     forced.forEach(chunk -> force(chunk, false));
                     test.succeed();
@@ -209,6 +240,10 @@ public final class AlternatorUnloadGameTests {
         private void resistance(int ohms) {
             var data = DevicesSavedData.load(level);
             for (var load : loads) data.getDevice(load, ResistorDevice.class).properties = ElectricalProperties.resistor(ohms);
+        }
+
+        private CreativeBatteryDevice battery() {
+            return DevicesSavedData.load(level).getDevice(brush, CreativeBatteryDevice.class);
         }
 
         private double power(BlockPos pos, int resistance) {

@@ -57,6 +57,7 @@
     "CeeWirePickingMixin",
     "CeeBlockControlToolMixin",
     "CeePanelControlToolMixin",
+    "CeeMomentaryClockMixin",
     "CeeFuseSwitchToolMixin",
     "PgBehaviourMixin",
     "CeeDeviceRemovalMixin",
