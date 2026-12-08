@@ -4,11 +4,21 @@ import com.george_vi.electroenergetics.CEESimulatedDeviceFeatureTypes;
 import com.george_vi.electroenergetics.content.accumulator.AccumulatorDevice;
 import com.george_vi.electroenergetics.content.converter.ConverterDevice;
 import com.george_vi.electroenergetics.content.creative_battery.CreativeBatteryDevice;
+import com.george_vi.electroenergetics.content.cut_off_switch.CutOffSwitchDevice;
+import com.george_vi.electroenergetics.content.electronic_components.capacitor.CapacitorDevice;
+import com.george_vi.electroenergetics.content.electronic_components.diode.DiodeDevice;
+import com.george_vi.electroenergetics.content.electronic_components.inductor.InductorDevice;
 import com.george_vi.electroenergetics.content.electronic_components.resistor.ResistorDevice;
+import com.george_vi.electroenergetics.content.fuse.FuseDevice;
+import com.george_vi.electroenergetics.content.gauge.GaugeDevice;
 import com.george_vi.electroenergetics.content.ground_rod.GroundRodDevice;
+import com.george_vi.electroenergetics.content.potentiometer.PotentiometerDevice;
 import com.george_vi.electroenergetics.content.rotor.AlternatorBrushesDevice;
 import com.george_vi.electroenergetics.content.rotor.ThreePhaseAlternatorBrushesDevice;
+import com.george_vi.electroenergetics.content.transmission_distribution.hv_capacitor.HVCapacitorDevice;
+import com.george_vi.electroenergetics.content.transmission_distribution.transformer.TransformerDevice;
 import com.george_vi.electroenergetics.content.transmission_distribution.transformer.TransformerElectricalProperties;
+import com.george_vi.electroenergetics.content.variac.VariacDevice;
 import com.george_vi.electroenergetics.devices.device.DevicesSavedData;
 import com.george_vi.electroenergetics.devices.device.SimulatedDevice;
 import com.george_vi.electroenergetics.events.AddToElectricGraphEvent;
@@ -97,7 +107,10 @@ public final class WorldBridge {
     private long created, removed, preparedTicks, committedTicks, solvedSubsteps;
 
     private static final Set<Class<? extends SimulatedDevice>> UNLOADED_CEE_DEVICES = Set.of(
-            GroundRodDevice.class, ResistorDevice.class, AccumulatorDevice.class, ConverterDevice.class);
+            GroundRodDevice.class, ResistorDevice.class, AccumulatorDevice.class, ConverterDevice.class,
+            TransformerDevice.class, VariacDevice.class, PotentiometerDevice.class,
+            DiodeDevice.class, InductorDevice.class, CapacitorDevice.class, HVCapacitorDevice.class,
+            CutOffSwitchDevice.class, FuseDevice.class, GaugeDevice.class);
 
     private static final Set<String> DYNAMIC_TYPES = Set.of(
             "com.george_vi.electroenergetics.foundation.electrical_properties.CapacitorProperties",
