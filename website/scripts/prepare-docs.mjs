@@ -127,7 +127,7 @@ for (const release of project.releases) {
       mkdirSync(dirname(output), { recursive: true });
       if (file.endsWith('.html')) {
         const canonical = `${project.origin}/api/${release.version}/${file.endsWith('/index.html') ? file.slice(0, -10) : file}`;
-        const metadata = `<meta name="description" content="WWPG ${release.version}, API ${release.api.version}: released public addon API reference."><link rel="canonical" href="${canonical}"><meta property="og:image" content="${project.origin}/images/social.png">${project.publicationReady ? '' : '<meta name="robots" content="noindex, nofollow">'}`;
+        const metadata = `<meta name="description" content="WWPG ${release.version}, API ${release.api.version}: released public addon API reference."><link rel="canonical" href="${canonical}"><link rel="describedby" type="text/plain" href="/llms.txt"><meta property="og:image" content="${project.origin}/images/social.png">${project.publicationReady ? '' : '<meta name="robots" content="noindex, nofollow">'}`;
         const navigation = `<nav aria-label="WWPG documentation" style="padding:14px 20px;background:#0b0f10;color:#e9ece5;font:14px Arial,sans-serif"><a style="color:#c5ddbe" href="/api/${release.version}/">WWPG ${release.version} / API ${release.api.version}</a> / <a style="color:#c5ddbe" href="/docs/${release.version}/developers/">Addon guide</a> / <a style="color:#c5ddbe" href="/docs/">Documentation editions</a></nav>`;
         writeFileSync(
           output,
