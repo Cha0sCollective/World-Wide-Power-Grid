@@ -7,7 +7,34 @@ release merge `853b1735563bab5ec52733cc15e9929d45c9d3b7` (tag
 NeoForge **21.1.266**. The optional computer profile retains CC:Tweaked
 **1.121.0**. The later website-only changes on main are outside this update.
 
-## 0.2.15 alignment: build only, testing held
+## Full headless acceptance: 0.2.15-dev.cee120.1
+
+[Run 49366865369](https://github.com/Cha0sCollective/World-Wide-Power-Grid/actions/runs/49366865369)
+passed **286/286 headless entries** on 14 December 2026, against source
+`e24c04424311327c2daf081dc510cf62c3848cce`. All eight Windows/Linux,
+Native/Java and BASE/ADDONS environments passed, with no failed or missing
+entries. Each OS passed **164 JVM tests** and independently checked the
+extracted SDK. The unchanged strict combined gate validates the original
+reports, lifecycle and export reopens, and the test-only accurate CEE reference.
+
+Bootstrap logs confirm CEE 1.21.1-1.2.0-132, PG 0.6.2, NeoForge 21.1.266,
+Create 6.0.10 and Architectury 13.0.12; optional computer processes loaded
+CC:Tweaked 1.121.0 and Pinout 0.2.1. Actual loaded hashes, frozen inputs,
+original observations, exports and eight portable reports are preserved under
+`local/headless-0215-1/`. See `final-verification.json`, `accepted-inputs.json`,
+`preparation-verification.json` and `validation/full-headless-cohort.json`.
+
+The CI gameplay jar matches the previously built local jar byte-for-byte:
+`f4c633f6c4f510c508f48ed158197b55d3e493123b82cd1249d94ba126f4a182`.
+The companion was built and frozen on GitHub, not locally, with SHA256
+`198ed718e533e0837279fc43fe0db3e64a258ffc25181824742a3cb850fdf3a4`.
+These are fresh `.15` observations; earlier acceptance was not reused. Testing
+ran only on GitHub after the owner lifted the initial hold. No local game or
+benchmark process was launched. Graphical acceptance was not requested or run,
+and no publication or graphical exception is approved for this candidate.
+Subsequent documentation changes retain the tested source and artifacts above.
+
+## 0.2.15 initial alignment: build only, testing held
 
 The 14 December 2026 update brings over the saved-device unload allowlist,
 stock panel attachment handling and standalone/panel momentary-clock fallback.
@@ -20,8 +47,9 @@ Only the gameplay `jar` task ran, with one worker, parallel execution disabled
 and a 1 GiB build heap. No unit/headless/graphical tests, companion build,
 Minecraft launch or benchmark was run. The gameplay build succeeded. Original
 build output, task list and artifact metadata are in `local/baseline-0215/`.
-This candidate has no new functional acceptance or graphical exception; all
-published `.14` and earlier evidence remains attached to its original build.
+At this initial build stage the candidate had no new functional acceptance or
+graphical exception. The subsequently requested full headless result is recorded
+above; published `.14` and earlier evidence remains attached to its original build.
 
 Player SHA256:
 `f4c633f6c4f510c508f48ed158197b55d3e493123b82cd1249d94ba126f4a182`.

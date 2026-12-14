@@ -2,8 +2,8 @@
 
 The current development candidate is **`0.2.15-dev.cee120.1`**, integrating
 the 0.2.15 baseline with CEE 1.2.0-132 and PG 0.6.2 on NeoForge 21.1.266.
-It is unpublished. Testing is held at the owner's request while other benchmarks
-are running; prior alpha acceptance and graphical exceptions do not apply.
+It is unpublished. All 286 full headless entries passed on Windows/Linux and
+both solvers. Graphical acceptance has not been run for this candidate.
 
 The published [CEE 1.2 alpha: **`0.2.14-dev.cee120.1`**](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.14-dev.cee120.1)
 integrates the 0.2.14 baseline with CEE 1.2.0-132 and PG 0.6.2 on NeoForge 21.1.266.
@@ -66,7 +66,7 @@ a repaired device. The [developer contract](EXTENSION_API.md) explains those rul
 
 ## Current release checks
 
-The stable 0.2.15 release on CEE 1.1.4 reuses 258 passing headless entries and 12 Windows graphical scenarios from its unload-fix build, with verified version-only jar changes and world-label updates. These results remain separate from this CEE 1.2 candidate, whose testing is held. Both API 1.0.0 jars retain their accepted bytes.
+The stable 0.2.15 release on CEE 1.1.4 reuses 258 passing headless entries and 12 Windows graphical scenarios from its unload-fix build, with verified version-only jar changes and world-label updates. These results remain separate from this CEE 1.2 candidate, which passed its own 286-entry full headless suite; its graphical lane remains pending. Both API 1.0.0 jars retain their accepted bytes.
 
 The [0.2.15 acceptance record](../release/0.2.15/ACCEPTANCE.md) records the
 frozen source, tested artifacts and exact world exports. The

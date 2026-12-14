@@ -2,8 +2,8 @@
 
 The current development candidate is **`0.2.15-dev.cee120.1`**, integrating
 the 0.2.15 baseline with CEE 1.2.0-132 and PG 0.6.2 on NeoForge 21.1.266.
-It is unpublished. Testing is held at the owner's request while other benchmarks
-are running; prior alpha acceptance and graphical exceptions do not apply.
+It is unpublished. All 286 full headless entries passed on Windows/Linux and
+both solvers. Graphical acceptance has not been run for this candidate.
 
 The published [CEE 1.2 alpha: **`0.2.14-dev.cee120.1`**](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.14-dev.cee120.1)
 integrates the 0.2.14 baseline with CEE 1.2.0-132 and PG 0.6.2 on NeoForge 21.1.266.
@@ -21,8 +21,9 @@ WWPG lets stationary equipment from **Create: Electro Energetics (CEE)** and **P
 
 This guide targets the unpublished **`0.2.15-dev.cee120.1`** candidate for
 CEE **1.2.0-132**. Use the supplied gameplay jar and copies of your saves.
-Testing is held. The [readiness record](developer/CEE_120_READINESS.md) separates
-this build-only candidate from earlier acceptance.
+Both solvers passed the full headless suite. The
+[readiness record](developer/CEE_120_READINESS.md) records this candidate's exact
+inputs and coverage; graphical acceptance remains pending.
 
 The [published `.12` alpha guide](https://github.com/Cha0sCollective/World-Wide-Power-Grid/blob/0.2.12-dev.cee120.1/docs/INSTALL.md)
 retains its NeoForge 21.1.262 / CC:Tweaked 1.120.2 inputs and 286-job result.
@@ -97,7 +98,7 @@ WWPG loads its verified engine from a checksum-named folder inside `.pg-native` 
 | Windows | x86-64 with AVX2 |
 | Linux | x86-64 with AVX2; release testing uses Ubuntu 24.04. Other distributions remain unverified. |
 
-PG can also calculate power with its Java engine, and both engines are supported. Testing for this new candidate is held; earlier full results remain attached to their named releases. An operator can use `/wwpg` to check which one actually loaded. Selecting `NATIVE` in the file does not guarantee that your system can run it.
+PG can also calculate power with its Java engine, and both engines are supported. Both engines passed this candidate's full headless suite; earlier results remain attached to their named releases. An operator can use `/wwpg` to check which one actually loaded. Selecting `NATIVE` in the file does not guarantee that your system can run it.
 
 ## Wires and tools
 
