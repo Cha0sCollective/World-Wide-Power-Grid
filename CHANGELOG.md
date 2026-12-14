@@ -1,5 +1,24 @@
 # Changelog
 
+## Unreleased
+
+### 0.2.15-dev.cee120.1
+
+- Integrate the 0.2.15 CEE chunk-unload and momentary-switch timing fixes while
+  retaining the CEE 1.2 compatibility implementations.
+- Prepare a gameplay jar only. Testing is held; prior alpha acceptance remains
+  specific to each published build.
+
+## 0.2.15
+
+- Keep CEE Creative Batteries, grounds, storage, and supported circuit
+  components working after their chunks unload, consistent with stock CEE.
+- Preserve unloaded CEE panel circuits, protection, and synchroscope inputs.
+  Panel meters resume updating when their chunk returns.
+- Keep standalone and panel momentary switches on their stock release timing.
+  Short pulses may deliver less power while a circuit waits for chunk
+  readiness or solver warm-up. Unavailable readings remain unavailable.
+
 ## [0.2.14-dev.cee120.1](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.14-dev.cee120.1) — 3 December 2026
 
 - Integrate the 0.2.14 Power Grid schematic placement, rotation and resumed-cannon

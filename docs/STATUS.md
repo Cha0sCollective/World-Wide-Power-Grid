@@ -1,6 +1,11 @@
 # Current status
 
-The current [CEE 1.2 alpha: **`0.2.14-dev.cee120.1`**](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.14-dev.cee120.1)
+The current development candidate is **`0.2.15-dev.cee120.1`**, integrating
+the 0.2.15 baseline with CEE 1.2.0-132 and PG 0.6.2 on NeoForge 21.1.266.
+It is unpublished. Testing is held at the owner's request while other benchmarks
+are running; prior alpha acceptance and graphical exceptions do not apply.
+
+The published [CEE 1.2 alpha: **`0.2.14-dev.cee120.1`**](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.14-dev.cee120.1)
 integrates the 0.2.14 baseline with CEE 1.2.0-132 and PG 0.6.2 on NeoForge 21.1.266.
 All 286 full headless entries passed on Windows/Linux and both solvers.
 Graphical acceptance has not been run; the owner approved a headless-only
@@ -17,15 +22,15 @@ Windows/Linux and both solvers. Graphical acceptance is pending. Its
 [release record](../release/0.2.12-dev.cee120.1/README.md) preserves the exact
 source, artifact hashes, approved graphical exception and publication receipt.
 
-This branch develops **0.2.14-dev.cee120.1** for CEE 1.2.0-132. It integrates
-the stable 0.2.14 baseline, but does not inherit stable acceptance evidence.
+This branch develops **0.2.15-dev.cee120.1** for CEE 1.2.0-132. It integrates
+the stable 0.2.15 baseline, but does not inherit stable acceptance evidence.
 The [development installation guide](INSTALL.md) lists its requirements.
 The previous [.3 alpha prerelease](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.11-dev.cee120.3) uses the exact jar that passed 40 focused server checks per solver; full headless and graphical acceptance remain uncompleted.
 The published [.8 alpha](../release/0.2.10-dev.cee120.8/README.md) retains its
 original identity and acceptance scope.
 
-**WWPG 0.2.14** fixes Power Grid wire rotation and Schematicannon placement. See [wiring in Create schematics](STATIONARY_WIRING.md#power-grid-wires-in-create-schematics) for supported connections and the mirrored-tab limitation.
-Extension API **1.0.0** is unchanged. Use the [stable dependency set](https://github.com/Cha0sCollective/World-Wide-Power-Grid/blob/0.2.14/docs/INSTALL.md).
+**WWPG 0.2.15** keeps supported CEE circuits active while their chunks are unloaded and preserves stock momentary-switch release timing. Earlier schematic fixes and the mirrored-tab limitation remain.
+Extension API **1.0.0** is unchanged. Use the [stable dependency set](https://github.com/Cha0sCollective/World-Wide-Power-Grid/blob/0.2.15/docs/INSTALL.md).
 
 ## What works
 
@@ -61,9 +66,9 @@ a repaired device. The [developer contract](EXTENSION_API.md) explains those rul
 
 ## Current release checks
 
-The stable 0.2.14 campaign on CEE 1.1.4 passed 258 headless checks across Windows and Ubuntu, Native and Java, and BASE and ADDONS. All 12 Windows graphical scenarios passed. These results bind the stable 0.2.14 gameplay jar and exact world exports, separately from this CEE 1.2 candidate. The two API 1.0.0 jars match 0.2.13 byte for byte.
+The stable 0.2.15 release on CEE 1.1.4 reuses 258 passing headless entries and 12 Windows graphical scenarios from its unload-fix build, with verified version-only jar changes and world-label updates. These results remain separate from this CEE 1.2 candidate, whose testing is held. Both API 1.0.0 jars retain their accepted bytes.
 
-The [0.2.14 acceptance record](../release/0.2.14/ACCEPTANCE.md) records the
+The [0.2.15 acceptance record](../release/0.2.15/ACCEPTANCE.md) records the
 frozen source, tested artifacts and exact world exports. The
 [0.2.8 acceptance record](../release/0.2.8/ACCEPTANCE.md) retains its historical
 Windows Native/BASE sparse-panel timeout and passing continuation.

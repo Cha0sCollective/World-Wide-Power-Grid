@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "repository": "Cha0sCollective/World-Wide-Power-Grid",
-  "summary": "WWPG 0.2.14 fixes Power Grid block-to-block wiring in Create schematics. Some mirrored terminal models can still draw their tabs away from the connected wire.",
+  "summary": "WWPG 0.2.15 restores stock CEE electrical behavior for supported devices whose chunks unload while the rest of the circuit stays active.",
   "changes": [
-    "Wires rotate with the schematic and meet the terminal tabs after rotation.",
-    "The Schematicannon places wires after the blocks are ready. In survival, supply the required wire to the cannon to continue if it runs out.",
-    "A resumed cannon job skips wires it already placed, so it does not use the same supplies twice."
+    "Creative Batteries, grounds, storage, and supported circuit components stay electrically connected while unloaded.",
+    "Panel circuits, breakers, and synchroscope inputs retain their electrical behavior. Displays recover after reload.",
+    "Momentary switches release on the stock schedule. Brief power gaps can still occur during chunk transitions or solver warm-up."
   ],
   "installation": "Use Minecraft 1.21.1, NeoForge 21.1.266, Java 21, Create 6.0.10, CEE 1.1.4, Power Grid 0.6.2 and Architectury 13.0.12. Set PG multiTicks to 16. Match server and client mod versions.",
   "optional_installation": "Use the dependency set in the installation guide. The combined Stationary Yard requires CC:Tweaked 1.121.0 and Pinout 0.2.1. Fuse and rotary-selector circuit examples require Power Components 1.3.0."

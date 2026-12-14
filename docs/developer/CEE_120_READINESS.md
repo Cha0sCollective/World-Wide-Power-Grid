@@ -1,12 +1,30 @@
 # CEE 1.2 development readiness
 
-The preparation branch `dev/cee-120-readiness` integrates WWPG **0.2.14**,
-main commit `0b6404398a23c204bdbac798ef09f6c88bc71e9a` (release tag
-`5074a3e812357853b5510d38184d40843f611bd5`).
-The current development candidate is `0.2.14-dev.cee120.1`, targeting CEE
-**1.2.0-132**, PG **0.6.2** and NeoForge **21.1.266**. The optional computer
-installation uses CC:Tweaked **1.121.0**. This is a new runtime; the published
-`.13` alpha's full headless acceptance and graphical exception do not apply.
+The preparation branch `dev/cee-120-readiness` integrates WWPG **0.2.15**,
+release merge `853b1735563bab5ec52733cc15e9929d45c9d3b7` (tag
+`45e62d858e76e1d8bab06416ecb10f66be947fea`). The current candidate is
+`0.2.15-dev.cee120.1`, targeting CEE **1.2.0-132**, PG **0.6.2** and
+NeoForge **21.1.266**. The optional computer profile retains CC:Tweaked
+**1.121.0**. The later website-only changes on main are outside this update.
+
+## 0.2.15 alignment: build only, testing held
+
+The 14 December 2026 update brings over the saved-device unload allowlist,
+stock panel attachment handling and standalone/panel momentary-clock fallback.
+The CEE 1.2 graph and result factories remain in use. The new clock mixin's
+block-position and node-pair read targets match the CEE 132 class signatures
+inspected during integration; no game was launched to validate mixin application.
+
+The owner explicitly requested holding testing while other benchmarks run.
+Only the gameplay `jar` task ran, with one worker, parallel execution disabled
+and a 1 GiB build heap. No unit/headless/graphical tests, companion build,
+Minecraft launch or benchmark was run. The gameplay build succeeded. Original
+build output, task list and artifact metadata are in `local/baseline-0215/`.
+This candidate has no new functional acceptance or graphical exception; all
+published `.14` and earlier evidence remains attached to its original build.
+
+Player SHA256:
+`f4c633f6c4f510c508f48ed158197b55d3e493123b82cd1249d94ba126f4a182`.
 
 ## Full headless acceptance: 0.2.14-dev.cee120.1
 
