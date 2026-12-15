@@ -76,6 +76,14 @@ dependencies, fresh world exports/reopens and the owner-edited notes. Only
 graphical acceptance is excepted. Its scope remains explicit in the verification
 archive and release record. Older exceptions are unchanged.
 
+The owner approved the notes, publication and a **headless-only alpha
+exception** for `0.2.15-dev.cee120.1`, exact player SHA256
+`f4c633f6c4f510c508f48ed158197b55d3e493123b82cd1249d94ba126f4a182`.
+`release_alpha_0215_exception.py` locks the player, CI companion, SDK, all 286
+headless entries from run 49366865369, 164 passing JVM tests per OS, exact
+runtime dependencies, three tested/reopened exports and approved notes. Only
+graphical acceptance is excepted; older exact-build gates remain unchanged.
+
 Full-suite runs require an explicit user request, including the end-of-day
 run. During development, check the changed area. A release that changes only
 the runtime's version metadata may reuse preserved passing full acceptance:

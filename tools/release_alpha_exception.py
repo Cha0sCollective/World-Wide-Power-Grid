@@ -11,6 +11,9 @@ CEE = {
 
 
 def record(manifest, root, api):
+    if manifest.get('wwpg_version') == '0.2.15-dev.cee120.1':
+        import release_alpha_0215_exception
+        return release_alpha_0215_exception.record(manifest, root, api)
     if manifest.get('wwpg_version') == '0.2.14-dev.cee120.1':
         import release_alpha_0214_exception
         return release_alpha_0214_exception.record(manifest, root, api)
@@ -40,6 +43,9 @@ def record(manifest, root, api):
 
 
 def validate_presentation(manifest, root, config, api):
+    if manifest.get('wwpg_version') == '0.2.15-dev.cee120.1':
+        import release_alpha_0215_exception
+        return release_alpha_0215_exception.validate_presentation(manifest, root, config, api)
     if manifest.get('wwpg_version') == '0.2.14-dev.cee120.1':
         import release_alpha_0214_exception
         return release_alpha_0214_exception.validate_presentation(manifest, root, config, api)
@@ -60,6 +66,9 @@ def validate_presentation(manifest, root, config, api):
 
 
 def validate(manifest, root, api):
+    if manifest.get('wwpg_version') == '0.2.15-dev.cee120.1':
+        import release_alpha_0215_exception
+        return release_alpha_0215_exception.validate(manifest, root, api)
     if manifest.get('wwpg_version') == '0.2.14-dev.cee120.1':
         import release_alpha_0214_exception
         return release_alpha_0214_exception.validate(manifest, root, api)

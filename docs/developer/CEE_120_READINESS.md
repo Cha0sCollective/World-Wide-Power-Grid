@@ -31,7 +31,8 @@ The companion was built and frozen on GitHub, not locally, with SHA256
 These are fresh `.15` observations; earlier acceptance was not reused. Testing
 ran only on GitHub after the owner lifted the initial hold. No local game or
 benchmark process was launched. Graphical acceptance was not requested or run,
-and no publication or graphical exception is approved for this candidate.
+and on 15 December 2026 the owner approved the notes, publication and a
+headless-only alpha exception for this exact player/companion.
 Subsequent documentation changes retain the tested source and artifacts above.
 
 ## 0.2.15 initial alignment: build only, testing held

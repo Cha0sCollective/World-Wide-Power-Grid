@@ -1,13 +1,13 @@
 # Changelog
 
-## Unreleased
-
-### 0.2.15-dev.cee120.1
+## [0.2.15-dev.cee120.1](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.15-dev.cee120.1) — 15 December 2026
 
 - Integrate the 0.2.15 CEE chunk-unload and momentary-switch timing fixes while
   retaining the CEE 1.2 compatibility implementations.
-- Prepare a gameplay jar only. Testing is held; prior alpha acceptance remains
-  specific to each published build.
+- Pass all 286 full headless entries across Windows/Linux and both solvers,
+  with 164 JVM tests per OS and independent SDK checks. The owner approved
+  a headless-only alpha exception for this exact build. Older alpha acceptance
+  remains attached to each published build.
 
 ## 0.2.15
 

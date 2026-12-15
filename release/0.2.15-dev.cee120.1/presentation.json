@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "repository": "Cha0sCollective/World-Wide-Power-Grid",
+  "documentation_ref": "0.2.15-dev.cee120.1",
+  "summary": "Updated experimental alpha for CEE 1.2.0 build 132, based on WWPG 0.2.15. Restores stock CEE electrical behavior for supported devices whose chunks unload while the rest of the circuit stays active. All 286 full headless entries passed.",
+  "changes": [
+    "Creative Batteries, grounds, storage, and supported circuit components stay electrically connected while unloaded.",
+    "Panel circuits, breakers, and synchroscope inputs retain their electrical behavior. Displays recover after reload.",
+    "Momentary switches release on the stock schedule."
+  ],
+  "installation": "Use Minecraft 1.21.1, Java 21, NeoForge 21.1.266, Create 6.0.10, CEE 1.21.1-1.2.0-132, Power Grid 0.6.2 and Architectury 13.0.12. Replace WWPG on client and server. Set PG multiTicks to 16. Test a copy of your world. The combined yard also requires CC:Tweaked 1.121.0 and Pinout 0.2.1.",
+  "optional_installation": "Use the dependency set in the installation guide. The combined Stationary Yard requires CC:Tweaked 1.121.0 and Pinout 0.2.1. Fuse and rotary-selector circuit examples require Power Components 1.3.0."
+}
