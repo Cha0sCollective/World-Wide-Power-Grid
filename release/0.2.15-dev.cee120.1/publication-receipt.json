@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "version": "0.2.15-dev.cee120.1",
+  "url": "https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.15-dev.cee120.1",
+  "release_id": 483562549,
+  "author": "Cha0sArbiter",
+  "published_at": "2026-12-15T16:52:23Z",
+  "prerelease": true,
+  "draft": false,
+  "tag_source_sha": "c6b86672db869fe201d6a5ee7940798db1f2cba9",
+  "tested_source_sha": "e24c04424311327c2daf081dc510cf62c3848cce",
+  "accepted_bundle_sha256": "2b729a8943bf71af8e4464ce2c1760b1a8134f4c14a52a5003f41c2074e77a8d",
+  "notes_sha256": "42c4f17b89259713b97b92a91bd7291f7d33352b41b17b4f171d6f340436e775",
+  "full_headless_entries": 286,
+  "unit_tests_per_os": 164,
+  "full_graphical_acceptance": false,
+  "exact_build_headless_only_exception": true,
+  "public_downloads_verified": true,
+  "assets": [
+    {
+      "filename": "wwpg-0.2.15-dev.cee120.1.jar",
+      "sha256": "f4c633f6c4f510c508f48ed158197b55d3e493123b82cd1249d94ba126f4a182",
+      "bytes": 5243687,
+      "url": "https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/download/0.2.15-dev.cee120.1/wwpg-0.2.15-dev.cee120.1.jar",
+      "asset_id": 886121507,
+      "uploader": "Cha0sArbiter",
+      "download_verified": true
+    },
+    {
+      "filename": "wwpg-0.2.15-dev.cee120.1-example-worlds.zip",
+      "sha256": "84798e4cff6b81dcf49268540b8073d47cfa3f89a8d872d957434e165ca6a677",
+      "bytes": 2053472,
+      "url": "https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/download/0.2.15-dev.cee120.1/wwpg-0.2.15-dev.cee120.1-example-worlds.zip",
+      "asset_id": 886121499,
+      "uploader": "Cha0sArbiter",
+      "download_verified": true
+    },
+    {
+      "filename": "wwpg-0.2.15-dev.cee120.1-developer-sdk.zip",
+      "sha256": "6987e6cdac94bb465ad157741cfb90f15cf07974cc064275e00ce99f0c012043",
+      "bytes": 1094692,
+      "url": "https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/download/0.2.15-dev.cee120.1/wwpg-0.2.15-dev.cee120.1-developer-sdk.zip",
+      "asset_id": 886121506,
+      "uploader": "Cha0sArbiter",
+      "download_verified": true
+    },
+    {
+      "filename": "wwpg-0.2.15-dev.cee120.1-verification.zip",
+      "sha256": "2b729a8943bf71af8e4464ce2c1760b1a8134f4c14a52a5003f41c2074e77a8d",
+      "bytes": 180584556,
+      "url": "https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/download/0.2.15-dev.cee120.1/wwpg-0.2.15-dev.cee120.1-verification.zip",
+      "asset_id": 886121505,
+      "uploader": "Cha0sArbiter",
+      "download_verified": true
+    },
+    {
+      "filename": "wwpg-0.2.15-dev.cee120.1-checksums.txt",
+      "sha256": "40bfff28e5c12516bc8032cc0fc36c01a266a12e9fb9fd37384076f310ef236a",
+      "bytes": 422,
+      "url": "https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/download/0.2.15-dev.cee120.1/wwpg-0.2.15-dev.cee120.1-checksums.txt",
+      "asset_id": 886121527,
+      "uploader": "Cha0sArbiter",
+      "download_verified": true
+    }
+  ]
+}

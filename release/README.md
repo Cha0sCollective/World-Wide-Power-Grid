@@ -8,7 +8,17 @@ Use the [installation guide](../docs/INSTALL.md) to choose the dependencies and
 world downloads for WWPG 0.2.15. This directory records what shipped and which
 checks passed.
 
-## CEE 1.2 alpha: 0.2.14-dev.cee120.1
+## CEE 1.2 alpha: 0.2.15-dev.cee120.1
+
+[Downloads](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.15-dev.cee120.1)
+· [Release record](0.2.15-dev.cee120.1/README.md)
+· [Verified file list](0.2.15-dev.cee120.1/download-layout.json).
+Includes the 0.2.15 CEE unload and momentary-switch fixes on CEE 1.2.0-132 /
+PG 0.6.2. All 286 headless entries passed, with 164 JVM tests per OS and
+independent SDK checks. The owner approved a headless-only exception for this
+exact build. All five public downloads were verified byte-for-byte.
+
+## Historical CEE 1.2 alpha: 0.2.14-dev.cee120.1
 
 [Downloads](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.14-dev.cee120.1)
 · [Release record](0.2.14-dev.cee120.1/README.md)

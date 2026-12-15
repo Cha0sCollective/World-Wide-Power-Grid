@@ -35,6 +35,17 @@ and on 15 December 2026 the owner approved the notes, publication and a
 headless-only alpha exception for this exact player/companion.
 Subsequent documentation changes retain the tested source and artifacts above.
 
+## Published alpha: 0.2.15-dev.cee120.1
+
+Published on 15 December 2026 with the approved 193-word notes and exact-build
+headless-only exception. Tag source is
+`c6b86672db869fe201d6a5ee7940798db1f2cba9`; the tested source and player/
+companion above retain their original identities. All five public downloads
+were downloaded and verified byte-for-byte; author and uploader are
+`Cha0sArbiter`. See the [release record](../../release/0.2.15-dev.cee120.1/README.md)
+for the receipt, hashes, preserved preparation attempts and C: staging location.
+No graphical lane or additional gameplay suite was run for publication.
+
 ## 0.2.15 initial alignment: build only, testing held
 
 The 14 December 2026 update brings over the saved-device unload allowlist,

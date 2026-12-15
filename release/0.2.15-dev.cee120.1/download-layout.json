@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "state": "ready",
+  "version": "0.2.15-dev.cee120.1",
+  "api_version": "1.0.0",
+  "repository": "Cha0sCollective/World-Wide-Power-Grid",
+  "source_sha": "c6b86672db869fe201d6a5ee7940798db1f2cba9",
+  "accepted_bundle_sha256": "2b729a8943bf71af8e4464ce2c1760b1a8134f4c14a52a5003f41c2074e77a8d",
+  "notes_sha256": "42c4f17b89259713b97b92a91bd7291f7d33352b41b17b4f171d6f340436e775",
+  "assets": [
+    {
+      "filename": "wwpg-0.2.15-dev.cee120.1.jar",
+      "sha256": "f4c633f6c4f510c508f48ed158197b55d3e493123b82cd1249d94ba126f4a182",
+      "bytes": 5243687
+    },
+    {
+      "filename": "wwpg-0.2.15-dev.cee120.1-example-worlds.zip",
+      "sha256": "84798e4cff6b81dcf49268540b8073d47cfa3f89a8d872d957434e165ca6a677",
+      "bytes": 2053472
+    },
+    {
+      "filename": "wwpg-0.2.15-dev.cee120.1-developer-sdk.zip",
+      "sha256": "6987e6cdac94bb465ad157741cfb90f15cf07974cc064275e00ce99f0c012043",
+      "bytes": 1094692
+    },
+    {
+      "filename": "wwpg-0.2.15-dev.cee120.1-verification.zip",
+      "sha256": "2b729a8943bf71af8e4464ce2c1760b1a8134f4c14a52a5003f41c2074e77a8d",
+      "bytes": 180584556
+    },
+    {
+      "filename": "wwpg-0.2.15-dev.cee120.1-checksums.txt",
+      "sha256": "40bfff28e5c12516bc8032cc0fc36c01a266a12e9fb9fd37384076f310ef236a",
+      "bytes": 422
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "scope": "cee120-0215-headless-alpha-1",
+  "wwpg_version": "0.2.15-dev.cee120.1",
+  "source_sha": "c6b86672db869fe201d6a5ee7940798db1f2cba9",
+  "runtime_source_sha": "e24c04424311327c2daf081dc510cf62c3848cce",
+  "runtime_sha256": "f4c633f6c4f510c508f48ed158197b55d3e493123b82cd1249d94ba126f4a182",
+  "gametest_sha256": "198ed718e533e0837279fc43fe0db3e64a258ffc25181824742a3cb850fdf3a4",
+  "owner_authorization": "those notes look good, i approve the headless-only alpha exception for this exact build, go ahead and publish 0.2.15-dev.cee120.1",
+  "full_headless_acceptance": true,
+  "full_graphical_acceptance": false,
+  "new_graphical_client_run": false,
+  "source_scope": {
+    "path": "alpha-publication-0215-1/source-scope.json",
+    "sha256": "467600a8bf5c5c6843dae39e783060b054bad15ffd515cf49f05abb5cbb59132",
+    "bytes": 211
+  },
+  "catalog": {
+    "path": "build/ci-v2/portable/windows-latest-JAVA-ADDONS-21.1.266/objects/0d7a4afc29291e6b007b01575eedab4d2b6b14e82319cc97854f20a48bcbca1d.json",
+    "sha256": "0d7a4afc29291e6b007b01575eedab4d2b6b14e82319cc97854f20a48bcbca1d",
+    "bytes": 17041
+  },
+  "presentation": {
+    "path": "alpha-review-0215-1/presentation.json",
+    "sha256": "a210e9d5fe492a2de903b17ffd8f0a12a58cd3e1363751798996d31773f1c8db",
+    "bytes": 1230
+  },
+  "publication_checks": [
+    {
+      "path": "alpha-publication-0215-1/publication-exception-checks-01.log",
+      "sha256": "5e872abb7c6b30db8d4959732d204ca0df43ba277c2c2865da7515e1fb07ac9a",
+      "bytes": 140
+    },
+    {
+      "path": "alpha-publication-0215-1/publication-packaging-checks-01.log",
+      "sha256": "0369cb077b359447543069a11fbe9f0639ae2f3f616c327e1f57ad039132b3a3",
+      "bytes": 128
+    },
+    {
+      "path": "alpha-publication-0215-1/publication-api-checks-02.log",
+      "sha256": "6a5763c20259461ac4091206145c87849888497421f99d1ae9000f00039309aa",
+      "bytes": 128
+    }
+  ],
+  "preparation_attempts": [
+    {
+      "log": {
+        "path": "alpha-publication-0215-1/publication-api-checks-01.log",
+        "sha256": "37290ff0de5b86b1ddda14d60f49f4d7c37ca732a52e1aefe141319273ac2afd",
+        "bytes": 12922
+      },
+      "outcome": "environment failure: inherited Java 11 cannot compile --release 21; rerun explicitly with Java 21 passed; no gameplay acceptance was rerun"
+    }
+  ]
+}
