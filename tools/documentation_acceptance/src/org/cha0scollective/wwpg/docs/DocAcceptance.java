@@ -210,7 +210,16 @@ public final class DocAcceptance {
         level.setChunkForced(chunk.x,chunk.z,true);level.getChunkAt(supply);
         for(var at:List.of(supply,load)){level.setBlockAndUpdate(at,Blocks.AIR.defaultBlockState());level.setBlockAndUpdate(at.below(),Blocks.STONE.defaultBlockState());}
         source(h,supply);level.setBlockAndUpdate(load,TutorialLoadMod.LOAD.get().defaultBlockState());
-        h.startSequence().thenIdle(10).thenExecute(()->{
+        var waitingForChunk=new java.util.concurrent.atomic.AtomicBoolean();
+        h.startSequence().thenIdle(10).thenWaitUntil(()->{
+            // A force-loaded chunk can exist before its entities start ticking.
+            // Wait before the first side-effecting wire click, as a player must.
+            boolean ready=org.cha0scollective.wwpg.extension.ApiTerminals.canWire(level,load);
+            if(!ready&&waitingForChunk.compareAndSet(false,true))
+                System.out.println("DOC_STARTER_WAITING_FOR_CHUNK gameTime="+level.getGameTime());
+            h.assertTrue(ready,"Waiting for starter chunk entity readiness before wiring");
+        }).thenExecute(()->{
+            System.out.println("DOC_STARTER_WIRING_READY gameTime="+level.getGameTime());
             WiringGameTests.connect(h,supply,0,load,0,true);WiringGameTests.connect(h,supply,1,load,1,true);
             var device=(LoadDevice)level.getBlockEntity(load);device.toggleEnabled();device.cycleResistance();device.cycleResistance();
         }).thenIdle(20).thenExecute(()->{
