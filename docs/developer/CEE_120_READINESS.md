@@ -45,8 +45,9 @@ companion `1206767798bcdaf19206e8ec35e5a3b6f8cb2fc3de45360001030ead993973ab`.
 These are `.16` observations; no older release's acceptance was reused. Modernized
 coverage remains the separate focused server checks below; the ordinary full
 matrix does not load Modernized. No local game or benchmark was launched for
-this GitHub campaign. Graphical acceptance was not requested or run, and no
-publication or graphical exception is approved for this candidate. Subsequent
+this GitHub campaign. Graphical acceptance was not requested or run for this
+candidate. The owner approved the notes,
+publication and an exact-build headless-only alpha exception. Subsequent
 documentation updates retain the tested source and exact artifacts above.
 
 ## 0.2.16 initial focused verification

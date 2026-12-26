@@ -84,6 +84,17 @@ headless entries from run 49366865369, 164 passing JVM tests per OS, exact
 runtime dependencies, three tested/reopened exports and approved notes. Only
 graphical acceptance is excepted; older exact-build gates remain unchanged.
 
+The owner approved the notes, publication and a **headless-only alpha
+exception** for `0.2.16-dev.cee120.1`, exact player SHA256
+`d77256ce2036ea37c91d91349cc4f859d68a6e0b5b928415872e5f6280f9793c`.
+`release_alpha_0216_exception.py` locks the player, companion, SDK, three exact
+exports, catalog and combined cohort. It requires all 286 entries: 285 retained
+passing entries from run 51986326479 and the starter lifecycle rerun in
+51990657269, with the original failure preserved. The unchanged strict validator
+reparses original execution identities, both OS preparations (164 JVM tests each),
+actual runtime inputs and approved notes. Only graphical acceptance is excepted;
+older gates and published releases remain unchanged.
+
 Full-suite runs require an explicit user request, including the end-of-day
 run. During development, check the changed area. A release that changes only
 the runtime's version metadata may reuse preserved passing full acceptance:

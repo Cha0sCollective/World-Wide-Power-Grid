@@ -1,13 +1,13 @@
 # Changelog
 
-## Unreleased
-
-### 0.2.16-dev.cee120.1
+## [0.2.16-dev.cee120.1](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.16-dev.cee120.1)
 
 - Integrate the 0.2.16 Modernized terminal-preparation optimization while retaining
   the CEE 1.2 graph, results, wiring, contact and transformer implementations.
-- Target NeoForge 21.1.268 with CEE 1.2.0-132 / PG 0.6.2. The new candidate has
-  separate focused checks; published alpha evidence remains build-specific.
+- Target NeoForge 21.1.268 with CEE 1.2.0-132 / PG 0.6.2. All 286 required
+  headless entries are verified, with 164 JVM tests per OS and independent SDK
+  checks. The owner approved a headless-only exception for this exact alpha;
+  older published evidence remains build-specific.
 
 ## [0.2.15-dev.cee120.1](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.15-dev.cee120.1) — 15 December 2026
 

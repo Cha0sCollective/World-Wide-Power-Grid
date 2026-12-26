@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "repository": "Cha0sCollective/World-Wide-Power-Grid",
+  "documentation_ref": "0.2.16-dev.cee120.1",
+  "summary": "Updated experimental alpha for CEE 1.2.0 build 132, based on WWPG 0.2.16. Reduces repeated terminal lookups in builds with many Power Grid Modernized terminals. All 286 required headless entries verified.",
+  "changes": [
+    "Wall and ceiling conduit boxes, breaker panels and wire troughs reuse fixed terminal layouts with Modernized 0.142.0 and Power Grid 0.6.2.",
+    "Connections and electrical readings still update live. Modernized remains optional and no configuration changes are needed."
+  ],
+  "installation": "Use Minecraft 1.21.1, Java 21, NeoForge 21.1.268, Create 6.0.10, CEE 1.21.1-1.2.0-132, Power Grid 0.6.2 and Architectury 13.0.12. Replace WWPG on client and server. Set PG multiTicks to 16. Test a copy of your world. The combined yard also requires CC:Tweaked 1.121.0 and Pinout 0.2.1.",
+  "optional_installation": "Use the dependency set in the installation guide. The combined Stationary Yard requires CC:Tweaked 1.121.0 and Pinout 0.2.1. Fuse and rotary-selector examples require Power Components 1.3.0. Modernized 0.142.0 is optional."
+}
