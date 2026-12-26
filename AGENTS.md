@@ -13,15 +13,24 @@ pull requests, version bumps or releases. Reuse preserved passing acceptance
 when the tested runtime is unchanged, with explicit artifact comparisons;
 never relabel old evidence or interrupted runs as fresh passes.
 
-For future release campaigns, freeze the current recommended runtime set before
-running acceptance. Full headless acceptance runs only on that recommended
-loader, across both operating systems, solvers and disjoint BASE/ADDONS headless
-selections. Graphical acceptance retains BASE/PINOUT editions. Other
-loaders use separately requested focused loading checks, not full acceptance.
-The current recommendation is NeoForge 21.1.266, PG 0.6.2 and CEE 1.1.4;
-compatible optional jars must match that loader. Record actual loaded versions
-and hashes. Keep minimum SDK compile dependencies and historical evidence
-separate. Changing this recommendation does not authorize a suite run.
+When the workstation has `G:\WWPG\local\archive-automation\README.md`, follow
+that local archive policy for every test and benchmark. Use fresh run folders.
+The collector handles standard suite and benchmark outputs. For custom runs
+use the documented launcher or completion marker, including failed attempts.
+Keep reusable inputs, exports, player saves and release evidence separate from
+disposable runner copies. Never delete originals to make room for a new run.
+On this workstation, follow the local policy in `local/jar-vault/README.md`.
+Reuse one read-only jar per SHA-256 from F for Windows test dependencies when
+supported. Keep the compressed recovery data on G. Materialize independent
+copies for mutable tools, frozen release inputs, or environments that cannot
+read links. Leave retirement of disposable copies to the verified collector.
+
+For future release campaigns, select the newest currently supported runtime
+dependency jars before freezing inputs. Run complete requested acceptance on
+that set, and record the actual loaded versions and hashes. A full run on older
+jars plus focused checks on newer jars does not establish full acceptance of
+the newer set. Retain older-version compatibility checks and minimum SDK
+compile dependencies separately. This policy does not authorize a rerun.
 
 Current user and developer guides start at [docs/README.md](docs/README.md).
 Write player instructions in plain language: what to operate, what should

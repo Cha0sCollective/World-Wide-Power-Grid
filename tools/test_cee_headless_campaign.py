@@ -75,7 +75,7 @@ class CeeCampaignChecks(unittest.TestCase):
 
     def test_default_recommendation_and_full_suite_remain_unchanged(self):
         original=suites.catalog()
-        self.assertEqual(original['recommended_runtime']['electroenergetics'],'1.21.1-1.1.4')
+        self.assertEqual(original['recommended_runtime']['electroenergetics'],'1.21.1-1.1.5')
         self.assertEqual(len(suites.plan('full-headless')),258)
         campaign.campaign_catalog()
         self.assertEqual(suites.catalog(),original)
@@ -213,7 +213,7 @@ class CeeCampaignChecks(unittest.TestCase):
                         elif kind in ('identity','recommendation'):
                             changed=copy.deepcopy(manifest)
                             if kind=='identity':changed['campaign']['revision']='another revision'
-                            else:changed['recommended_runtime']['electroenergetics']='1.21.1-1.1.4'
+                            else:changed['recommended_runtime']['electroenergetics']='1.21.1-1.1.5'
                             path.write_text(json.dumps(changed))
                         elif kind=='cee':(frozen/contract.name).write_bytes(b'changed CEE')
                         else:producer.write_bytes(b'changed producer')

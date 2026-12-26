@@ -15,10 +15,10 @@ class GameTestPackaging(unittest.TestCase):
         methods=0
         for file in (root/'src/gameTest/java').rglob('*.java'):
             methods+=len(re.findall(r'@GameTest\s*(?:\(|\n)',file.read_text(encoding='utf-8')))
-        # The 0.2.10 baseline owns 439 entries in 73 namespaces. The CEE port
+        # The 0.2.16 baseline owns 455 entries in 77 namespaces. The CEE port
         # adds focused fixtures; the built companion inventory is checked below.
-        self.assertGreaterEqual(methods,439)
-        self.assertGreaterEqual(suites.audit()['namespaces'],73)
+        self.assertGreaterEqual(methods,455)
+        self.assertGreaterEqual(suites.audit()['namespaces'],77)
 
     def test_player_sources_do_not_link_test_helpers(self):
         for file in (suites.ROOT/'src/main/java').rglob('*.java'):

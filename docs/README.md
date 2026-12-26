@@ -1,6 +1,12 @@
 # Documentation
 
-The current CEE 1.2 alpha is **`0.2.15-dev.cee120.1`**, integrating
+The current development candidate is **`0.2.16-dev.cee120.1`**, integrating
+the 0.2.16 Modernized terminal-preparation changes with CEE 1.2.0-132 and
+PG 0.6.2 on NeoForge 21.1.268. It is unpublished. This candidate has separate
+focused verification; prior full acceptance and graphical exceptions remain
+attached to their named builds.
+
+The latest published CEE 1.2 alpha is **`0.2.15-dev.cee120.1`**, integrating
 the 0.2.15 baseline with CEE 1.2.0-132 and PG 0.6.2 on NeoForge 21.1.266.
 All 286 full headless entries passed on Windows/Linux and both solvers.
 Graphical acceptance has not been run; the owner approved a headless-only
@@ -23,16 +29,16 @@ Windows/Linux and both solvers. Graphical acceptance is pending. Its
 [release record](../release/0.2.12-dev.cee120.1/README.md) preserves the exact
 source, artifact hashes, approved graphical exception and publication receipt.
 
-This branch develops **0.2.15-dev.cee120.1** for CEE 1.2.0-132. The previous `.3`
+This branch develops **0.2.16-dev.cee120.1** for CEE 1.2.0-132. The previous `.3`
 [alpha prerelease](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.11-dev.cee120.3) has focused checks only. The
 [installation guide](INSTALL.md) lists the development requirements. The
 published [.8 alpha](../release/0.2.10-dev.cee120.8/README.md) is a historical
 snapshot with its original acceptance scope. The remaining equipment guides
-describe the **WWPG 0.2.15** stable baseline unless labelled otherwise, and
+describe the **WWPG 0.2.16** stable baseline unless labelled otherwise, and
 **extension API 1.0.0**.
 Start with the page that matches what you want to do. The [circuit library](CIRCUIT_LIBRARY.md)
 and [control promotion record](developer/CONTROL_PROMOTION_028.md) describe the
-retained improvements; [acceptance](../release/0.2.15/ACCEPTANCE.md) preserves
+retained improvements; [acceptance](../release/0.2.16/ACCEPTANCE.md) preserves
 the completed coverage and actual source and artifact identities.
 
 ## Play and run a server

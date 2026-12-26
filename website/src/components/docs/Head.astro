@@ -4,6 +4,7 @@ const version = Astro.url.pathname.split('/')[2] ?? '';
 ---
 
 <DefaultHead />
+<link rel="describedby" type="text/plain" href="/llms.txt" />
 <meta name="wwpg-doc-version" content={version} />
 <meta
   property="og:image:alt"

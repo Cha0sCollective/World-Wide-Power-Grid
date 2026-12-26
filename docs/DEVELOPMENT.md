@@ -23,8 +23,8 @@ Windows wrapper. Use a Python interpreter for the `python` commands.
 
 The [dependency lock](../release/artifacts.json) records the upstream inputs.
 The ordinary build produces `build/libs/wwpg-0.2.14.jar`. GameTests use a
-separate companion jar. Release acceptance runs on NeoForge 21.1.266 with
-PG 0.6.2 and CEE 1.1.4. The independent SDK examples retain their own minimum
+separate companion jar. Release acceptance runs on NeoForge 21.1.268 with
+PG 0.6.2 and CEE 1.1.5. The independent SDK examples retain their own minimum
 compile inputs. See [version compatibility](VERSION_COMPATIBILITY.md) for
 focused loader probes and [testing](TESTING.md) for optional ADDONS inputs.
 

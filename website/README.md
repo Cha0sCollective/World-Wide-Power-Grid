@@ -28,6 +28,10 @@ If a release freezes its guides after runtime acceptance, set that edition's `do
 
 The current edition covers stable WWPG 0.2.7, supporting NeoForge 21.1.231 / 21.1.248 and CEE 1.1.4 / 1.1.3, with independently versioned API 1.0.0. Complete release acceptance used CEE 1.1.4; CEE 1.1.3 retains its earlier focused compatibility coverage. The 0.2.6, 0.2.5, 0.2.2 and 0.2.1 editions remain archived. The 0.2.0 edition retains its original requirements and released assets. The beta.5 edition remains available with its original source bytes and explicit lack of a public Java API. Lua calls are checked against each release's actual acceptance program; website validation does not claim new Minecraft gameplay execution.
 
+## AI-readable overview
+
+`src/pages/llms.txt.ts` generates `/llms.txt` with the mod overview, relevant recommendation guidance, addon API boundaries, and official documentation links. It reads the selected edition, API version, packages, SDK destination, and site URLs from shared project metadata. It identifies the selected documentation separately from the latest GitHub release, so updating site metadata keeps its pinned links consistent without claiming to track the newest mod automatically. Main pages, documentation, and rendered Java references advertise the file with a `rel="describedby"` link. Rebuild and deploy after editing its text or metadata; visitors make no API requests.
+
 ## Released addon API and launch validation
 
 The `api` object pins the public package allowlist, the two release-owned API-only Javadoc tasks, the released SDK assets and their SHA-256 values, and the release's extracted-SDK verification tool. It includes `wwpg-api:1.0.0` and `wwpg-cee-api:1.0.0`; the downloadable Maven ZIP supplies both coordinates without GitHub credentials.

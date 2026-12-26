@@ -1,5 +1,42 @@
 # CEE 1.2 development readiness
 
+The current candidate is `0.2.16-dev.cee120.1`, integrating the published
+0.2.16 release baseline `91061aa` (tag `7e6ff6b`) with the CEE 1.2 compatibility
+implementations. It targets CEE 1.2.0-132 / PG 0.6.2 / NeoForge 21.1.268.
+Minimum SDK compilation remains CEE 1.1.3. Modernized 0.142.0 remains optional;
+its fixed geometry can be reused per level without caching owners or readings.
+Focused verification is recorded under `local/baseline-0216/`. Full headless
+and graphical acceptance have not been requested or run for this candidate.
+Earlier exact-build alpha exceptions do not apply.
+
+## 0.2.16 focused verification
+
+The new player is `build/libs/wwpg-0.2.16-dev.cee120.1.jar`, SHA256
+`d77256ce2036ea37c91d91349cc4f859d68a6e0b5b928415872e5f6280f9793c`.
+Its companion is retained internally with SHA256
+`1206767798bcdaf19206e8ec35e5a3b6f8cb2fc3de45360001030ead993973ab`.
+The build passed, as did 21 focused JVM checks and 69 packaging/campaign checks.
+The ordinary JVM fixtures retain the minimum/legacy CEE contract; separate server
+processes exercised the actual CEE 132 runtime.
+
+Both Windows solvers passed 737 Modernized geometry states and 94 powered
+observations each, covering live changes, two unload/reload cycles, healthy
+neighbors, orientation/cover changes, replacement and reconnection. Logs confirm
+CEE 1.21.1-1.2.0-132, NeoForge 21.1.268, PG 0.6.2, Modernized 0.142.0,
+Create 6.0.10 and Architectury 13.0.12. PG used 16 substeps. Both servers saved
+and exited cleanly. The existing observer retained its correctness checks;
+its profiler command was removed, so no performance claim follows from this run.
+
+Original logs, failures, source and artifact hashes are recorded under
+`local/baseline-0216/` and `local/cee16-checks/`. Fresh custom runs used the
+workstation archive launcher; reusable inputs, frozen jars and player saves
+remain separate from disposable runners. Only version metadata and the
+NativeApiReadings class family differ from the .15 player. The CEE 1.2 classes,
+native libraries, other hooks and resources keep their original bytes.
+No full headless or graphical acceptance is claimed for this candidate.
+
+## Historical 0.2.15 preparation and acceptance
+
 The preparation branch `dev/cee-120-readiness` integrates WWPG **0.2.15**,
 release merge `853b1735563bab5ec52733cc15e9929d45c9d3b7` (tag
 `45e62d858e76e1d8bab06416ecb10f66be947fea`). The current candidate is

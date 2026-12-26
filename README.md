@@ -1,6 +1,12 @@
 # World-Wide Power Grid
 
-The current CEE 1.2 alpha is **`0.2.15-dev.cee120.1`**, integrating
+The current development candidate is **`0.2.16-dev.cee120.1`**, integrating
+the 0.2.16 Modernized terminal-preparation changes with CEE 1.2.0-132 and
+PG 0.6.2 on NeoForge 21.1.268. It is unpublished. This candidate has separate
+focused verification; prior full acceptance and graphical exceptions remain
+attached to their named builds.
+
+The latest published CEE 1.2 alpha is **`0.2.15-dev.cee120.1`**, integrating
 the 0.2.15 baseline with CEE 1.2.0-132 and PG 0.6.2 on NeoForge 21.1.266.
 All 286 full headless entries passed on Windows/Linux and both solvers.
 Graphical acceptance has not been run; the owner approved a headless-only
@@ -33,9 +39,9 @@ Earlier [.3](release/0.2.11-dev.cee120.3/README.md) and
 [.8](release/0.2.10-dev.cee120.8/README.md) alphas retain their original artifacts
 and test scope.
 
-**[WWPG 0.2.15](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.15)** for Minecraft 1.21.1 and NeoForge. For CEE 1.1.4, follow the [stable installation guide](https://github.com/Cha0sCollective/World-Wide-Power-Grid/blob/0.2.15/docs/INSTALL.md) for the required mods and settings. Extension API **1.0.0** is unchanged.
+**[WWPG 0.2.16](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.16)** for Minecraft 1.21.1 and NeoForge. For CEE 1.1.5, follow the [stable installation guide](https://github.com/Cha0sCollective/World-Wide-Power-Grid/blob/0.2.16/docs/INSTALL.md) for the required mods and settings. Extension API **1.0.0** is unchanged.
 
-0.2.15 keeps supported CEE circuits working when device chunks unload and restores stock timing for momentary switches. Keep PG at 16 electrical substeps. See the [acceptance record](release/0.2.15/ACCEPTANCE.md) for the verified behavior.
+0.2.16 reduces repeated work in factories with Power Grid Modernized 0.142.0 and Power Grid 0.6.2. Modernized is optional. Keep PG at 16 electrical substeps. See the [acceptance record](release/0.2.16/ACCEPTANCE.md) for the verified behavior.
 
 ## What you can do
 
@@ -50,9 +56,9 @@ The [support list](docs/SUPPORT.md) gives the equipment and workflows covered by
 
 ## Try the worlds
 
-Open the combined **Stationary Test Yard — Pinout** from the [release downloads](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.15). It includes the ordinary yard and the computer stations, and requires CC:Tweaked and Pinout. Each supported native behavior has a checked exhibit or assembly/repair workflow. Signs and books explain controls, readings and resets. Goggles and tools are at spawn. The [yard guide](docs/STATIONARY_YARD.md) points to transformers, gauges, boards, panels, storage, processing and the playable Nether route.
+Open the combined **Stationary Test Yard — Pinout** from the [release downloads](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.16). It includes the ordinary yard and the computer stations, and requires CC:Tweaked and Pinout. Each supported native behavior has a checked exhibit or assembly/repair workflow. Signs and books explain controls, readings and resets. Goggles and tools are at spawn. The [yard guide](docs/STATIONARY_YARD.md) points to transformers, gauges, boards, panels, storage, processing and the playable Nether route.
 
-The three demonstration saves, the original [14,650-node benchmark](docs/BENCHMARK_YARD.md) and the optional Workshop mods are in **wwpg-0.2.15-example-worlds.zip**.
+The three demonstration saves, the original [14,650-node benchmark](docs/BENCHMARK_YARD.md) and the optional Workshop mods are in **wwpg-0.2.16-example-worlds.zip**.
 Players can download the mod jar directly; the developer SDK and verification
 archive are separate optional downloads.
 
@@ -60,7 +66,7 @@ The separate **Extension API Workshop** has eleven stations demonstrating nine n
 
 ## Release status
 
-Stable 0.2.15 qualification on CEE 1.1.4 covers 258 headless checks and 12 separate Windows client scenarios. They verify mixed factories, chunk reload, native tools, exact exported worlds, clean saves and real two-client play. This CEE 1.2 candidate has separate acceptance. See [current status](docs/STATUS.md) for coverage and [release records](release/README.md) for evidence.
+Stable 0.2.16 qualification on CEE 1.1.5 covers 258 headless checks and 12 separate Windows client scenarios. They verify mixed factories, chunk reload, native tools, exact exported worlds, clean saves and real two-client play. This CEE 1.2 candidate has separate acceptance. See [current status](docs/STATUS.md) for coverage and [release records](release/README.md) for evidence.
 
 Existing 0.1.0-beta.5 and 0.2.2 prerelease worlds remain compatible. Focused CEE train checks cover actual movement across overhead contacts, meter recovery and dimension-owned state. Other moving contraptions, train dimension travel, train audio, broader mod-version support and large-server testing remain outside that coverage.
 
@@ -78,7 +84,7 @@ PG's native solver is the default on Windows and Linux. WWPG supplies its missin
 | Anyone checking coverage | [Supported content](docs/SUPPORT.md) and [current status](docs/STATUS.md) |
 | Maintainers | [Development and test commands](docs/DEVELOPMENT.md), [contributing](CONTRIBUTING.md) |
 | Add-on developers | [Extension API contract and SDK](docs/EXTENSION_API.md), [independent examples](examples/), [API Workshop](docs/EXTENSION_API_WORKSHOP.md) |
-| Reviewers checking release evidence | [Current acceptance](release/0.2.15/ACCEPTANCE.md), [release records](release/README.md), [changelog](CHANGELOG.md) |
+| Reviewers checking release evidence | [Current acceptance](release/0.2.16/ACCEPTANCE.md), [release records](release/README.md), [changelog](CHANGELOG.md) |
 | Anyone reporting a security issue | [Private reporting instructions](SECURITY.md) |
 | Readers evaluating the long-term design | [Product specification](SPEC.md) |
 

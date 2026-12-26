@@ -1,6 +1,12 @@
 # Install and try WWPG
 
-The current CEE 1.2 alpha is **`0.2.15-dev.cee120.1`**, integrating
+The current development candidate is **`0.2.16-dev.cee120.1`**, integrating
+the 0.2.16 Modernized terminal-preparation changes with CEE 1.2.0-132 and
+PG 0.6.2 on NeoForge 21.1.268. It is unpublished. This candidate has separate
+focused verification; prior full acceptance and graphical exceptions remain
+attached to their named builds.
+
+The latest published CEE 1.2 alpha is **`0.2.15-dev.cee120.1`**, integrating
 the 0.2.15 baseline with CEE 1.2.0-132 and PG 0.6.2 on NeoForge 21.1.266.
 All 286 full headless entries passed on Windows/Linux and both solvers.
 Graphical acceptance has not been run; the owner approved a headless-only
@@ -20,16 +26,15 @@ alpha exception for this exact build.
 
 WWPG lets stationary equipment from **Create: Electro Energetics (CEE)** and **Power Grid (PG)** share power and wires. You can run mixed factories, use either mod's handheld meters, and control equipment with panels and circuit boards.
 
-This guide targets the **`0.2.15-dev.cee120.1`** alpha for
+This guide targets the unpublished **`0.2.16-dev.cee120.1`** candidate for
 CEE **1.2.0-132**. Use the supplied gameplay jar and copies of your saves.
-Both solvers passed the full headless suite. The
-[readiness record](developer/CEE_120_READINESS.md) records this candidate's exact
-inputs and coverage; graphical acceptance remains pending.
+The [readiness record](developer/CEE_120_READINESS.md) records this candidate's
+focused checks. Full headless and graphical acceptance have not been run for it.
 
 The [published `.12` alpha guide](https://github.com/Cha0sCollective/World-Wide-Power-Grid/blob/0.2.12-dev.cee120.1/docs/INSTALL.md)
 retains its NeoForge 21.1.262 / CC:Tweaked 1.120.2 inputs and 286-job result.
-WWPG 0.2.15 is the stable release for CEE 1.1.4; use its
-[stable installation guide](https://github.com/Cha0sCollective/World-Wide-Power-Grid/blob/0.2.15/docs/INSTALL.md)
+WWPG 0.2.16 is the stable release for CEE 1.1.5; use its
+[stable installation guide](https://github.com/Cha0sCollective/World-Wide-Power-Grid/blob/0.2.16/docs/INSTALL.md)
 for ordinary play. See [supported content](SUPPORT.md).
 
 ## Required versions
@@ -39,12 +44,12 @@ Use this development dependency set, with the same mod versions on the server an
 | Dependency | Version |
 | --- | --- |
 | Minecraft | 1.21.1 |
-| NeoForge | 21.1.266 |
+| NeoForge | 21.1.268 |
 | Create | 6.0.10, published NeoForge 1.21.1 jar |
 | Create: Electro Energetics | 1.21.1-1.2.0-132 |
 | Power Grid | Minecraft 1.21.1, 0.6.2 |
 | Architectury API | NeoForge 13.0.12 |
-| WWPG | 0.2.15-dev.cee120.1 |
+| WWPG | 0.2.16-dev.cee120.1 |
 
 Power Dock 0.3.0-preview and Sable 2.0.5 are optional for moving connectors.
 The published `.8` alpha's wire-coordinate checks also cover CEE 1.1.3 and 1.1.4; those are
@@ -67,7 +72,7 @@ Older-loader compatibility checks retain their separate 1.120.2 input.
 
 ## Installation
 
-1. Download `wwpg-0.2.15-dev.cee120.1.jar` from the [alpha release](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.15-dev.cee120.1). For the published `.14` alpha, follow [its versioned guide](https://github.com/Cha0sCollective/World-Wide-Power-Grid/blob/0.2.14-dev.cee120.1/docs/INSTALL.md).
+1. Use the supplied `wwpg-0.2.16-dev.cee120.1.jar` gameplay build. For the published `.15` alpha, follow [its versioned guide](https://github.com/Cha0sCollective/World-Wide-Power-Grid/blob/0.2.15-dev.cee120.1/docs/INSTALL.md).
 2. Put it and the required dependency jars in the instance's `mods` directory.
 3. Launch once to generate configuration, then stop the game or server.
 4. In `config/powergrid-server.toml`, edit the existing solver settings to the values below. Keep the other PG solver settings at their defaults.
@@ -99,7 +104,7 @@ WWPG loads its verified engine from a checksum-named folder inside `.pg-native` 
 | Windows | x86-64 with AVX2 |
 | Linux | x86-64 with AVX2; release testing uses Ubuntu 24.04. Other distributions remain unverified. |
 
-PG can also calculate power with its Java engine, and both engines are supported. Both engines passed this candidate's full headless suite; earlier results remain attached to their named releases. An operator can use `/wwpg` to check which one actually loaded. Selecting `NATIVE` in the file does not guarantee that your system can run it.
+PG can also calculate power with its Java engine, and both engines are supported. Both engines have focused coverage for this candidate; earlier full results remain attached to their named releases. An operator can use `/wwpg` to check which one actually loaded. Selecting `NATIVE` in the file does not guarantee that your system can run it.
 
 ## Wires and tools
 
@@ -194,7 +199,7 @@ In the pinned CEE 1.1.3 tests, the creative battery's AC mode produces a 20 Hz w
 
 ## Optional CIO and Sable compatibility
 
-WWPG 0.2.15 retains support for the verified CIO 0.1.240-experimental inverter. Connect its
+WWPG 0.2.16 retains support for the verified CIO 0.1.240-experimental inverter. Connect its
 labelled DC input and AC outputs with the usual tools; its native controls still
 apply. Redundant CIO grid couplers stay physically saved but do not transfer
 power. Replace them with direct wiring when updating a build; see

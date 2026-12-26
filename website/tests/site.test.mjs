@@ -613,3 +613,40 @@ test('search failure preserves chapter navigation and announces a useful fallbac
   globalThis.document = previous;
   dom.window.close();
 });
+
+test('llms.txt describes the selected API edition and links official resources', () => {
+  const text = readFileSync(builtPath('/llms.txt'), 'utf8');
+  assert.ok(text.startsWith(`# ${project.name} (${project.shortName})\n`));
+  assert.ok(text.includes(`Base URL: ${project.origin}/`));
+  assert.ok(text.includes(`selected documentation edition is WWPG ${currentRelease.version}`));
+  assert.ok(text.includes(`covering addon API ${currentRelease.api.version}`));
+  assert.ok(text.includes(`${project.repository}/releases/latest`));
+  assert.ok(text.includes(assetHref('sdk')));
+  for (const pkg of currentRelease.api.packages) assert.ok(text.includes('`' + pkg + '`'));
+  for (const artifact of ['wwpg-api', 'wwpg-cee-api'])
+    assert.ok(text.includes(`org.cha0scollective.wwpg:${artifact}:${currentRelease.api.version}`));
+  assert.ok(!text.includes('{{') && !text.includes('${'), 'unresolved template token');
+  const links = [...text.matchAll(/\[[^\]]+\]\((https?:\/\/[^)]+)\)/g)].map((match) => new URL(match[1]));
+  assert.ok(links.length >= 15);
+  for (const link of links) {
+    if (link.origin !== project.origin) continue;
+    assert.ok(existsSync(builtPath(link.pathname)), `llms.txt: missing ${link.href}`);
+    if (link.pathname.startsWith('/docs/') && link.pathname !== '/docs/')
+      assert.ok(link.pathname.startsWith(`/docs/${currentRelease.version}/`), 'stale documentation edition');
+    if (link.pathname.startsWith('/api/'))
+      assert.ok(link.pathname.startsWith(`/api/${currentRelease.version}/`), 'stale API edition');
+  }
+});
+
+test('site, documentation, and generated Java reference heads advertise llms.txt', () => {
+  const references = project.releases.filter((release) => release.api).flatMap((release) =>
+    release.api.references.map((ref) => `/api/${release.version}/${ref.id}/index.html`),
+  );
+  for (const route of [...routes, ...references]) {
+    const dom = new JSDOM(html(route));
+    const links = dom.window.document.head.querySelectorAll('link[rel="describedby"][type="text/plain"]');
+    assert.equal(links.length, 1, route);
+    assert.equal(links[0].getAttribute('href'), '/llms.txt', route);
+    dom.window.close();
+  }
+});

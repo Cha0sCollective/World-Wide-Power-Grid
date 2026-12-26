@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### 0.2.16-dev.cee120.1
+
+- Integrate the 0.2.16 Modernized terminal-preparation optimization while retaining
+  the CEE 1.2 graph, results, wiring, contact and transformer implementations.
+- Target NeoForge 21.1.268 with CEE 1.2.0-132 / PG 0.6.2. The new candidate has
+  separate focused checks; published alpha evidence remains build-specific.
+
 ## [0.2.15-dev.cee120.1](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.15-dev.cee120.1) — 15 December 2026
 
 - Integrate the 0.2.15 CEE chunk-unload and momentary-switch timing fixes while
@@ -8,6 +17,16 @@
   with 164 JVM tests per OS and independent SDK checks. The owner approved
   a headless-only alpha exception for this exact build. Older alpha acceptance
   remains attached to each published build.
+
+## 0.2.16
+
+- Reduce repeated terminal lookups for Power Grid Modernized 0.142.0 with
+  Power Grid 0.6.2. Wall and ceiling conduit boxes, breaker panels and wire
+  troughs reuse fixed terminal IDs for matching block states in the same level.
+- Connections, ownership and measurements are still checked live. Other
+  versions and dynamic terminals keep their existing lookup behavior.
+- Update the recommended release stack to NeoForge 21.1.268 and CEE 1.1.5.
+  Modernized remains optional. No configuration or save changes are needed.
 
 ## 0.2.15
 
