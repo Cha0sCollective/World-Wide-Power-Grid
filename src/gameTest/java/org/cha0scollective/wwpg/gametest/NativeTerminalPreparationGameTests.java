@@ -3,6 +3,8 @@ package org.cha0scollective.wwpg.gametest;
 import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
 import it.unimi.dsi.fastutil.ints.IntSet;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.server.level.ServerLevel;
+import org.cha0scollective.wwpg.api.TickContext;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.block.Blocks;
@@ -24,18 +26,19 @@ import java.util.Map;
 public final class NativeTerminalPreparationGameTests {
     @GameTest(template = "empty", timeoutTicks = 100)
     public static void everyNativeBlockStateRetainsOriginalTerminalIds(GameTestHelper h) {
+        var recorder = recorder(h.getLevel());
         var prepared = new IdentityHashMap<BlockState, IntSet>();
         int compared = 0;
         for (var block : BuiltInRegistries.BLOCK) {
             if (!BuiltInRegistries.BLOCK.getKey(block).getNamespace().equals("powergrid") || !(block instanceof IElectric electric)) continue;
             for (var state : block.getStateDefinition().getPossibleStates()) {
                 var expected = original(electric, state);
-                var actual = resolve(electric, state, prepared);
+                var actual = resolve(recorder, electric, state, prepared);
                 h.assertTrue(actual.equals(expected), "Prepared terminal IDs differ for " + state);
-                var repeated = resolve(electric, state, prepared);
+                var repeated = resolve(recorder, electric, state, prepared);
                 h.assertTrue(repeated.equals(expected), "Repeated terminal IDs differ for " + state);
                 if (prepared.containsKey(state)) h.assertTrue(repeated == actual, "State-only geometry was rebuilt within one preparation");
-                h.assertTrue(resolve(electric, state, new IdentityHashMap<>()) != actual,
+                h.assertTrue(resolve(recorder, electric, state, new IdentityHashMap<>()) != actual,
                         "Terminal identity set escaped its preparation pass");
                 compared++;
             }
@@ -49,6 +52,7 @@ public final class NativeTerminalPreparationGameTests {
     public static void customSparseGeometryAndFailuresKeepOriginalCallbacks(GameTestHelper h) {
         var electric = new CustomTerminals();
         var state = Blocks.STONE.defaultBlockState();
+        var recorder = recorder(h.getLevel());
         var prepared = new IdentityHashMap<BlockState, IntSet>();
         for (int offset : new int[]{0, 10, 0}) {
             electric.offset = offset;
@@ -56,15 +60,15 @@ public final class NativeTerminalPreparationGameTests {
             var expected = original(electric, state);
             var calls = new ArrayList<>(electric.calls);
             electric.calls.clear();
-            h.assertTrue(resolve(electric, state, prepared).equals(expected), "Custom sparse IDs became stale");
+            h.assertTrue(resolve(recorder, electric, state, prepared).equals(expected), "Custom sparse IDs became stale");
             h.assertTrue(electric.calls.equals(calls), "Custom terminal callback order/count changed");
             h.assertTrue(prepared.isEmpty(), "Custom owner was incorrectly treated as state-only");
         }
         electric.fail = true;
-        try { resolve(electric, state, prepared); h.fail("Custom geometry failure was hidden"); }
+        try { resolve(recorder, electric, state, prepared); h.fail("Custom geometry failure was hidden"); }
         catch (IllegalStateException expected) { h.assertTrue(expected.getMessage().equals("intentional terminal failure"), "Wrong geometry failure"); }
         electric.fail = false;
-        h.assertTrue(resolve(electric, state, prepared).equals(original(electric, state)), "Custom geometry did not recover");
+        h.assertTrue(resolve(recorder, electric, state, prepared).equals(original(electric, state)), "Custom geometry did not recover");
         h.succeed();
     }
 
@@ -88,11 +92,23 @@ public final class NativeTerminalPreparationGameTests {
         return result;
     }
 
-    private static IntSet resolve(IElectric electric, BlockState state, Map<BlockState, IntSet> prepared) {
+    private static NativeApiReadings recorder(ServerLevel level) {
         try {
+            var ctor = NativeApiReadings.class.getDeclaredConstructor(ServerLevel.class, TickContext.class);
+            ctor.setAccessible(true);
+            return ctor.newInstance(level, new TickContext(level.getGameTime(), .05, 16));
+        } catch (ReflectiveOperationException error) { throw new AssertionError(error); }
+    }
+
+    private static IntSet resolve(NativeApiReadings recorder, IElectric electric, BlockState state, Map<BlockState, IntSet> prepared) {
+        try {
+            // Follow owner(): select the cache before resolving IDs, including the uncached path.
+            var select = NativeApiReadings.class.getDeclaredMethod("geometryCache", IElectric.class, BlockState.class, Map.class);
+            select.setAccessible(true);
+            var cache = select.invoke(recorder, electric, state, prepared);
             var method = NativeApiReadings.class.getDeclaredMethod("nativeTerminalIds", IElectric.class, BlockState.class, Map.class);
             method.setAccessible(true);
-            return (IntSet) method.invoke(null, electric, state, prepared);
+            return (IntSet) method.invoke(null, electric, state, cache);
         } catch (InvocationTargetException error) {
             if (error.getCause() instanceof RuntimeException cause) throw cause;
             throw new AssertionError(error.getCause());

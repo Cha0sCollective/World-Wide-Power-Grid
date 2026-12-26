@@ -1,6 +1,6 @@
 # Stationary wiring and native tools
 
-With **WWPG 0.2.15, CEE 1.1.4 and Power Grid 0.6.2**, both mods' tools work on
+With **WWPG 0.2.16, CEE 1.1.5 and Power Grid 0.6.2**, both mods' tools work on
 supported stationary circuits. You can wire equipment across mods, measure it,
 cut connections and repair broken parts. Follow the [installation guide](INSTALL.md)
 for the full version list and the [Stationary Test Yard](STATIONARY_YARD.md) for

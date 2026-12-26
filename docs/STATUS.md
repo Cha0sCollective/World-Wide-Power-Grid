@@ -1,6 +1,6 @@
 # Current status
 
-**WWPG 0.2.15** keeps supported CEE circuits working when device chunks unload and restores stock release timing for momentary switches. Short pulses can still deliver less power while a circuit waits for chunk readiness or solver warm-up.
+**WWPG 0.2.16** reduces the cost of checking terminals on wall and ceiling conduit boxes, breaker panels and wire troughs with Power Grid Modernized 0.142.0 and PG 0.6.2. Electrical readings and connections still update live.
 Extension API **1.0.0** is unchanged. Use the [selected dependency set](INSTALL.md).
 
 ## What works
@@ -37,9 +37,9 @@ a repaired device. The [developer contract](EXTENSION_API.md) explains those rul
 
 ## Current release checks
 
-For 0.2.15, GitHub passed 258 headless checks across Windows and Ubuntu, Native and Java, and BASE and ADDONS. All 12 local Windows graphical scenarios passed with CEE 1.1.4. Both lanes ran on the same unload-fix build, which matches the release jar apart from version metadata.
+The 0.2.16 release reuses 258 passing local headless checks on Windows and Ubuntu and 12 passing Windows client scenarios. Both lanes used Native and Java with NeoForge 21.1.268, CEE 1.1.5 and PG 0.6.2. The release jars differ from the tested candidate only in version metadata. Separate focused tests exercised Modernized.
 
-The [0.2.15 acceptance record](../release/0.2.15/ACCEPTANCE.md) records the
+The [0.2.16 acceptance record](../release/0.2.16/ACCEPTANCE.md) records the
 frozen source, tested artifacts and exact world exports. The
 [0.2.8 acceptance record](../release/0.2.8/ACCEPTANCE.md) retains its historical
 Windows Native/BASE sparse-panel timeout and passing continuation.

@@ -144,7 +144,7 @@ dependencies {
     compileOnly 'dev.engine-room.flywheel:flywheel-neoforge-api-1.21.1:1.0.6'
     runtimeOnly 'dev.engine-room.flywheel:flywheel-neoforge-1.21.1:1.0.6'
     compileOnly('maven.modrinth:qYJdIoAx:KWxEmmON') { transitive = false }
-    runtimeOnly('maven.modrinth:qYJdIoAx:ZMfRgLy5') { transitive = false }
+    runtimeOnly('maven.modrinth:qYJdIoAx:BY2BpwBL') { transitive = false }
     compileOnly('curse.maven:create-power-components-1659527:9031604') { transitive = false }
     if (acceptanceMods == null && providers.gradleProperty('testCircuit').getOrElse('') in ['fused-latch', 'relay-heater', 'quiet-heater']) {
         runtimeOnly('curse.maven:create-power-components-1659527:9031604') { transitive = false }

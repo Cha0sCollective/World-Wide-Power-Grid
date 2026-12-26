@@ -17,7 +17,8 @@ class GameTestPackaging(unittest.TestCase):
             methods+=len(re.findall(r'@GameTest\s*(?:\(|\n)',file.read_text(encoding='utf-8')))
         # Includes the train, factory-light, Sable, contact and transformer
         # regressions on main and the two optional-only inventory/targeting splits.
-        self.assertEqual(methods,453)
+        # Also count the DC and AC Creative Battery unload cases added in 0.2.15.
+        self.assertEqual(methods,455)
         self.assertEqual(suites.audit()['namespaces'],77)
 
     def test_player_sources_do_not_link_test_helpers(self):

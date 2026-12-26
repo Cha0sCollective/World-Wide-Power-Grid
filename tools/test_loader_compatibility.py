@@ -51,7 +51,7 @@ class PlanningChecks(unittest.TestCase):
         self.assertTrue(all('operation' not in j and j['lane']=='headless' for j in jobs))
 
     def test_other_loaders_never_enter_full_acceptance(self):
-        self.assertEqual(suites.catalog()['loaders'],['21.1.266'])
+        self.assertEqual(suites.catalog()['loaders'],['21.1.268'])
         for value in ('21.1.231','21.1.262'):
             with self.assertRaises(ValueError):suites.plan('full-headless',loaders=[value])
             self.assertEqual({j['loader'] for j in loader.plan(value,'JAVA','BASE','windows-latest')},{value})
@@ -69,7 +69,7 @@ class PlanningChecks(unittest.TestCase):
         text=(suites.ROOT/'tools/loader_compatibility.gradle').read_text()
         self.assertIn("inputs.artifacts.computercraft.version == '1.120.2'",text)
         self.assertIn('wwpg.test.legacyComputerRuntime',text)
-        for version in ('21.1.231','21.1.262','21.1.266'):
+        for version in ('21.1.231','21.1.262','21.1.266','21.1.268'):
             self.assertEqual(len(loader.plan(version,'JAVA','ADDONS','windows-latest')),3)
 
     def test_optional_inventory_matches_existing_pins(self):

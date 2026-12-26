@@ -21,12 +21,12 @@ lanes, and the publisher validates it without launching tests.
 ## Select release runtime dependencies
 
 Freeze the **current recommended runtime set** rather than adding each new
-loader to full acceptance. The recommendation is **NeoForge 21.1.266, PG 0.6.2
-and CEE 1.1.4**, with Create 6.0.10 and Architectury 13.0.12. The computer profile
+loader to full acceptance. The recommendation is **NeoForge 21.1.268, PG 0.6.2
+and CEE 1.1.5**, with Create 6.0.10 and Architectury 13.0.12. The computer profile
 uses the locked CC:Tweaked 1.121.0 jar. Focused probes on older loaders keep
 separate compatible inputs. Minimum SDK
 compile dependencies remain separate; the CEE 1.1.3 compile input does not
-change the locked CEE 1.1.4 gameplay dependency. Record actual loaded versions
+change the locked CEE 1.1.5 gameplay dependency. Record actual loaded versions
 and hashes, not just resolver choices.
 
 Full headless acceptance runs on this one loader across Windows/Linux,
@@ -143,7 +143,7 @@ requirements. See [upstream behavior](UPSTREAM_BEHAVIOR.md).
 The `wwpg` variac fixture checks powered PG load control and calls CEE's native
 heating calculation with distinct local voltage readings and signed current.
 It rejects global-index voltage reads and verifies the resulting temperature.
-Run it against both CEE 1.1.3 and 1.1.4 when changing the compatibility redirect;
+Run it against CEE 1.1.3, 1.1.4 and 1.1.5 when changing the compatibility redirect;
 the grouped redirects require exactly one recognized upstream voltage call.
 
 The `wwpg_wires` panel-tool regression checks the shared cover predicate for all

@@ -1,7 +1,7 @@
 {
   "electroenergetics": {
-    "sha256": "2362decf60ace66037eb2ae79f34fed57b5f152e0435164f5f91912ea837052f",
-    "version": "1.21.1-1.1.4",
+    "sha256": "f61db84e24526d15d695aa92eac164f5f840b976f2f0004e658e4461b29c6ba7",
+    "version": "1.21.1-1.1.5",
     "optional": false
   },
   "powergrid": {

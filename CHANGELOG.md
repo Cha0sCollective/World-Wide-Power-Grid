@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.16
+
+- Reduce repeated terminal lookups for Power Grid Modernized 0.142.0 with
+  Power Grid 0.6.2. Wall and ceiling conduit boxes, breaker panels and wire
+  troughs reuse fixed terminal IDs for matching block states in the same level.
+- Connections, ownership and measurements are still checked live. Other
+  versions and dynamic terminals keep their existing lookup behavior.
+- Update the recommended release stack to NeoForge 21.1.268 and CEE 1.1.5.
+  Modernized remains optional. No configuration or save changes are needed.
+
 ## 0.2.15
 
 - Keep CEE Creative Batteries, grounds, storage, and supported circuit
