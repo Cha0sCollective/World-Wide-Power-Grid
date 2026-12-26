@@ -2,9 +2,9 @@
 
 The current development candidate is **`0.2.16-dev.cee120.1`**, integrating
 the 0.2.16 Modernized terminal-preparation changes with CEE 1.2.0-132 and
-PG 0.6.2 on NeoForge 21.1.268. It is unpublished. This candidate has separate
-focused verification; prior full acceptance and graphical exceptions remain
-attached to their named builds.
+PG 0.6.2 on NeoForge 21.1.268. It is unpublished. All 286 full headless entries
+passed on Windows/Linux and both solvers. Graphical acceptance has not been run
+for this candidate; earlier exact-build graphical exceptions do not apply.
 
 The latest published CEE 1.2 alpha is **`0.2.15-dev.cee120.1`**, integrating
 the 0.2.15 baseline with CEE 1.2.0-132 and PG 0.6.2 on NeoForge 21.1.266.

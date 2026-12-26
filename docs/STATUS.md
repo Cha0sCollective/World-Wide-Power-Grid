@@ -2,9 +2,9 @@
 
 The current development candidate is **`0.2.16-dev.cee120.1`**, integrating
 the 0.2.16 Modernized terminal-preparation changes with CEE 1.2.0-132 and
-PG 0.6.2 on NeoForge 21.1.268. It is unpublished. This candidate has separate
-focused verification; prior full acceptance and graphical exceptions remain
-attached to their named builds.
+PG 0.6.2 on NeoForge 21.1.268. It is unpublished. All 286 full headless entries
+passed on Windows/Linux and both solvers. Graphical acceptance has not been run
+for this candidate; earlier exact-build graphical exceptions do not apply.
 
 The latest published CEE 1.2 alpha is **`0.2.15-dev.cee120.1`**, integrating
 the 0.2.15 baseline with CEE 1.2.0-132 and PG 0.6.2 on NeoForge 21.1.266.
@@ -72,7 +72,7 @@ a repaired device. The [developer contract](EXTENSION_API.md) explains those rul
 
 ## Current release checks
 
-The stable 0.2.16 release on CEE 1.1.5 reuses 258 passing headless entries and 12 Windows graphical scenarios, with separate Modernized checks. These results remain separate from this CEE 1.2 candidate and its focused checks. No full headless or graphical acceptance is claimed for the new candidate.
+The stable 0.2.16 release on CEE 1.1.5 reuses 258 passing headless entries and 12 Windows graphical scenarios, with separate Modernized checks. These results remain separate from this CEE 1.2 candidate, which passed its own 286-entry full headless suite and separate Modernized checks. Its graphical lane remains pending.
 
 The [0.2.16 acceptance record](../release/0.2.16/ACCEPTANCE.md) records the
 frozen source, tested artifacts and exact world exports. The

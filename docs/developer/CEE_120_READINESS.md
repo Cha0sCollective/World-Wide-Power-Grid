@@ -5,11 +5,51 @@ The current candidate is `0.2.16-dev.cee120.1`, integrating the published
 implementations. It targets CEE 1.2.0-132 / PG 0.6.2 / NeoForge 21.1.268.
 Minimum SDK compilation remains CEE 1.1.3. Modernized 0.142.0 remains optional;
 its fixed geometry can be reused per level without caching owners or readings.
-Focused verification is recorded under `local/baseline-0216/`. Full headless
-and graphical acceptance have not been requested or run for this candidate.
+Initial focused verification is recorded under `local/baseline-0216/`. The
+subsequently requested full headless suite passed; graphical acceptance remains
+pending for this candidate.
 Earlier exact-build alpha exceptions do not apply.
 
-## 0.2.16 focused verification
+## Full headless acceptance: 0.2.16-dev.cee120.1
+
+[Original run 51986326479](https://github.com/Cha0sCollective/World-Wide-Power-Grid/actions/runs/51986326479)
+and [continuation 51990657269](https://github.com/Cha0sCollective/World-Wide-Power-Grid/actions/runs/51990657269)
+together cover **286/286 required headless entries** with passing evidence for
+tested runtime source `8386bb4aafdbbe689dded329a2b3920b6618051a`. The original
+run remains failed at Windows/Java's starter fixture's first wire placement
+after a fixed ten-tick chunk-loading delay. Test-only commit
+`c11d7077017d52dbe6dce674898bf945f2078391` waits for the existing read-only
+readiness guard before either wire click; gameplay and companion jars are
+unchanged. The continuation retains complete passing groups and executes the
+incomplete starter lifecycle afresh. It does not relabel the failed attempt.
+The rerun logged readiness before wiring and passed both cold phases; it did
+not reproduce a delayed-readiness wait, so the original readiness race remains
+an inference from the guard and asynchronous loading semantics.
+
+All eight Windows/Linux, Native/Java and BASE/ADDONS environments are covered.
+Each OS's original preparation passed **164 JVM tests** and independently
+checked the extracted SDK. The unchanged strict combined gate validates the
+original observations, retained execution identities, lifecycle and export
+reopens, and the test-only accurate CEE reference. There are no missing entries.
+
+Bootstrap audits confirm CEE 1.21.1-1.2.0-132, PG 0.6.2, NeoForge 21.1.268,
+Create 6.0.10 and Architectury 13.0.12. Applicable optional processes loaded
+Gauged Wires 2.2.0, CC:Tweaked 1.121.0 and Pinout 0.2.1. Actual hashes,
+frozen inputs, original reports, observations and exports are retained under
+`local/headless-0216-1/`. See `assembled-verification.json`, `accepted-inputs.json`,
+`preparation-verification.json` and `validation/full-headless-cohort.json`.
+
+Both CI jars match the existing local gameplay and companion byte-for-byte:
+player `d77256ce2036ea37c91d91349cc4f859d68a6e0b5b928415872e5f6280f9793c`,
+companion `1206767798bcdaf19206e8ec35e5a3b6f8cb2fc3de45360001030ead993973ab`.
+These are `.16` observations; no older release's acceptance was reused. Modernized
+coverage remains the separate focused server checks below; the ordinary full
+matrix does not load Modernized. No local game or benchmark was launched for
+this GitHub campaign. Graphical acceptance was not requested or run, and no
+publication or graphical exception is approved for this candidate. Subsequent
+documentation updates retain the tested source and exact artifacts above.
+
+## 0.2.16 initial focused verification
 
 The new player is `build/libs/wwpg-0.2.16-dev.cee120.1.jar`, SHA256
 `d77256ce2036ea37c91d91349cc4f859d68a6e0b5b928415872e5f6280f9793c`.
@@ -33,7 +73,8 @@ workstation archive launcher; reusable inputs, frozen jars and player saves
 remain separate from disposable runners. Only version metadata and the
 NativeApiReadings class family differ from the .15 player. The CEE 1.2 classes,
 native libraries, other hooks and resources keep their original bytes.
-No full headless or graphical acceptance is claimed for this candidate.
+At this initial alignment stage no full headless or graphical acceptance had
+been run; the subsequently requested full headless result is recorded above.
 
 ## Historical 0.2.15 preparation and acceptance
 
