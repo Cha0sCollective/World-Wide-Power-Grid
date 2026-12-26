@@ -50,6 +50,17 @@ candidate. The owner approved the notes,
 publication and an exact-build headless-only alpha exception. Subsequent
 documentation updates retain the tested source and exact artifacts above.
 
+## Published alpha: 0.2.16-dev.cee120.1
+
+Published with the approved 188-word notes and exact-build headless-only
+exception. Tag source is `4f6cd036449c3c75cd0a00f1ec0f6aaa558fb7fe`;
+tested runtime and fixture sources above retain their original identities.
+All five public downloads were downloaded and verified byte-for-byte; author
+and uploader are `Cha0sArbiter`. See the
+[release record](../../release/0.2.16-dev.cee120.1/README.md) for the receipt,
+hashes and preserved original/continuation evidence. Publication ran only
+focused tooling/packaging checks; no gameplay or graphical suite was launched.
+
 ## 0.2.16 initial focused verification
 
 The new player is `build/libs/wwpg-0.2.16-dev.cee120.1.jar`, SHA256

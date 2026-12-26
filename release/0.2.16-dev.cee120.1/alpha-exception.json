@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "scope": "cee120-0216-headless-alpha-1",
+  "wwpg_version": "0.2.16-dev.cee120.1",
+  "source_sha": "4f6cd036449c3c75cd0a00f1ec0f6aaa558fb7fe",
+  "runtime_source_sha": "8386bb4aafdbbe689dded329a2b3920b6618051a",
+  "runtime_sha256": "d77256ce2036ea37c91d91349cc4f859d68a6e0b5b928415872e5f6280f9793c",
+  "gametest_sha256": "1206767798bcdaf19206e8ec35e5a3b6f8cb2fc3de45360001030ead993973ab",
+  "owner_authorization": "those notes look good, i approve the headless-only alpha exception for this exact build, go ahead and publish 0.2.16-dev.cee120.1",
+  "full_headless_acceptance": true,
+  "full_graphical_acceptance": false,
+  "new_graphical_client_run": false,
+  "original_run": 51986326479,
+  "continuation_run": 51990657269,
+  "retained_passing_entries": 285,
+  "rerun_entries": 1,
+  "source_scope": {
+    "path": "alpha-publication-0216-1/source-scope.json",
+    "sha256": "81a72cea8cc63a301f683e76a0c51d2e35a9bd4d3025d40be781933dcba86e44",
+    "bytes": 211
+  },
+  "catalog": {
+    "path": "build/ci-v2/portable-continued/windows-latest-NATIVE-BASE-21.1.268/objects/2c6168d8c6f1a101502867e35a7d046355b31ee62e15666305f706406246c330.json",
+    "sha256": "2c6168d8c6f1a101502867e35a7d046355b31ee62e15666305f706406246c330",
+    "bytes": 17359
+  },
+  "presentation": {
+    "path": "alpha-review-0216-1/presentation.json",
+    "sha256": "fdc302faf5e63aee58d3cea8dea5eb56d108b1dcf968be65d043461b1cb29a43",
+    "bytes": 1198
+  },
+  "acceptance_history": {
+    "path": "alpha-review-0216-1/evidence/acceptance-history.json",
+    "sha256": "e40b4774296c3a5b92b3bb9718fe37dc727636a39b954d0b077d81cc6b11bdf0",
+    "bytes": 1843
+  },
+  "publication_checks": [
+    {
+      "path": "alpha-publication-0216-1/alpha-boundaries.log",
+      "sha256": "b1f9a79d6e201db6854c9291b54da45a9f66551eeef8153d727089013eecae3c",
+      "bytes": 148
+    },
+    {
+      "path": "alpha-publication-0216-1/release-process.log",
+      "sha256": "3725e07f0bd7c97e5c9683a5f16072079287c1884073c178d3c4818955dbb901",
+      "bytes": 128
+    },
+    {
+      "path": "alpha-publication-0216-1/api-contracts.log",
+      "sha256": "7fe9d0236acf382ff5e1e384cbc897cebae5e5112ea14d87183ed908ee39a3cf",
+      "bytes": 127
+    }
+  ]
+}

@@ -8,7 +8,18 @@ Use the [installation guide](../docs/INSTALL.md) to choose the dependencies and
 world downloads for WWPG 0.2.16. This directory records what shipped and which
 checks passed.
 
-## CEE 1.2 alpha: 0.2.15-dev.cee120.1
+## CEE 1.2 alpha: 0.2.16-dev.cee120.1
+
+[Downloads](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.16-dev.cee120.1)
+· [Release record](0.2.16-dev.cee120.1/README.md)
+· [Verified file list](0.2.16-dev.cee120.1/download-layout.json).
+Includes the 0.2.16 Modernized terminal-preparation changes on CEE 1.2.0-132 /
+PG 0.6.2 / NeoForge 21.1.268. All 286 required headless entries are verified
+using 285 preserved passes and the successful starter continuation. The original
+failure remains preserved. The owner approved an exact-build headless-only
+exception; all five public downloads were verified byte-for-byte.
+
+## Historical CEE 1.2 alpha: 0.2.15-dev.cee120.1
 
 [Downloads](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.15-dev.cee120.1)
 · [Release record](0.2.15-dev.cee120.1/README.md)
