@@ -3,6 +3,7 @@ package org.cha0scollective.wwpg.extension;
 import com.george_vi.electroenergetics.foundation.device.ElectricalDeviceBlock;
 import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
 import it.unimi.dsi.fastutil.ints.IntSet;
+import it.unimi.dsi.fastutil.ints.IntSets;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.server.level.ServerLevel;
@@ -38,25 +39,49 @@ import java.util.*;
 public final class NativeApiReadings {
     private static final Map<ServerLevel, NativeApiReadings> WORLDS = new IdentityHashMap<>();
     private static final Object EARTH_REFERENCE = new Object();
-    // Only PG's inherited, state-only geometry can be shared between owners.
-    // Custom blocks/entities and native multiblock ID overrides keep their callbacks.
-    private static final ClassValue<Boolean> STATE_ONLY_TERMINALS = new ClassValue<>() {
-        @Override protected Boolean computeValue(Class<?> type) {
-            if (!type.getName().startsWith("org.patryk3211.powergrid.")) return false;
+    private enum GeometryScope { OWNER, SNAPSHOT, LEVEL }
+    private static final ClassValue<GeometryScope> GEOMETRY_SCOPE = new ClassValue<>() {
+        @Override protected GeometryScope computeValue(Class<?> type) {
+            if (modernizedGeometry(type)) return GeometryScope.LEVEL;
+            if (!type.getName().startsWith("org.patryk3211.powergrid.")) return GeometryScope.OWNER;
             try {
-                return type.getMethod("terminalCount").getDeclaringClass() == ElectricBlock.class
+                boolean inherited = type.getMethod("terminalCount").getDeclaringClass() == ElectricBlock.class
                         && type.getMethod("terminal", BlockState.class, int.class).getDeclaringClass() == ElectricBlock.class
                         && type.getMethod("terminalIndexAt", BlockState.class, net.minecraft.world.phys.Vec3.class)
                                 .getDeclaringClass() == IElectric.class;
-            } catch (ReflectiveOperationException | SecurityException error) { return false; }
+                return inherited ? GeometryScope.SNAPSHOT : GeometryScope.OWNER;
+            } catch (ReflectiveOperationException | SecurityException error) { return GeometryScope.OWNER; }
         }
     };
+
+    // These concrete implementations use prebuilt terminal tables, panel specs and
+    // block properties only. Extensions can consult a neighboring controller.
+    private static boolean modernizedGeometry(Class<?> type) {
+        return switch (type.getName()) {
+            case "com.nolanbaker.pgmodernized.conduit.ConduitBoxBlock",
+                 "com.nolanbaker.pgmodernized.conduit.CeilingConduitBoxBlock",
+                 "com.nolanbaker.pgmodernized.device.breaker.BreakerPanelBlock",
+                 "com.nolanbaker.pgmodernized.conduit.trough.WireTroughBlock" -> {
+                var mods = net.neoforged.fml.ModList.get();
+                yield mods != null
+                        && mods.getModContainerById("powergrid_modernized")
+                                .filter(mod -> "0.142.0".equals(mod.getModInfo().getVersion().toString())).isPresent()
+                        && mods.getModContainerById("powergrid")
+                                .filter(mod -> "0.6.2".equals(mod.getModInfo().getVersion().toString())).isPresent();
+            }
+            default -> false;
+        };
+    }
+
     private final ServerLevel level;
     private final WorldNetworks world;
     private TickContext context;
     private int serverTick;
     private Map<Key, Frame> frames = new HashMap<>(), previousFrames = new HashMap<>();
     private final Map<BlockPos, Owner> owners = new HashMap<>();
+    // Bounded by the registered block states. Never retain positions, nodes,
+    // owners or readings here. Dropped with the recorder on world replacement.
+    private final Map<BlockState, IntSet> modernizedIds = new IdentityHashMap<>();
     private final Map<ElectricalNetwork, NetworkSamples> networks = new IdentityHashMap<>();
     private final Map<ElectricalNetwork, Object> references = new IdentityHashMap<>();
     private ReferenceGroups referenceGroups = new ReferenceGroups();
@@ -94,7 +119,7 @@ public final class NativeApiReadings {
     }
 
     private void snapshot(Map<Key, Frame> previous) {
-        // One preparation pass only: no topology, owner or geometry invalidation state.
+        // PG's inherited geometry is shared only within this preparation pass.
         var nativeTerminals = new IdentityHashMap<BlockState, IntSet>();
         // A native explicit ground gives a shared reference. Otherwise unrelated
         // floating circuits retain distinct solver references.
@@ -208,7 +233,7 @@ public final class NativeApiReadings {
                 : state.getBlock() instanceof IElectric electricBlock ? electricBlock : null;
         IntSet nativeIds = null, ceeIds = null;
         if (nativePg != null) {
-            nativeIds = nativeTerminalIds(nativePg, state, nativeTerminals);
+            nativeIds = nativeTerminalIds(nativePg, state, geometryCache(nativePg, state, nativeTerminals));
         } else if (state.getBlock() instanceof ElectricalDeviceBlock<?> cee) {
             ceeIds = ceeTerminalIds(cee, level, pos, state);
         }
@@ -224,13 +249,25 @@ public final class NativeApiReadings {
         return ids;
     }
 
-    private static IntSet nativeTerminalIds(IElectric electric, BlockState state, Map<BlockState, IntSet> prepared) {
-        if (electric == state.getBlock() && STATE_ONLY_TERMINALS.get(electric.getClass()))
-            return prepared.computeIfAbsent(state, key -> readNativeTerminalIds(electric, key));
-        return readNativeTerminalIds(electric, state);
+    private Map<BlockState, IntSet> geometryCache(IElectric electric, BlockState state, Map<BlockState, IntSet> snapshot) {
+        if (electric != state.getBlock()) return null;
+        var scope = GEOMETRY_SCOPE.get(electric.getClass());
+        if (scope == GeometryScope.LEVEL) return modernizedIds;
+        if (scope == GeometryScope.SNAPSHOT) return snapshot;
+        return null;
     }
 
-    private static IntSet readNativeTerminalIds(IElectric electric, BlockState state) {
+    private static IntSet nativeTerminalIds(IElectric electric, BlockState state, Map<BlockState, IntSet> prepared) {
+        if (prepared == null) return readNativeTerminalIds(electric, state);
+        return prepared.computeIfAbsent(state, key -> {
+            var ids = readNativeTerminalIds(electric, key);
+            if (GEOMETRY_SCOPE.get(electric.getClass()) != GeometryScope.LEVEL) return ids;
+            ids.trim(); // Hundreds of slots can map to very few exposed IDs.
+            return IntSets.unmodifiable(ids);
+        });
+    }
+
+    private static IntOpenHashSet readNativeTerminalIds(IElectric electric, BlockState state) {
         int count = electric.terminalCount();
         var ids = new IntOpenHashSet(Math.max(0, count));
         for (int local = 0; local < count; local++) {

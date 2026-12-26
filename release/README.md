@@ -5,8 +5,15 @@ five-download layout and short notes. Edit [presentation.json](presentation.json
 for the next release; version-specific records below preserve published history.
 
 Use the [installation guide](../docs/INSTALL.md) to choose the dependencies and
-world downloads for WWPG 0.2.15. This directory records what shipped and which
+world downloads for WWPG 0.2.16. This directory records what shipped and which
 checks passed.
+
+## 0.2.16
+
+[Downloads](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.16)
+· [Acceptance](0.2.16/ACCEPTANCE.md) · [Verified file list](0.2.16/download-layout.json).
+
+Reduces repeated terminal lookups for four Power Grid Modernized blocks.
 
 ## 0.2.15
 
