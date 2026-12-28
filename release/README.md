@@ -5,8 +5,12 @@ five-download layout and short notes. Edit [presentation.json](presentation.json
 for the next release; version-specific records below preserve published history.
 
 Use the [installation guide](../docs/INSTALL.md) to choose the dependencies and
-world downloads for WWPG 0.2.16. This directory records what shipped and which
+world downloads for WWPG 0.2.17. This directory records what shipped and which
 checks passed.
+
+## 0.2.17
+
+[Acceptance](0.2.17/ACCEPTANCE.md) covers the Modernized trough and panel lookup improvements.
 
 ## 0.2.16
 

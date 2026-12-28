@@ -1,6 +1,6 @@
 # Current status
 
-**WWPG 0.2.16** reduces the cost of checking terminals on wall and ceiling conduit boxes, breaker panels and wire troughs with Power Grid Modernized 0.142.0 and PG 0.6.2. Electrical readings and connections still update live.
+**WWPG 0.2.17** reduces repeated controller lookups on long wire troughs, breaker panels and control assemblies with Power Grid Modernized 0.142.0 and PG 0.6.2. Chaseways and gear cells reuse fixed terminal layouts. Connections and readings still update live.
 Extension API **1.0.0** is unchanged. Use the [selected dependency set](INSTALL.md).
 
 ## What works
@@ -37,9 +37,9 @@ a repaired device. The [developer contract](EXTENSION_API.md) explains those rul
 
 ## Current release checks
 
-The 0.2.16 release reuses 258 passing local headless checks on Windows and Ubuntu and 12 passing Windows client scenarios. Both lanes used Native and Java with NeoForge 21.1.268, CEE 1.1.5 and PG 0.6.2. The release jars differ from the tested candidate only in version metadata. Separate focused tests exercised Modernized.
+The release passed 258 headless checks on GitHub and 12 Windows graphical scenarios. Both lanes used Native and Java with NeoForge 21.1.268, CEE 1.1.5 and PG 0.6.2. Separate focused checks exercised Modernized.
 
-The [0.2.16 acceptance record](../release/0.2.16/ACCEPTANCE.md) records the
+The [0.2.17 acceptance record](../release/0.2.17/ACCEPTANCE.md) records the
 frozen source, tested artifacts and exact world exports. The
 [0.2.8 acceptance record](../release/0.2.8/ACCEPTANCE.md) retains its historical
 Windows Native/BASE sparse-panel timeout and passing continuation.
