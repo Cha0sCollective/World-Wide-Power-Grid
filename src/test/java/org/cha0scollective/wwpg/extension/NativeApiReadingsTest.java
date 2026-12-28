@@ -80,4 +80,30 @@ class NativeApiReadingsTest {
             assertTrue(row.calls <= 655, "unexpected number of head searches " + row.calls);
         }
     }
+
+    @Test void panelExtensionSamplesSparseSlotsOnceAndFollowsTheCurrentHead() {
+        record Pin(Vec3 origin) implements ITerminalPlacement {
+            @Override public Vec3 getOrigin() { return origin; }
+            @Override public boolean check(Vec3 point) { return point.equals(origin); }
+        }
+        class Extension implements IElectric {
+            int calls;
+            int headSlot = 648;
+            @Override public int terminalCount() { return headSlot < 0 ? 0 : 1072; }
+            @Override public ITerminalPlacement terminal(BlockState state, int index) {
+                calls++;
+                if (index == headSlot || index == 1071) return new Pin(Vec3.ZERO);
+                return index == 520 ? new Pin(new Vec3(1, 0, 0)) : null;
+            }
+        }
+        var extension = new Extension();
+        for (int slot : new int[]{648, -1, 46, 648}) {
+            extension.headSlot = slot;
+            extension.calls = 0;
+            var ids = NativeApiReadings.panelTerminalIds(extension, null, extension.terminalCount());
+            assertEquals(extension.terminalCount(), extension.calls);
+            if (slot < 0) assertTrue(ids.isEmpty());
+            else assertEquals(new IntOpenHashSet(new int[]{520, slot}), ids);
+        }
+    }
 }

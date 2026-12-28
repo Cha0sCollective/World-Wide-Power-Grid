@@ -40,7 +40,7 @@ import java.util.*;
 public final class NativeApiReadings {
     private static final Map<ServerLevel, NativeApiReadings> WORLDS = new IdentityHashMap<>();
     private static final Object EARTH_REFERENCE = new Object();
-    private enum GeometryScope { OWNER, SNAPSHOT, LEVEL, TROUGH_EXTENSION }
+    private enum GeometryScope { OWNER, SNAPSHOT, LEVEL, TROUGH_EXTENSION, PANEL_EXTENSION }
     private static final ClassValue<GeometryScope> GEOMETRY_SCOPE = new ClassValue<>() {
         @Override protected GeometryScope computeValue(Class<?> type) {
             if (type.getName().startsWith("com.nolanbaker.pgmodernized.")) return modernizedGeometry(type);
@@ -66,11 +66,15 @@ public final class NativeApiReadings {
 
         return switch (type.getName()) {
             // Only these blocks use immutable geometry determined by the block state.
-            case "com.nolanbaker.pgmodernized.conduit.ConduitBoxBlock",
+            case "com.nolanbaker.pgmodernized.conduit.ChasewayBlock",
+                 "com.nolanbaker.pgmodernized.device.gear.GearCellBlock",
+                 "com.nolanbaker.pgmodernized.conduit.ConduitBoxBlock",
                  "com.nolanbaker.pgmodernized.conduit.CeilingConduitBoxBlock",
                  "com.nolanbaker.pgmodernized.device.breaker.BreakerPanelBlock",
                  "com.nolanbaker.pgmodernized.conduit.trough.WireTroughBlock" -> GeometryScope.LEVEL;
             case "com.nolanbaker.pgmodernized.conduit.trough.WireTroughExtensionBlockEntity" -> GeometryScope.TROUGH_EXTENSION;
+            case "com.nolanbaker.pgmodernized.device.breaker.PanelExtensionBlockEntity",
+                 "com.nolanbaker.pgmodernized.device.controls.ControlsExtensionBlockEntity" -> GeometryScope.PANEL_EXTENSION;
             default -> GeometryScope.OWNER;
         };
     }
@@ -271,8 +275,13 @@ public final class NativeApiReadings {
 
     private static IntOpenHashSet readNativeTerminalIds(IElectric electric, BlockState state) {
         int count = electric.terminalCount();
-        if (count == TROUGH_SLOTS && GEOMETRY_SCOPE.get(electric.getClass()) == GeometryScope.TROUGH_EXTENSION)
-            return troughTerminalIds(electric, state);
+        if (electric instanceof BlockEntity && count > 0) {
+            var scope = GEOMETRY_SCOPE.get(electric.getClass());
+            if (scope == GeometryScope.TROUGH_EXTENSION && count == TROUGH_SLOTS)
+                return troughTerminalIds(electric, state);
+            if (scope == GeometryScope.PANEL_EXTENSION)
+                return panelTerminalIds(electric, state, count);
+        }
         var ids = new IntOpenHashSet(Math.max(0, count));
         for (int local = 0; local < count; local++) {
             var placement = electric.terminal(state, local);
@@ -288,28 +297,40 @@ public final class NativeApiReadings {
     private static final int TROUGH_SLOTS = 6 * TROUGH_SECTION;
 
     static IntOpenHashSet troughTerminalIds(IElectric electric, BlockState state) {
-        var ids = new IntOpenHashSet();
         for (int base = 0; base < TROUGH_SLOTS; base += TROUGH_SECTION) {
             var first = electric.terminal(state, base);
             if (first == null) continue;
             var section = new ITerminalPlacement[TROUGH_SECTION];
             section[0] = first;
             for (int i = 1; i < section.length; i++) section[i] = electric.terminal(state, base + i);
+            return firstHits(section, base);
+        }
+        return new IntOpenHashSet();
+    }
 
-            // Match PG's default terminalIndexAt, including overlaps and hidden aliases.
-            for (var placement : section) {
-                if (placement == null) continue;
-                var point = placement.getOrigin();
-                int hit = -1;
-                for (int i = 0; i < section.length; i++) {
-                    if (section[i] != null && section[i].check(point)) {
-                        hit = base + i;
-                        break;
-                    }
+    // Panel and control extensions also walk back to their head, but their slots
+    // can be sparse and interleaved. Preserve the original indices, including gaps.
+    static IntOpenHashSet panelTerminalIds(IElectric electric, BlockState state, int count) {
+        var placements = new ITerminalPlacement[count];
+        for (int i = 0; i < count; i++) placements[i] = electric.terminal(state, i);
+        return firstHits(placements, 0);
+    }
+
+    // These exact extensions inherit PG's first-hit terminalIndexAt. More than one
+    // placement can match an origin, and a miss contributes -1 just as in PG.
+    private static IntOpenHashSet firstHits(ITerminalPlacement[] placements, int base) {
+        var ids = new IntOpenHashSet();
+        for (var placement : placements) {
+            if (placement == null) continue;
+            var point = placement.getOrigin();
+            int hit = -1;
+            for (int i = 0; i < placements.length; i++) {
+                if (placements[i] != null && placements[i].check(point)) {
+                    hit = base + i;
+                    break;
                 }
-                ids.add(hit);
             }
-            break;
+            ids.add(hit);
         }
         return ids;
     }
