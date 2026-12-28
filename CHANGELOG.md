@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.17
+
+- Reduce server stalls when wiring or editing long Power Grid Modernized
+  troughs, breaker panels and control assemblies. WWPG now checks populated
+  terminal positions without repeatedly looking up the same controller.
+- Reuse fixed terminal layouts for chaseways and gear cells. Connections,
+  controller ownership and electrical readings still update live.
+- These optimizations apply to Modernized 0.142.0 with Power Grid 0.6.2.
+  Modernized remains optional. No save, solver or configuration changes are needed.
+
 ## 0.2.16
 
 - Reduce repeated terminal lookups for Power Grid Modernized 0.142.0 with

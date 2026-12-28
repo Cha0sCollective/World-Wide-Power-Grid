@@ -1,10 +1,11 @@
 {
   "schema": 1,
   "repository": "Cha0sCollective/World-Wide-Power-Grid",
-  "summary": "WWPG 0.2.16 reduces server tick time in builds with many Power Grid Modernized terminals.",
+  "summary": "WWPG 0.2.17 reduces server stalls when players wire or edit Power Grid Modernized equipment.",
   "changes": [
-    "Wall and ceiling conduit boxes, breaker panels and wire troughs reuse fixed terminal layouts with Modernized 0.142.0 and Power Grid 0.6.2.",
-    "Connections and electrical readings still update live. Modernized remains optional and no configuration changes are needed."
+    "Wire troughs, breaker panels and control assemblies avoid repeated controller lookups during electrical updates.",
+    "Chaseways and gear cells reuse fixed terminal layouts while connections and readings stay live.",
+    "These changes apply to Modernized 0.142.0 with Power Grid 0.6.2. No configuration changes are needed."
   ],
   "installation": "Use Minecraft 1.21.1, NeoForge 21.1.268, Java 21, Create 6.0.10, CEE 1.1.5, Power Grid 0.6.2 and Architectury 13.0.12. Set PG multiTicks to 16. Match server and client mod versions.",
   "optional_installation": "Use the dependency set in the installation guide. The combined Stationary Yard requires CC:Tweaked 1.121.0 and Pinout 0.2.1. Fuse and rotary-selector circuit examples require Power Components 1.3.0."
