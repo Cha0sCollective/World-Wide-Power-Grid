@@ -1,6 +1,11 @@
 package org.cha0scollective.wwpg.extension;
 
+import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import org.junit.jupiter.api.Test;
+import org.patryk3211.powergrid.electricity.base.IElectric;
+import org.patryk3211.powergrid.electricity.base.ITerminalPlacement;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -35,5 +40,44 @@ class NativeApiReadingsTest {
         assertThrows(IllegalArgumentException.class, () -> NativeApiReadings.summarize(new double[]{Double.POSITIVE_INFINITY}));
         assertThrows(IllegalArgumentException.class, () -> NativeApiReadings.summarize(new double[]{2e15}));
         assertEquals(1e15, NativeApiReadings.summarize(new double[]{1e15, 1e15}).rmsVoltageVolts(), 1);
+    }
+
+    @Test void troughEditsKeepPgFirstHitsAndDoNotRepeatHeadSearches() {
+        record Pin(Vec3 origin, double radius) implements ITerminalPlacement {
+            @Override public Vec3 getOrigin() { return origin; }
+            @Override public boolean check(Vec3 point) { return origin.distanceTo(point) < radius; }
+        }
+        class Row implements IElectric {
+            int section, calls;
+            final Pin hidden = new Pin(Vec3.ZERO, 0.01);
+            final Pin first = new Pin(new Vec3(1, 0, 0), 0.25);
+            final Pin overlapped = new Pin(new Vec3(1.1, 0, 0), 0.01);
+            final Pin missed = new Pin(new Vec3(2, 0, 0), 0);
+            boolean covered;
+            @Override public int terminalCount() { return 3900; }
+            @Override public ITerminalPlacement terminal(BlockState state, int index) {
+                calls++;
+                if (index / 650 != section) return null;
+                return switch (index % 650) {
+                    case 0 -> covered ? hidden : first;
+                    case 1 -> overlapped;
+                    case 649 -> missed;
+                    default -> hidden;
+                };
+            }
+        }
+        var row = new Row();
+        for (int section : new int[]{5, 4, 3, 2, 1, 0, -1, 5}) {
+            row.section = section;
+            row.covered = !row.covered;
+            var expected = new IntOpenHashSet();
+            for (int i = 0; i < row.terminalCount(); i++) {
+                var pin = row.terminal(null, i);
+                if (pin != null) expected.add(row.terminalIndexAt(null, pin.getOrigin()));
+            }
+            row.calls = 0;
+            assertEquals(expected, NativeApiReadings.troughTerminalIds(row, null));
+            assertTrue(row.calls <= 655, "unexpected number of head searches " + row.calls);
+        }
     }
 }
