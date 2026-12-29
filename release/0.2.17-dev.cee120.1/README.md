@@ -1,6 +1,21 @@
-# Approved CEE 1.2 alpha: 0.2.17-dev.cee120.1
+# Published CEE 1.2 alpha: 0.2.17-dev.cee120.1
 
-Approved for publication through the five-download publisher. Integrates stable 0.2.17 (`fe6d8d5`) while
+[Public prerelease](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.17-dev.cee120.1) was authored and uploaded by
+`Cha0sArbiter`. All five public files were downloaded again and verified
+byte-for-byte. See the [publication receipt](publication-receipt.json),
+[verified file list](download-layout.json), [approved notes](release-notes.md)
+and [exception record](alpha-exception.json).
+
+The immutable tag targets `b59dd0b9242e6232b879b4de8be9659865e6ad38`.
+Accepted verification bundle SHA256:
+`b324592e61ab318e6baee82fdafd36166a0146819d2ecfee34dc725973bc53a7`.
+All 98 focused publication checks passed (51 alpha boundaries, 24 publisher,
+23 API). Publication reused preserved gameplay acceptance and launched no full,
+graphical or benchmark suite. The tested runtime and companion remain unchanged.
+
+
+Published through the five-download publisher with the approved notes and
+exact-build headless-only exception. Integrates stable 0.2.17 (`fe6d8d5`) while
 retaining CEE 1.2.0-132 compatibility, PG 0.6.2 and NeoForge 21.1.268.
 Modernized 0.142.0 remains optional; minimum SDK compilation stays CEE 1.1.3.
 
@@ -37,7 +52,7 @@ unchanged tool sources are retained for package review without rerunning them.
 The [approved notes](release-notes.md) follow stable 0.2.17's three highlights.
 Graphical acceptance has not been run. The owner approved these exact notes,
 publication and a headless-only alpha exception for this build. Publication
-is being prepared separately from the preserved review-only candidate.
+used a separate accepted bundle; the review-only candidate remains preserved.
 
 Frozen inputs and original evidence remain under `local/headless-0217-1/`.
 The earlier local packaging setup failed before Gradle started because the
@@ -47,7 +62,7 @@ workstation's other archive-managed check could continue. GitHub packaged and
 tested the exact candidate instead. A local monitor TLS timeout was retried
 against the same GitHub run; no acceptance rerun or old-result reuse occurred.
 
-## Review downloads
+## Historical review downloads
 
 The five ordered files and hashes are in [the review layout](review-layout.json).
 Local files: local/headless-0217-1/validation/alpha-review-0217-1/review-downloads/.
@@ -61,12 +76,12 @@ confirming the tool sources were unchanged; they were not rerun for grouping.
 The proposed notes contain 195 words and three highlights. SDK documentation
 was frozen from 62b88c00180c84e7b0ec5e683dfe5d9115ed50eb; the
 tested runtime remains the source named above. No full or graphical rerun was
-launched for review packaging. No GitHub draft or tag exists for this candidate.
+launched for review packaging. These review-only snapshots predate publication.
 
 ## Exact-build approval
 
 those notes look good, i approve the headless-only alpha exception for this exact build, go ahead and publish 0.2.17-dev.cee120.1
 
 The original review layout and candidate archive retain their historical
-unapproved state. Publication will use a separate accepted bundle after the
-exact-build gate reparses the full preserved cohort and approves grouping.
+unapproved state. Publication used a separate accepted bundle after the
+exact-build gate reparsed the full preserved cohort and approved grouping.

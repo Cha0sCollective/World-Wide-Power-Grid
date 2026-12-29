@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "version": "0.2.17-dev.cee120.1",
+  "url": "https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.17-dev.cee120.1",
+  "release_id": 501825624,
+  "author": "Cha0sArbiter",
+  "published_at": "2026-12-29T03:42:07Z",
+  "prerelease": true,
+  "draft": false,
+  "tag_source_sha": "b59dd0b9242e6232b879b4de8be9659865e6ad38",
+  "tested_source_sha": "6fbd6b1a97ff1f0e31c5e3d1b18d18c685c2a690",
+  "headless_run": 52415829024,
+  "headless_conclusion": "success",
+  "fresh_headless_reports": 8,
+  "accepted_bundle_sha256": "b324592e61ab318e6baee82fdafd36166a0146819d2ecfee34dc725973bc53a7",
+  "notes_sha256": "8a1c1fd5cd9124b97ef9577a967e31b93de985b21d0af73b27467633a854de82",
+  "full_headless_entries": 286,
+  "unit_tests_per_os": 166,
+  "full_graphical_acceptance": false,
+  "exact_build_headless_only_exception": true,
+  "public_downloads_verified": true,
+  "assets": [
+    {
+      "filename": "wwpg-0.2.17-dev.cee120.1.jar",
+      "sha256": "961224d1523eb6baac4e4fbf90389d62246b690706630248bf41daa75cd31f86",
+      "bytes": 5246944,
+      "url": "https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/download/0.2.17-dev.cee120.1/wwpg-0.2.17-dev.cee120.1.jar",
+      "asset_id": 962581994,
+      "uploader": "Cha0sArbiter",
+      "download_verified": true
+    },
+    {
+      "filename": "wwpg-0.2.17-dev.cee120.1-example-worlds.zip",
+      "sha256": "8eaab1c1e079d4cb41628612698451183ee7d3616fd0f90d51a1df155987d375",
+      "bytes": 2045063,
+      "url": "https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/download/0.2.17-dev.cee120.1/wwpg-0.2.17-dev.cee120.1-example-worlds.zip",
+      "asset_id": 962581984,
+      "uploader": "Cha0sArbiter",
+      "download_verified": true
+    },
+    {
+      "filename": "wwpg-0.2.17-dev.cee120.1-developer-sdk.zip",
+      "sha256": "1703e8ca8281efd8b8d8e58098529bcd77498e235944497b9a19729b319e00e9",
+      "bytes": 1094879,
+      "url": "https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/download/0.2.17-dev.cee120.1/wwpg-0.2.17-dev.cee120.1-developer-sdk.zip",
+      "asset_id": 962581991,
+      "uploader": "Cha0sArbiter",
+      "download_verified": true
+    },
+    {
+      "filename": "wwpg-0.2.17-dev.cee120.1-verification.zip",
+      "sha256": "b324592e61ab318e6baee82fdafd36166a0146819d2ecfee34dc725973bc53a7",
+      "bytes": 181406454,
+      "url": "https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/download/0.2.17-dev.cee120.1/wwpg-0.2.17-dev.cee120.1-verification.zip",
+      "asset_id": 962581996,
+      "uploader": "Cha0sArbiter",
+      "download_verified": true
+    },
+    {
+      "filename": "wwpg-0.2.17-dev.cee120.1-checksums.txt",
+      "sha256": "43180c63c36169529e2293accb19fe2e5a736f069da4163b7e8cdcf061f9fdcf",
+      "bytes": 422,
+      "url": "https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/download/0.2.17-dev.cee120.1/wwpg-0.2.17-dev.cee120.1-checksums.txt",
+      "asset_id": 962581986,
+      "uploader": "Cha0sArbiter",
+      "download_verified": true
+    }
+  ]
+}

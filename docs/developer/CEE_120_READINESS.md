@@ -1,11 +1,22 @@
 # CEE 1.2 development readiness
 
-Current candidate: `0.2.17-dev.cee120.1`, integrating stable 0.2.17 (`fe6d8d5`).
+Current alpha: `0.2.17-dev.cee120.1`, integrating stable 0.2.17 (`fe6d8d5`).
 Runtime: CEE 1.2.0-132 / PG 0.6.2 / NeoForge 21.1.268. The requested full
 headless campaign passed against one GitHub-built frozen candidate. Graphical
 acceptance was not run; the owner approved the notes, publication and an
 exact-build headless-only alpha exception. Earlier records below retain
 their original sources, hashes and outcomes.
+
+## Published alpha: 0.2.17-dev.cee120.1
+
+Published with the approved 195-word notes and exact-build headless-only
+exception. The immutable tag source is `b59dd0b9242e6232b879b4de8be9659865e6ad38`;
+the tested runtime remains `6fbd6b1a97ff1f0e31c5e3d1b18d18c685c2a690`.
+All five public downloads were downloaded again and verified byte-for-byte.
+Author and uploader are `Cha0sArbiter`. See the
+[release record](../../release/0.2.17-dev.cee120.1/README.md) for the receipt and
+hashes. Publication ran focused tooling/packaging checks and reused the retained
+full headless evidence; no gameplay or graphical acceptance was relaunched.
 
 ## 0.2.17 full headless acceptance
 
