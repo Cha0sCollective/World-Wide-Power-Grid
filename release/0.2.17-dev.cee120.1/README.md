@@ -1,6 +1,6 @@
-# CEE 1.2 alpha candidate: 0.2.17-dev.cee120.1
+# Approved CEE 1.2 alpha: 0.2.17-dev.cee120.1
 
-Unpublished, prepared for review. Integrates stable 0.2.17 (`fe6d8d5`) while
+Approved for publication through the five-download publisher. Integrates stable 0.2.17 (`fe6d8d5`) while
 retaining CEE 1.2.0-132 compatibility, PG 0.6.2 and NeoForge 21.1.268.
 Modernized 0.142.0 remains optional; minimum SDK compilation stays CEE 1.1.3.
 
@@ -34,10 +34,10 @@ compiled API 1.0.0, independently checked SDK and preserved process evidence.
 All 93 focused packaging/tooling checks passed: six companion-packaging,
 49 separated-suite, 14 CEE campaign and 24 release-process checks. Their
 unchanged tool sources are retained for package review without rerunning them.
-The [proposed notes](release-notes.md) follow stable 0.2.17's three highlights.
-Graphical acceptance has not been run. This candidate needs approval of its
-notes and an exact-build headless-only alpha exception before publication.
-Earlier alpha exceptions do not apply. No GitHub draft or tag has been created.
+The [approved notes](release-notes.md) follow stable 0.2.17's three highlights.
+Graphical acceptance has not been run. The owner approved these exact notes,
+publication and a headless-only alpha exception for this build. Publication
+is being prepared separately from the preserved review-only candidate.
 
 Frozen inputs and original evidence remain under `local/headless-0217-1/`.
 The earlier local packaging setup failed before Gradle started because the
@@ -62,3 +62,11 @@ The proposed notes contain 195 words and three highlights. SDK documentation
 was frozen from 62b88c00180c84e7b0ec5e683dfe5d9115ed50eb; the
 tested runtime remains the source named above. No full or graphical rerun was
 launched for review packaging. No GitHub draft or tag exists for this candidate.
+
+## Exact-build approval
+
+those notes look good, i approve the headless-only alpha exception for this exact build, go ahead and publish 0.2.17-dev.cee120.1
+
+The original review layout and candidate archive retain their historical
+unapproved state. Publication will use a separate accepted bundle after the
+exact-build gate reparses the full preserved cohort and approves grouping.

@@ -3,7 +3,8 @@
 Current candidate: `0.2.17-dev.cee120.1`, integrating stable 0.2.17 (`fe6d8d5`).
 Runtime: CEE 1.2.0-132 / PG 0.6.2 / NeoForge 21.1.268. The requested full
 headless campaign passed against one GitHub-built frozen candidate. Graphical
-acceptance and release approval remain separate. Earlier records below retain
+acceptance was not run; the owner approved the notes, publication and an
+exact-build headless-only alpha exception. Earlier records below retain
 their original sources, hashes and outcomes.
 
 ## 0.2.17 full headless acceptance
@@ -30,8 +31,8 @@ No new Modernized performance benchmark or graphical pass is claimed.
 
 Preserved source, frozen inputs, original workflow results, loaded-input audits,
 eight portable reports and three freshly tested exports are under
-`local/headless-0217-1/`. Release review uses these exact files. No publication,
-release tag or graphical exception is authorized by this result.
+`local/headless-0217-1/`. Release review uses these exact files. The headless result alone authorizes no release; the owner separately
+approved publication and the exact-build graphical exception.
 
 ## Historical 0.2.16 preparation and acceptance
 

@@ -1,13 +1,13 @@
 # Install and try WWPG
 
-The current development candidate is **`0.2.17-dev.cee120.1`**, integrating
-the 0.2.17 Modernized trough, panel, chaseway and gear-cell improvements with
-CEE 1.2.0-132 / PG 0.6.2 on NeoForge 21.1.268. All 286 required headless entries passed across
-Windows/Linux and both solvers. It is unpublished and prepared for review.
-Graphical acceptance has not been run; earlier graphical exceptions remain
-attached to their named builds.
+The current CEE 1.2 alpha is **`0.2.17-dev.cee120.1`**, integrating the
+0.2.17 Modernized trough, panel, chaseway and gear-cell improvements with
+CEE 1.2.0-132 / PG 0.6.2 on NeoForge 21.1.268. All 286 required headless entries
+passed across Windows/Linux and both solvers. Graphical acceptance has not
+been run; the owner approved a headless-only exception for this exact build.
+[Release downloads](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.17-dev.cee120.1).
 
-The latest published CEE 1.2 alpha is **`0.2.16-dev.cee120.1`**, integrating the
+The previous CEE 1.2 alpha is **`0.2.16-dev.cee120.1`**, integrating the
 0.2.16 Modernized terminal-preparation changes with CEE 1.2.0-132 / PG 0.6.2
 on NeoForge 21.1.268. All 286 required headless entries are verified across
 Windows/Linux and both solvers. Graphical acceptance has not been run; the
@@ -34,7 +34,7 @@ alpha exception for this exact build.
 
 WWPG lets stationary equipment from **Create: Electro Energetics (CEE)** and **Power Grid (PG)** share power and wires. You can run mixed factories, use either mod's handheld meters, and control equipment with panels and circuit boards.
 
-This guide targets the unpublished **`0.2.17-dev.cee120.1`** candidate for
+This guide targets the **`0.2.17-dev.cee120.1`** alpha for
 CEE **1.2.0-132**. Use the supplied gameplay jar and copies of your saves.
 The [readiness record](developer/CEE_120_READINESS.md) records this candidate's
 passing full headless campaign and exact inputs. Graphical acceptance remains

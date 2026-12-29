@@ -95,6 +95,15 @@ reparses original execution identities, both OS preparations (164 JVM tests each
 actual runtime inputs and approved notes. Only graphical acceptance is excepted;
 older gates and published releases remain unchanged.
 
+The owner approved the notes, publication and a **headless-only alpha
+exception** for `0.2.17-dev.cee120.1`, exact player SHA256
+`961224d1523eb6baac4e4fbf90389d62246b690706630248bf41daa75cd31f86`.
+`release_alpha_0217_exception.py` locks the player, companion, SDK, exact fresh
+286-entry cohort from run 52415829024, 166 passing JVM tests per OS, actual
+CEE 132 / PG 0.6.2 and platform-specific runtime hashes, three tested/reopened
+exports and approved notes. Only graphical acceptance is excepted; earlier
+exact-build gates and published evidence remain unchanged.
+
 Full-suite runs require an explicit user request, including the end-of-day
 run. During development, check the changed area. A release that changes only
 the runtime's version metadata may reuse preserved passing full acceptance:

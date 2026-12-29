@@ -1,11 +1,12 @@
 # Changelog
 
-## Unreleased: 0.2.17-dev.cee120.1
+## [0.2.17-dev.cee120.1](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.17-dev.cee120.1)
 
 - Integrate the 0.2.17 Modernized trough/panel lookup and chaseway/gear-cell
   layout improvements while retaining CEE 1.2 wiring, contact and transformer fixes.
-- Target CEE 1.2.0-132 / PG 0.6.2 / NeoForge 21.1.268. Verification is separate
-  from stable 0.2.17 and earlier alpha acceptance.
+- Target CEE 1.2.0-132 / PG 0.6.2 / NeoForge 21.1.268. All 286 headless entries
+  passed, with 166 JVM tests per OS and independent SDK checks. The owner approved
+  a headless-only exception for this exact alpha; earlier records remain unchanged.
 
 ## [0.2.16-dev.cee120.1](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.16-dev.cee120.1)
 
