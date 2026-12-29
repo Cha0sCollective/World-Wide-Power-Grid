@@ -2,8 +2,9 @@
 
 The current development candidate is **`0.2.17-dev.cee120.1`**, integrating
 the 0.2.17 Modernized trough, panel, chaseway and gear-cell improvements with
-CEE 1.2.0-132 / PG 0.6.2 on NeoForge 21.1.268. It is unpublished and has
-separate verification. Earlier acceptance and graphical exceptions remain
+CEE 1.2.0-132 / PG 0.6.2 on NeoForge 21.1.268. All 286 required headless entries passed across
+Windows/Linux and both solvers. It is unpublished and prepared for review.
+Graphical acceptance has not been run; earlier graphical exceptions remain
 attached to their named builds.
 
 The latest published CEE 1.2 alpha is **`0.2.16-dev.cee120.1`**, integrating the

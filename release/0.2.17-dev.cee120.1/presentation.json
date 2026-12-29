@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "repository": "Cha0sCollective/World-Wide-Power-Grid",
+  "documentation_ref": "0.2.17-dev.cee120.1",
+  "summary": "Updated experimental alpha for CEE 1.2.0 build 132, based on WWPG 0.2.17. Reduces server stalls when players wire or edit Power Grid Modernized equipment. All 286 required headless entries passed. Graphical acceptance has not been run.",
+  "changes": [
+    "Wire troughs, breaker panels and control assemblies avoid repeated controller lookups during electrical updates.",
+    "Chaseways and gear cells reuse fixed terminal layouts while connections and readings stay live.",
+    "These changes apply to Modernized 0.142.0 with Power Grid 0.6.2. No configuration changes are needed."
+  ],
+  "installation": "Use Minecraft 1.21.1, NeoForge 21.1.268, Java 21, Create 6.0.10, CEE 1.21.1-1.2.0-132, Power Grid 0.6.2 and Architectury 13.0.12. Set PG multiTicks to 16. Match server and client mod versions. The combined Stationary Yard requires CC:Tweaked 1.121.0 and Pinout 0.2.1.",
+  "optional_installation": "The combined Stationary Yard requires CC:Tweaked 1.121.0 and Pinout 0.2.1. Graphical acceptance has not been run. Publication and an exact-build headless-only alpha exception require approval."
+}

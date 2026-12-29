@@ -8,6 +8,13 @@ Use the [installation guide](../docs/INSTALL.md) to choose the dependencies and
 world downloads for WWPG 0.2.17. This directory records what shipped and which
 checks passed.
 
+## CEE 1.2 candidate: 0.2.17-dev.cee120.1
+
+[Review record](0.2.17-dev.cee120.1/README.md). Integrates stable 0.2.17.
+All 286 required headless entries passed in the explicitly requested GitHub
+campaign, with 166 JVM tests per OS and independent SDK checks. This candidate
+is unpublished and has no graphical exception.
+
 ## CEE 1.2 alpha: 0.2.16-dev.cee120.1
 
 [Downloads](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.16-dev.cee120.1)

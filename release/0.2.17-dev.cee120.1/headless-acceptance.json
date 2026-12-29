@@ -1,0 +1,324 @@
+{
+  "schema": 1,
+  "version": "0.2.17-dev.cee120.1",
+  "source_sha": "6fbd6b1a97ff1f0e31c5e3d1b18d18c685c2a690",
+  "run": 52415829024,
+  "url": "https://github.com/Cha0sCollective/World-Wide-Power-Grid/actions/runs/52415829024",
+  "workflow_conclusion": "success",
+  "full_headless_entries": 286,
+  "unit_tests_per_os": 166,
+  "full_graphical_acceptance": false,
+  "publication_authorized": false,
+  "artifacts": {
+    "runtime": {
+      "path": "G:\\WWPG\\local\\cee-120-readiness\\local\\headless-0217-1\\canonical\\frozen\\wwpg-0.2.17-dev.cee120.1.jar",
+      "sha256": "961224d1523eb6baac4e4fbf90389d62246b690706630248bf41daa75cd31f86",
+      "bytes": 5246944
+    },
+    "api": {
+      "path": "G:\\WWPG\\local\\cee-120-readiness\\local\\headless-0217-1\\canonical\\frozen\\wwpg-api-1.0.0.jar",
+      "sha256": "a75b5fe80b58778b8fb871031fb60c829ff7f05d78880e1b8f5ae9eac5af8892",
+      "bytes": 50143
+    },
+    "cee_api": {
+      "path": "G:\\WWPG\\local\\cee-120-readiness\\local\\headless-0217-1\\canonical\\frozen\\wwpg-cee-api-1.0.0.jar",
+      "sha256": "d5792f888ddd4b72ef127d7dcfe8948ed2dcdcf9002f196ae974b8364dd3360a",
+      "bytes": 8793
+    },
+    "example": {
+      "path": "G:\\WWPG\\local\\cee-120-readiness\\local\\headless-0217-1\\canonical\\frozen\\wwpg-api-example-1.0.0.jar",
+      "sha256": "17ef99aa7fb06acab09efb67badd3b27aff30250167049177d952ee86b46fcef",
+      "bytes": 52081
+    },
+    "upstream_example": {
+      "path": "G:\\WWPG\\local\\cee-120-readiness\\local\\headless-0217-1\\canonical\\frozen\\wwpg-upstream-api-example-1.0.0.jar",
+      "sha256": "4a412dcc1bdc887b267588aa1f75b397403f9ce72aa1afa8076dec7b52aaa9b6",
+      "bytes": 45830
+    },
+    "reference": {
+      "path": "G:\\WWPG\\local\\cee-120-readiness\\local\\headless-0217-1\\canonical\\frozen\\wwpg-0.2.17-dev.cee120.1-upstream-reference-tests.jar",
+      "sha256": "4cd11df329e30f18f45b8fcedaae3a17db06fbbdd75407c96764ff1506bee879",
+      "bytes": 5249588
+    },
+    "gametest": {
+      "path": "G:\\WWPG\\local\\cee-120-readiness\\local\\headless-0217-1\\canonical\\frozen\\wwpg-0.2.17-dev.cee120.1-gametests.jar",
+      "sha256": "b67208048ba264868698526c583dda7de45e16242110a0fab473569d8cde16cd",
+      "bytes": 1602872
+    },
+    "computercraft": {
+      "path": "G:\\WWPG\\local\\cee-120-readiness\\local\\headless-0217-1\\canonical\\frozen\\cc-tweaked-1.21.1-forge-1.121.0.jar",
+      "sha256": "bf8dd119701560ea60085cf8c1076d32ffc99a1be5f8b99f6f3b174a88a208f8",
+      "bytes": 3209662,
+      "mod_id": "computercraft",
+      "version": "1.121.0"
+    },
+    "pinout": {
+      "path": "G:\\WWPG\\local\\cee-120-readiness\\local\\headless-0217-1\\canonical\\frozen\\pinout-0.2.1.jar",
+      "sha256": "d31c19c3c8aefb512922bf8086146127cad7ef9100d929a8fddcc2ab133fdd4a",
+      "bytes": 29769,
+      "mod_id": "pinout",
+      "version": "0.2.1"
+    },
+    "gauged": {
+      "path": "G:\\WWPG\\local\\cee-120-readiness\\local\\headless-0217-1\\canonical\\frozen\\gauged_wires-2.2.0.jar",
+      "sha256": "070870134990b09388f99b65fbcd7f3eaa3793acc20c1acf962e9547ad78b6f9",
+      "bytes": 405304,
+      "mod_id": "gauged_wires",
+      "version": "2.2.0"
+    },
+    "power_components": {
+      "path": "G:\\WWPG\\local\\cee-120-readiness\\local\\headless-0217-1\\canonical\\frozen\\power-components-1.3.0.jar",
+      "sha256": "73a130d1144f52fb94e6d7ed70c89692a2f7b7ad0476a4cfb81cde47a40261fd",
+      "bytes": 165724,
+      "mod_id": "moregrid",
+      "version": "1.3.0"
+    },
+    "cee_runtime": {
+      "path": "G:\\WWPG\\local\\cee-120-readiness\\local\\headless-0217-1\\canonical\\frozen\\electroenergetics-1.21.1-1.2.0-132.jar",
+      "sha256": "71916b60d3eb000b2b766b410e6dc5af58dbf3f1ff7da40080f3ee8d950393d7",
+      "bytes": 4931638
+    }
+  },
+  "actual_loaded_inputs": {
+    "windows-latest/NATIVE/BASE": {
+      "wwpg": {
+        "version": "0.2.17-dev.cee120.1",
+        "sha256": "961224d1523eb6baac4e4fbf90389d62246b690706630248bf41daa75cd31f86"
+      },
+      "wwpg_tests": {
+        "version": "0.2.17-dev.cee120.1",
+        "sha256": "b67208048ba264868698526c583dda7de45e16242110a0fab473569d8cde16cd"
+      },
+      "electroenergetics": {
+        "version": "1.21.1-1.2.0-132",
+        "sha256": "71916b60d3eb000b2b766b410e6dc5af58dbf3f1ff7da40080f3ee8d950393d7"
+      },
+      "powergrid": {
+        "version": "0.6.2",
+        "sha256": "e40d67a874431925d502af88e85064883c67936cfd689033d7df560cffcf19e7"
+      },
+      "neoforge": {
+        "version": "21.1.268",
+        "sha256": "87410f8bab3e7381f2e4318bd5ee0f07ac91d5fcc86eb6521a31fc07352783e2"
+      },
+      "create": {
+        "version": "6.0.10",
+        "sha256": "ef87fe5709f1ba1f5b8bb20a2925b5afb4669e178fd6d8bf10c167759eefe37a"
+      },
+      "architectury": {
+        "version": "13.0.12",
+        "sha256": "aa558d884c9d35399bf5471e042d6be30c32e4a1cf0a5d06a4480ad49dba3ac0"
+      }
+    },
+    "windows-latest/JAVA/ADDONS": {
+      "wwpg": {
+        "version": "0.2.17-dev.cee120.1",
+        "sha256": "961224d1523eb6baac4e4fbf90389d62246b690706630248bf41daa75cd31f86"
+      },
+      "wwpg_tests": {
+        "version": "0.2.17-dev.cee120.1",
+        "sha256": "b67208048ba264868698526c583dda7de45e16242110a0fab473569d8cde16cd"
+      },
+      "electroenergetics": {
+        "version": "1.21.1-1.2.0-132",
+        "sha256": "71916b60d3eb000b2b766b410e6dc5af58dbf3f1ff7da40080f3ee8d950393d7"
+      },
+      "powergrid": {
+        "version": "0.6.2",
+        "sha256": "e40d67a874431925d502af88e85064883c67936cfd689033d7df560cffcf19e7"
+      },
+      "neoforge": {
+        "version": "21.1.268",
+        "sha256": "87410f8bab3e7381f2e4318bd5ee0f07ac91d5fcc86eb6521a31fc07352783e2"
+      },
+      "create": {
+        "version": "6.0.10",
+        "sha256": "ef87fe5709f1ba1f5b8bb20a2925b5afb4669e178fd6d8bf10c167759eefe37a"
+      },
+      "architectury": {
+        "version": "13.0.12",
+        "sha256": "aa558d884c9d35399bf5471e042d6be30c32e4a1cf0a5d06a4480ad49dba3ac0"
+      }
+    },
+    "ubuntu-24.04/JAVA/BASE": {
+      "wwpg": {
+        "version": "0.2.17-dev.cee120.1",
+        "sha256": "961224d1523eb6baac4e4fbf90389d62246b690706630248bf41daa75cd31f86"
+      },
+      "wwpg_tests": {
+        "version": "0.2.17-dev.cee120.1",
+        "sha256": "b67208048ba264868698526c583dda7de45e16242110a0fab473569d8cde16cd"
+      },
+      "electroenergetics": {
+        "version": "1.21.1-1.2.0-132",
+        "sha256": "71916b60d3eb000b2b766b410e6dc5af58dbf3f1ff7da40080f3ee8d950393d7"
+      },
+      "powergrid": {
+        "version": "0.6.2",
+        "sha256": "e40d67a874431925d502af88e85064883c67936cfd689033d7df560cffcf19e7"
+      },
+      "neoforge": {
+        "version": "21.1.268",
+        "sha256": "942ce53f94223902a8f91f438129518ed5645594f760e722b99909a6281230d7"
+      },
+      "create": {
+        "version": "6.0.10",
+        "sha256": "ef87fe5709f1ba1f5b8bb20a2925b5afb4669e178fd6d8bf10c167759eefe37a"
+      },
+      "architectury": {
+        "version": "13.0.12",
+        "sha256": "aa558d884c9d35399bf5471e042d6be30c32e4a1cf0a5d06a4480ad49dba3ac0"
+      }
+    },
+    "windows-latest/NATIVE/ADDONS": {
+      "wwpg": {
+        "version": "0.2.17-dev.cee120.1",
+        "sha256": "961224d1523eb6baac4e4fbf90389d62246b690706630248bf41daa75cd31f86"
+      },
+      "wwpg_tests": {
+        "version": "0.2.17-dev.cee120.1",
+        "sha256": "b67208048ba264868698526c583dda7de45e16242110a0fab473569d8cde16cd"
+      },
+      "electroenergetics": {
+        "version": "1.21.1-1.2.0-132",
+        "sha256": "71916b60d3eb000b2b766b410e6dc5af58dbf3f1ff7da40080f3ee8d950393d7"
+      },
+      "powergrid": {
+        "version": "0.6.2",
+        "sha256": "e40d67a874431925d502af88e85064883c67936cfd689033d7df560cffcf19e7"
+      },
+      "neoforge": {
+        "version": "21.1.268",
+        "sha256": "87410f8bab3e7381f2e4318bd5ee0f07ac91d5fcc86eb6521a31fc07352783e2"
+      },
+      "create": {
+        "version": "6.0.10",
+        "sha256": "ef87fe5709f1ba1f5b8bb20a2925b5afb4669e178fd6d8bf10c167759eefe37a"
+      },
+      "architectury": {
+        "version": "13.0.12",
+        "sha256": "aa558d884c9d35399bf5471e042d6be30c32e4a1cf0a5d06a4480ad49dba3ac0"
+      }
+    },
+    "ubuntu-24.04/NATIVE/ADDONS": {
+      "wwpg": {
+        "version": "0.2.17-dev.cee120.1",
+        "sha256": "961224d1523eb6baac4e4fbf90389d62246b690706630248bf41daa75cd31f86"
+      },
+      "wwpg_tests": {
+        "version": "0.2.17-dev.cee120.1",
+        "sha256": "b67208048ba264868698526c583dda7de45e16242110a0fab473569d8cde16cd"
+      },
+      "electroenergetics": {
+        "version": "1.21.1-1.2.0-132",
+        "sha256": "71916b60d3eb000b2b766b410e6dc5af58dbf3f1ff7da40080f3ee8d950393d7"
+      },
+      "powergrid": {
+        "version": "0.6.2",
+        "sha256": "e40d67a874431925d502af88e85064883c67936cfd689033d7df560cffcf19e7"
+      },
+      "neoforge": {
+        "version": "21.1.268",
+        "sha256": "942ce53f94223902a8f91f438129518ed5645594f760e722b99909a6281230d7"
+      },
+      "create": {
+        "version": "6.0.10",
+        "sha256": "ef87fe5709f1ba1f5b8bb20a2925b5afb4669e178fd6d8bf10c167759eefe37a"
+      },
+      "architectury": {
+        "version": "13.0.12",
+        "sha256": "aa558d884c9d35399bf5471e042d6be30c32e4a1cf0a5d06a4480ad49dba3ac0"
+      }
+    },
+    "ubuntu-24.04/JAVA/ADDONS": {
+      "wwpg": {
+        "version": "0.2.17-dev.cee120.1",
+        "sha256": "961224d1523eb6baac4e4fbf90389d62246b690706630248bf41daa75cd31f86"
+      },
+      "wwpg_tests": {
+        "version": "0.2.17-dev.cee120.1",
+        "sha256": "b67208048ba264868698526c583dda7de45e16242110a0fab473569d8cde16cd"
+      },
+      "electroenergetics": {
+        "version": "1.21.1-1.2.0-132",
+        "sha256": "71916b60d3eb000b2b766b410e6dc5af58dbf3f1ff7da40080f3ee8d950393d7"
+      },
+      "powergrid": {
+        "version": "0.6.2",
+        "sha256": "e40d67a874431925d502af88e85064883c67936cfd689033d7df560cffcf19e7"
+      },
+      "neoforge": {
+        "version": "21.1.268",
+        "sha256": "942ce53f94223902a8f91f438129518ed5645594f760e722b99909a6281230d7"
+      },
+      "create": {
+        "version": "6.0.10",
+        "sha256": "ef87fe5709f1ba1f5b8bb20a2925b5afb4669e178fd6d8bf10c167759eefe37a"
+      },
+      "architectury": {
+        "version": "13.0.12",
+        "sha256": "aa558d884c9d35399bf5471e042d6be30c32e4a1cf0a5d06a4480ad49dba3ac0"
+      }
+    },
+    "windows-latest/JAVA/BASE": {
+      "wwpg": {
+        "version": "0.2.17-dev.cee120.1",
+        "sha256": "961224d1523eb6baac4e4fbf90389d62246b690706630248bf41daa75cd31f86"
+      },
+      "wwpg_tests": {
+        "version": "0.2.17-dev.cee120.1",
+        "sha256": "b67208048ba264868698526c583dda7de45e16242110a0fab473569d8cde16cd"
+      },
+      "electroenergetics": {
+        "version": "1.21.1-1.2.0-132",
+        "sha256": "71916b60d3eb000b2b766b410e6dc5af58dbf3f1ff7da40080f3ee8d950393d7"
+      },
+      "powergrid": {
+        "version": "0.6.2",
+        "sha256": "e40d67a874431925d502af88e85064883c67936cfd689033d7df560cffcf19e7"
+      },
+      "neoforge": {
+        "version": "21.1.268",
+        "sha256": "87410f8bab3e7381f2e4318bd5ee0f07ac91d5fcc86eb6521a31fc07352783e2"
+      },
+      "create": {
+        "version": "6.0.10",
+        "sha256": "ef87fe5709f1ba1f5b8bb20a2925b5afb4669e178fd6d8bf10c167759eefe37a"
+      },
+      "architectury": {
+        "version": "13.0.12",
+        "sha256": "aa558d884c9d35399bf5471e042d6be30c32e4a1cf0a5d06a4480ad49dba3ac0"
+      }
+    },
+    "ubuntu-24.04/NATIVE/BASE": {
+      "wwpg": {
+        "version": "0.2.17-dev.cee120.1",
+        "sha256": "961224d1523eb6baac4e4fbf90389d62246b690706630248bf41daa75cd31f86"
+      },
+      "wwpg_tests": {
+        "version": "0.2.17-dev.cee120.1",
+        "sha256": "b67208048ba264868698526c583dda7de45e16242110a0fab473569d8cde16cd"
+      },
+      "electroenergetics": {
+        "version": "1.21.1-1.2.0-132",
+        "sha256": "71916b60d3eb000b2b766b410e6dc5af58dbf3f1ff7da40080f3ee8d950393d7"
+      },
+      "powergrid": {
+        "version": "0.6.2",
+        "sha256": "e40d67a874431925d502af88e85064883c67936cfd689033d7df560cffcf19e7"
+      },
+      "neoforge": {
+        "version": "21.1.268",
+        "sha256": "942ce53f94223902a8f91f438129518ed5645594f760e722b99909a6281230d7"
+      },
+      "create": {
+        "version": "6.0.10",
+        "sha256": "ef87fe5709f1ba1f5b8bb20a2925b5afb4669e178fd6d8bf10c167759eefe37a"
+      },
+      "architectury": {
+        "version": "13.0.12",
+        "sha256": "aa558d884c9d35399bf5471e042d6be30c32e4a1cf0a5d06a4480ad49dba3ac0"
+      }
+    }
+  }
+}

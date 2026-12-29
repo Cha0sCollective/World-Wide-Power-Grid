@@ -2,9 +2,36 @@
 
 Current candidate: `0.2.17-dev.cee120.1`, integrating stable 0.2.17 (`fe6d8d5`).
 Runtime: CEE 1.2.0-132 / PG 0.6.2 / NeoForge 21.1.268. The requested full
-headless campaign will freeze this candidate after local packaging. Graphical
+headless campaign passed against one GitHub-built frozen candidate. Graphical
 acceptance and release approval remain separate. Earlier records below retain
 their original sources, hashes and outcomes.
+
+## 0.2.17 full headless acceptance
+
+[GitHub run 52415829024](https://github.com/Cha0sCollective/World-Wide-Power-Grid/actions/runs/52415829024) passed all 286 required entries
+across Windows/Linux, Native/Java and BASE/ADDONS. Both operating systems passed
+166 JVM tests and independent extracted-SDK checks. The unchanged strict
+validator reparses every captured process, cold lifecycle, exact export and
+archive reopen. Runtime source: `6fbd6b1a97ff1f0e31c5e3d1b18d18c685c2a690`.
+
+Player SHA256: `961224d1523eb6baac4e4fbf90389d62246b690706630248bf41daa75cd31f86`.
+Companion SHA256: `b67208048ba264868698526c583dda7de45e16242110a0fab473569d8cde16cd`.
+The packaged CI jars were downloaded byte-for-byte to `build/libs` and frozen
+under `local/baseline-0217/frozen/`; this is not an independent local rebuild.
+Only version metadata and NativeApiReadings classes differ from the .16 alpha.
+CEE 1.2 compatibility classes and native binaries retain their bytes.
+
+Actual loading was checked on CEE 1.21.1-1.2.0-132, PG 0.6.2, NeoForge
+21.1.268, Create 6.0.10 and Architectury 13.0.12. Applicable ADDONS checks used
+the current catalog inputs. Modernized 0.142.0 is not installed by the ordinary
+full matrix; its inherited implementation and JVM regressions match stable
+0.2.17, whose separate Modernized observations retain their original scope.
+No new Modernized performance benchmark or graphical pass is claimed.
+
+Preserved source, frozen inputs, original workflow results, loaded-input audits,
+eight portable reports and three freshly tested exports are under
+`local/headless-0217-1/`. Release review uses these exact files. No publication,
+release tag or graphical exception is authorized by this result.
 
 ## Historical 0.2.16 preparation and acceptance
 

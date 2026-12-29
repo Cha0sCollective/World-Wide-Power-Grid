@@ -2,8 +2,9 @@
 
 The current development candidate is **`0.2.17-dev.cee120.1`**, integrating
 the 0.2.17 Modernized trough, panel, chaseway and gear-cell improvements with
-CEE 1.2.0-132 / PG 0.6.2 on NeoForge 21.1.268. It is unpublished and has
-separate verification. Earlier acceptance and graphical exceptions remain
+CEE 1.2.0-132 / PG 0.6.2 on NeoForge 21.1.268. All 286 required headless entries passed across
+Windows/Linux and both solvers. It is unpublished and prepared for review.
+Graphical acceptance has not been run; earlier graphical exceptions remain
 attached to their named builds.
 
 The latest published CEE 1.2 alpha is **`0.2.16-dev.cee120.1`**, integrating the
@@ -36,7 +37,7 @@ WWPG lets stationary equipment from **Create: Electro Energetics (CEE)** and **P
 This guide targets the unpublished **`0.2.17-dev.cee120.1`** candidate for
 CEE **1.2.0-132**. Use the supplied gameplay jar and copies of your saves.
 The [readiness record](developer/CEE_120_READINESS.md) records this candidate's
-exact inputs and verification. Full headless and graphical acceptance remain
+passing full headless campaign and exact inputs. Graphical acceptance remains
 pending for this candidate.
 
 The [published `.12` alpha guide](https://github.com/Cha0sCollective/World-Wide-Power-Grid/blob/0.2.12-dev.cee120.1/docs/INSTALL.md)
@@ -112,7 +113,7 @@ WWPG loads its verified engine from a checksum-named folder inside `.pg-native` 
 | Windows | x86-64 with AVX2 |
 | Linux | x86-64 with AVX2; release testing uses Ubuntu 24.04. Other distributions remain unverified. |
 
-PG can also calculate power with its Java engine, and both engines are supported. Both engines require separate acceptance for this candidate; earlier results remain attached to their named releases. An operator can use `/wwpg` to check which one actually loaded. Selecting `NATIVE` in the file does not guarantee that your system can run it.
+PG can also calculate power with its Java engine, and both engines are supported. Both engines passed this candidate's full headless campaign; earlier results remain attached to their named releases. An operator can use `/wwpg` to check which one actually loaded. Selecting `NATIVE` in the file does not guarantee that your system can run it.
 
 ## Wires and tools
 

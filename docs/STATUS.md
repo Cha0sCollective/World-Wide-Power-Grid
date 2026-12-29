@@ -2,8 +2,9 @@
 
 The current development candidate is **`0.2.17-dev.cee120.1`**, integrating
 the 0.2.17 Modernized trough, panel, chaseway and gear-cell improvements with
-CEE 1.2.0-132 / PG 0.6.2 on NeoForge 21.1.268. It is unpublished and has
-separate verification. Earlier acceptance and graphical exceptions remain
+CEE 1.2.0-132 / PG 0.6.2 on NeoForge 21.1.268. All 286 required headless entries passed across
+Windows/Linux and both solvers. It is unpublished and prepared for review.
+Graphical acceptance has not been run; earlier graphical exceptions remain
 attached to their named builds.
 
 The latest published CEE 1.2 alpha is **`0.2.16-dev.cee120.1`**, integrating the
@@ -43,7 +44,7 @@ The previous [.3 alpha prerelease](https://github.com/Cha0sCollective/World-Wide
 The published [.8 alpha](../release/0.2.10-dev.cee120.8/README.md) retains its
 original identity and acceptance scope.
 
-**WWPG 0.2.16** reduces repeated terminal preparation for Modernized 0.142.0 / PG 0.6.2 conduit boxes, breaker panels and wire troughs. Connections and readings remain live. Extension API **1.0.0** is unchanged.
+**WWPG 0.2.17** reduces repeated controller lookups for Modernized 0.142.0 / PG 0.6.2 troughs, panels and control assemblies, and reuses fixed chaseway and gear-cell layouts. Connections and readings remain live. Extension API **1.0.0** is unchanged.
 
 ## What works
 
@@ -79,7 +80,7 @@ a repaired device. The [developer contract](EXTENSION_API.md) explains those rul
 
 ## Current release checks
 
-The stable 0.2.17 release on CEE 1.1.5 passed 258 headless entries and 12 Windows graphical scenarios, with separate Modernized checks. These results remain separate from this CEE 1.2 candidate. Its full headless campaign and graphical acceptance remain pending.
+The stable 0.2.17 release on CEE 1.1.5 passed 258 headless entries and 12 Windows graphical scenarios, with separate Modernized checks. These results remain separate from this CEE 1.2 candidate. Its own 286-entry full headless campaign passed; graphical acceptance remains pending.
 
 The [0.2.17 acceptance record](../release/0.2.17/ACCEPTANCE.md) records the
 frozen source, tested artifacts and exact world exports. The

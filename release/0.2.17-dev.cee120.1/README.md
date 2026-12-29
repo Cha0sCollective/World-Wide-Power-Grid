@@ -1,0 +1,48 @@
+# CEE 1.2 alpha candidate: 0.2.17-dev.cee120.1
+
+Unpublished, prepared for review. Integrates stable 0.2.17 (`fe6d8d5`) while
+retaining CEE 1.2.0-132 compatibility, PG 0.6.2 and NeoForge 21.1.268.
+Modernized 0.142.0 remains optional; minimum SDK compilation stays CEE 1.1.3.
+
+[GitHub full headless run](https://github.com/Cha0sCollective/World-Wide-Power-Grid/actions/runs/52415829024) passed all 286 required entries
+across Windows/Linux, Native/Java and BASE/ADDONS. Both OS preparations passed
+166 JVM tests and independent extracted-SDK checks. Every required report and
+exact world archive/reopen was checked by the unchanged strict validator.
+See [acceptance identities](headless-acceptance.json).
+
+Tested source: `6fbd6b1a97ff1f0e31c5e3d1b18d18c685c2a690`.
+Player SHA256: `961224d1523eb6baac4e4fbf90389d62246b690706630248bf41daa75cd31f86`.
+Companion SHA256: `b67208048ba264868698526c583dda7de45e16242110a0fab473569d8cde16cd`.
+
+The player and companion were built and frozen by GitHub, then downloaded to
+`build/libs` and independently preserved under `local/baseline-0217/frozen/`.
+They are not described as a fresh local rebuild. Both APIs and both example mods
+are byte-identical to the .16 alpha; the companion differs only in version
+metadata. Relative to the .16 player,
+only version metadata and NativeApiReadings classes changed. All CEE 1.2
+compatibility classes, native libraries and other resources retain their bytes.
+
+Actual process inputs use CEE 1.21.1-1.2.0-132, PG 0.6.2, NeoForge 21.1.268,
+Create 6.0.10 and Architectury 13.0.12, plus the catalog's applicable ADDONS
+inputs. The ordinary full matrix does not install Modernized. The inherited
+Modernized implementation and its JVM regressions match stable 0.2.17; that
+release's separate focused observations are not relabeled as new CEE 132 tests
+or a performance guarantee.
+
+The review packages contain the exact fresh Yard and Workshop exports,
+compiled API 1.0.0, independently checked SDK and preserved process evidence.
+All 93 focused packaging/tooling checks passed: six companion-packaging,
+49 separated-suite, 14 CEE campaign and 24 release-process checks. Their
+unchanged tool sources are retained for package review without rerunning them.
+The [proposed notes](release-notes.md) follow stable 0.2.17's three highlights.
+Graphical acceptance has not been run. This candidate needs approval of its
+notes and an exact-build headless-only alpha exception before publication.
+Earlier alpha exceptions do not apply. No GitHub draft or tag has been created.
+
+Frozen inputs and original evidence remain under `local/headless-0217-1/`.
+The earlier local packaging setup failed before Gradle started because the
+Windows wrapper path was malformed; that failed attempt remains preserved.
+The subsequent pending local queue was stopped before a new run began so the
+workstation's other archive-managed check could continue. GitHub packaged and
+tested the exact candidate instead. A local monitor TLS timeout was retried
+against the same GitHub run; no acceptance rerun or old-result reuse occurred.
