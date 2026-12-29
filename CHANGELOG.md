@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased: 0.2.17-dev.cee120.1
+
+- Integrate the 0.2.17 Modernized trough/panel lookup and chaseway/gear-cell
+  layout improvements while retaining CEE 1.2 wiring, contact and transformer fixes.
+- Target CEE 1.2.0-132 / PG 0.6.2 / NeoForge 21.1.268. Verification is separate
+  from stable 0.2.17 and earlier alpha acceptance.
+
 ## [0.2.16-dev.cee120.1](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.16-dev.cee120.1)
 
 - Integrate the 0.2.16 Modernized terminal-preparation optimization while retaining
@@ -17,6 +24,16 @@
   with 164 JVM tests per OS and independent SDK checks. The owner approved
   a headless-only alpha exception for this exact build. Older alpha acceptance
   remains attached to each published build.
+
+## 0.2.17
+
+- Reduce server stalls when wiring or editing long Power Grid Modernized
+  troughs, breaker panels and control assemblies. WWPG now checks populated
+  terminal positions without repeatedly looking up the same controller.
+- Reuse fixed terminal layouts for chaseways and gear cells. Connections,
+  controller ownership and electrical readings still update live.
+- These optimizations apply to Modernized 0.142.0 with Power Grid 0.6.2.
+  Modernized remains optional. No save, solver or configuration changes are needed.
 
 ## 0.2.16
 

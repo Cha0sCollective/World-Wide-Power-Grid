@@ -1,6 +1,12 @@
 # Install and try WWPG
 
-The current CEE 1.2 alpha is **`0.2.16-dev.cee120.1`**, integrating the
+The current development candidate is **`0.2.17-dev.cee120.1`**, integrating
+the 0.2.17 Modernized trough, panel, chaseway and gear-cell improvements with
+CEE 1.2.0-132 / PG 0.6.2 on NeoForge 21.1.268. It is unpublished and has
+separate verification. Earlier acceptance and graphical exceptions remain
+attached to their named builds.
+
+The latest published CEE 1.2 alpha is **`0.2.16-dev.cee120.1`**, integrating the
 0.2.16 Modernized terminal-preparation changes with CEE 1.2.0-132 / PG 0.6.2
 on NeoForge 21.1.268. All 286 required headless entries are verified across
 Windows/Linux and both solvers. Graphical acceptance has not been run; the
@@ -27,16 +33,16 @@ alpha exception for this exact build.
 
 WWPG lets stationary equipment from **Create: Electro Energetics (CEE)** and **Power Grid (PG)** share power and wires. You can run mixed factories, use either mod's handheld meters, and control equipment with panels and circuit boards.
 
-This guide targets the **`0.2.16-dev.cee120.1`** alpha for
+This guide targets the unpublished **`0.2.17-dev.cee120.1`** candidate for
 CEE **1.2.0-132**. Use the supplied gameplay jar and copies of your saves.
 The [readiness record](developer/CEE_120_READINESS.md) records this candidate's
-passing full headless suite and separate Modernized checks. Graphical acceptance
-remains pending.
+exact inputs and verification. Full headless and graphical acceptance remain
+pending for this candidate.
 
 The [published `.12` alpha guide](https://github.com/Cha0sCollective/World-Wide-Power-Grid/blob/0.2.12-dev.cee120.1/docs/INSTALL.md)
 retains its NeoForge 21.1.262 / CC:Tweaked 1.120.2 inputs and 286-job result.
-WWPG 0.2.16 is the stable release for CEE 1.1.5; use its
-[stable installation guide](https://github.com/Cha0sCollective/World-Wide-Power-Grid/blob/0.2.16/docs/INSTALL.md)
+WWPG 0.2.17 is the stable release for CEE 1.1.5; use its
+[stable installation guide](https://github.com/Cha0sCollective/World-Wide-Power-Grid/blob/0.2.17/docs/INSTALL.md)
 for ordinary play. See [supported content](SUPPORT.md).
 
 ## Required versions
@@ -51,7 +57,7 @@ Use this development dependency set, with the same mod versions on the server an
 | Create: Electro Energetics | 1.21.1-1.2.0-132 |
 | Power Grid | Minecraft 1.21.1, 0.6.2 |
 | Architectury API | NeoForge 13.0.12 |
-| WWPG | 0.2.16-dev.cee120.1 |
+| WWPG | 0.2.17-dev.cee120.1 |
 
 Power Dock 0.3.0-preview and Sable 2.0.5 are optional for moving connectors.
 The published `.8` alpha's wire-coordinate checks also cover CEE 1.1.3 and 1.1.4; those are
@@ -106,7 +112,7 @@ WWPG loads its verified engine from a checksum-named folder inside `.pg-native` 
 | Windows | x86-64 with AVX2 |
 | Linux | x86-64 with AVX2; release testing uses Ubuntu 24.04. Other distributions remain unverified. |
 
-PG can also calculate power with its Java engine, and both engines are supported. Both engines passed this candidate's full headless suite; earlier results remain attached to their named releases. An operator can use `/wwpg` to check which one actually loaded. Selecting `NATIVE` in the file does not guarantee that your system can run it.
+PG can also calculate power with its Java engine, and both engines are supported. Both engines require separate acceptance for this candidate; earlier results remain attached to their named releases. An operator can use `/wwpg` to check which one actually loaded. Selecting `NATIVE` in the file does not guarantee that your system can run it.
 
 ## Wires and tools
 
@@ -201,7 +207,7 @@ In the pinned CEE 1.1.3 tests, the creative battery's AC mode produces a 20 Hz w
 
 ## Optional CIO and Sable compatibility
 
-WWPG 0.2.16 retains support for the verified CIO 0.1.240-experimental inverter. Connect its
+WWPG 0.2.17 retains support for the verified CIO 0.1.240-experimental inverter. Connect its
 labelled DC input and AC outputs with the usual tools; its native controls still
 apply. Redundant CIO grid couplers stay physically saved but do not transfer
 power. Replace them with direct wiring when updating a build; see

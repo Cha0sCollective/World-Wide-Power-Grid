@@ -1,5 +1,13 @@
 # CEE 1.2 development readiness
 
+Current candidate: `0.2.17-dev.cee120.1`, integrating stable 0.2.17 (`fe6d8d5`).
+Runtime: CEE 1.2.0-132 / PG 0.6.2 / NeoForge 21.1.268. The requested full
+headless campaign will freeze this candidate after local packaging. Graphical
+acceptance and release approval remain separate. Earlier records below retain
+their original sources, hashes and outcomes.
+
+## Historical 0.2.16 preparation and acceptance
+
 The current candidate is `0.2.16-dev.cee120.1`, integrating the published
 0.2.16 release baseline `91061aa` (tag `7e6ff6b`) with the CEE 1.2 compatibility
 implementations. It targets CEE 1.2.0-132 / PG 0.6.2 / NeoForge 21.1.268.

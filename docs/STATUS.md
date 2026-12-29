@@ -1,6 +1,12 @@
 # Current status
 
-The current CEE 1.2 alpha is **`0.2.16-dev.cee120.1`**, integrating the
+The current development candidate is **`0.2.17-dev.cee120.1`**, integrating
+the 0.2.17 Modernized trough, panel, chaseway and gear-cell improvements with
+CEE 1.2.0-132 / PG 0.6.2 on NeoForge 21.1.268. It is unpublished and has
+separate verification. Earlier acceptance and graphical exceptions remain
+attached to their named builds.
+
+The latest published CEE 1.2 alpha is **`0.2.16-dev.cee120.1`**, integrating the
 0.2.16 Modernized terminal-preparation changes with CEE 1.2.0-132 / PG 0.6.2
 on NeoForge 21.1.268. All 286 required headless entries are verified across
 Windows/Linux and both solvers. Graphical acceptance has not been run; the
@@ -30,8 +36,8 @@ Windows/Linux and both solvers. Graphical acceptance is pending. Its
 [release record](../release/0.2.12-dev.cee120.1/README.md) preserves the exact
 source, artifact hashes, approved graphical exception and publication receipt.
 
-This branch develops **0.2.16-dev.cee120.1** for CEE 1.2.0-132. It integrates
-the stable 0.2.16 baseline, but does not inherit stable acceptance evidence.
+This branch develops **0.2.17-dev.cee120.1** for CEE 1.2.0-132. It integrates
+the stable 0.2.17 baseline, but does not inherit stable acceptance evidence.
 The [development installation guide](INSTALL.md) lists its requirements.
 The previous [.3 alpha prerelease](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.11-dev.cee120.3) uses the exact jar that passed 40 focused server checks per solver; full headless and graphical acceptance remain uncompleted.
 The published [.8 alpha](../release/0.2.10-dev.cee120.8/README.md) retains its
@@ -73,9 +79,9 @@ a repaired device. The [developer contract](EXTENSION_API.md) explains those rul
 
 ## Current release checks
 
-The stable 0.2.16 release on CEE 1.1.5 reuses 258 passing headless entries and 12 Windows graphical scenarios, with separate Modernized checks. These results remain separate from this CEE 1.2 candidate, which passed its own 286-entry full headless suite and separate Modernized checks. Its graphical lane remains pending.
+The stable 0.2.17 release on CEE 1.1.5 passed 258 headless entries and 12 Windows graphical scenarios, with separate Modernized checks. These results remain separate from this CEE 1.2 candidate. Its full headless campaign and graphical acceptance remain pending.
 
-The [0.2.16 acceptance record](../release/0.2.16/ACCEPTANCE.md) records the
+The [0.2.17 acceptance record](../release/0.2.17/ACCEPTANCE.md) records the
 frozen source, tested artifacts and exact world exports. The
 [0.2.8 acceptance record](../release/0.2.8/ACCEPTANCE.md) retains its historical
 Windows Native/BASE sparse-panel timeout and passing continuation.
