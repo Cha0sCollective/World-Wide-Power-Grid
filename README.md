@@ -1,6 +1,6 @@
-# World-Wide Power Grid · Pivot 5.12 Sustained + Yard
+# World-Wide Power Grid · Pivot 5.12 Sustained + Yard.2
 
-**Experimental development branch** · [Solver notes and build instructions](tools/experimental/pivot5/README.md) · [Stable branch](https://github.com/Cha0sCollective/World-Wide-Power-Grid/tree/main) · [Latest stable download](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/latest)
+**Experimental development branch** · [What changed](docs/experimental/PIVOT.md) · [Build instructions](tools/experimental/pivot5/README.md) · [Stable branch](https://github.com/Cha0sCollective/World-Wide-Power-Grid/tree/main) · [Latest stable download](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/latest)
 
 This branch tracks work on transistor switching, sparse matrix solves and restoring large electrical networks. This snapshot is `0.2.17-experimental-pivot5.12-sustained-yard.2`, based on WWPG 0.2.17. The first Yard.2 snapshot included Pivot 4.11k on Linux. Use the [native hashes](tools/experimental/pivot5/README.md#identify-the-native-build) to distinguish builds.
 
@@ -11,6 +11,12 @@ This branch tracks work on transistor switching, sparse matrix solves and restor
 | Java | Power Grid's Java solver with the branch's integration changes |
 
 Both native libraries require AVX2. To test Pivot 5.12, select Native and use a **copy of your world**. Install only one WWPG jar in the test instance. This build uses the same mod ID as stable WWPG.
+
+## Explore the experimental branch
+
+- [Try the gameplay changes](docs/experimental/PIVOT.md) in a copied world. Check switching, battery charging, energy measurement and mixed wiring.
+- [Follow a circuit through Pivot](docs/experimental/PIVOT_SOLVER.md) from device updates through matrix reduction, parallel factorization, convergence recovery and restoration. Each stage links to the source and describes its safeguards.
+- [Compare benchmarks and review open issues](docs/experimental/PIVOT_RESULTS.md) on Windows and Linux. The results separate live server measurements on the yard, cooled inverter and calculator from recorded circuit replays and earlier experiments.
 
 Experimental builds will use distinct prerelease tags when ready. The guides and acceptance records below describe the stable 0.2.17 release.
 

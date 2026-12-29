@@ -24,6 +24,10 @@ The [Linux worker pool](native/c/linux_pool.h) uses the CPU affinity visible to 
 
 ## Where to review the changes
 
+Start with the [gameplay changes and checks](../../../docs/experimental/PIVOT.md).
+The [implementation guide](../../../docs/experimental/PIVOT_SOLVER.md) explains how the electrical data moves through each stage, when the shortcuts apply and what forces a fallback.
+The [results and limitations](../../../docs/experimental/PIVOT_RESULTS.md) cover both native platforms and separate earlier prototypes from the current snapshot.
+
 - [Nonlinear recovery](native/c/solver.c) follows electrical progress during difficult switching events. It can shorten a trial that would erase sustained progress and return to ordinary Newton steps. The final equation check still applies.
 - [Sparse factorization](native/c/refactor_klu.c) and [nested ordering](native/c/nested.h) reduce and reorder eligible matrices. Independent column groups can use up to eight threads total, including the caller. Networks share a bounded pool. A serial path remains available when the work or available capacity does not justify parallelism.
 - [Device model generation](model.gradle) uses a [build-time extractor](../c76/ExtractPointMath.java) with the pinned PG 0.6.2 jar. Gradle checks the generated transistor and diode arithmetic against the snapshot's class hash and field layout. The extractor stays out of the gameplay jar.
@@ -38,7 +42,7 @@ Earlier focused Windows Native runs used the 14,650-node yard, 16 substeps, PG 0
 | Startup and reload session | 10,207 accepted calls, one successful PG warm-up and zero convergence failures across 10,208 calls |
 | Separate instrumented restoration | 2,158 of 6,200 eligible walks skipped, avoiding 10,574,200 endpoint visits. The other 4,042 used the full traversal. |
 
-The warm-up counts only when PG consumes its pending warm-up step. The restoration counts measure work avoided. The guard has a cost of its own, and these counts alone cannot predict sustained TPS. These runs do not establish results for other worlds or Linux.
+The warm-up counts only when PG consumes its pending warm-up step. The restoration counts measure work avoided. The guard has a cost of its own, and these counts alone cannot predict sustained TPS. For actual tick times see the later [live dedicated-server comparison](../../../docs/experimental/PIVOT_RESULTS.md#live-dedicated-server-comparison).
 
 ## Rebuild the native code
 

@@ -1,5 +1,14 @@
 # Documentation
 
+## Experimental branch
+
+For **Pivot 5.12 Sustained + Yard.2**, start with the [changes from stable and gameplay checks](experimental/PIVOT.md).
+See [how the solver works](experimental/PIVOT_SOLVER.md) for the implementation,
+[benchmarks and open issues](experimental/PIVOT_RESULTS.md) for measured results,
+and [build instructions and native hashes](../tools/experimental/pivot5/README.md) to identify a jar.
+
+## Stable reference
+
 These guides describe **WWPG 0.2.17**, its supported stationary factories and
 **extension API 1.0.0**.
 Start with the page that matches what you want to do. The [circuit library](CIRCUIT_LIBRARY.md)
