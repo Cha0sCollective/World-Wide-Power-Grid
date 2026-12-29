@@ -1,9 +1,9 @@
 WWPG experimental Pivot 5.12 Sustained + Yard.2
-This experimental build is based on WWPG 0.2.17. Windows x86-64 Native
-uses Pivot 5.12 Sustained. Linux x86-64 Native retains Pivot 4.11k.
+This experimental build is based on WWPG 0.2.17. Windows and Linux
+x86-64 Native use Pivot 5.12 Sustained with guarded Yard.2 restoration.
 Both native builds require AVX2. This mod replaces WWPG and uses its mod ID.
 
-The experimental native sources modify Power Grid's solver. The Windows KLU
+The experimental native sources modify Power Grid's solver. The shared KLU
 kernel was modified for guarded nested ordering on 20 December 2026.
 The offline arithmetic extractor derives transistor and diode calculations
 from Power Grid 0.6.2 by Patryk3211, under the Apache License 2.0.

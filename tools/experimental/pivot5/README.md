@@ -2,14 +2,25 @@
 
 [Experimental branch](../../../README.md) · [Stable WWPG](https://github.com/Cha0sCollective/World-Wide-Power-Grid/tree/main) · [Compare the source with 0.2.17](https://github.com/Cha0sCollective/World-Wide-Power-Grid/compare/0.2.17...dev/experimental-pivot)
 
-This is the development snapshot `0.2.17-experimental-pivot5.12-sustained-yard.2`. It combines the Windows Pivot solver with the large-network restoration changes on top of WWPG 0.2.17. The stable release's acceptance record covers the stable build only.
+This is the development snapshot `0.2.17-experimental-pivot5.12-sustained-yard.2`. It combines the Pivot solver for Windows and Linux with the large-network restoration changes on top of WWPG 0.2.17. The stable release's acceptance record covers the stable build only.
 
 ## Try the snapshot
 
 1. Check out `dev/experimental-pivot` in a clean directory. With JDK 21, run `.\gradlew.bat jar` on Windows or `./gradlew jar` on Linux from the repository root. The Gradle build uses the checked-in native libraries.
 2. Create a separate Minecraft 1.21.1 instance using the [WWPG installation guide](../../../docs/INSTALL.md). Use Power Grid 0.6.2. Install `build/libs/wwpg-0.2.17-experimental-pivot5.12-sustained-yard.2.jar` as the only WWPG jar. Keep a separate copy of the original save.
-3. For Pivot 5.12 use Windows x86-64 with AVX2, select Native in Power Grid and start with 16 electrical substeps. Confirm that the mod list shows **World-Wide Power Grid (Pivot5 Gameplay Test)** and check the server log for the active backend. Linux x86-64 Native still uses Pivot 4.11k and requires AVX2. Selecting Java exercises a different solver.
+3. Use Windows or Linux x86-64 with AVX2. Linux also requires glibc 2.35 or newer. Select Native in Power Grid and start with 16 electrical substeps. Confirm that the mod list shows **World-Wide Power Grid (Pivot5 Gameplay Test)** and check the server log for the active backend. Selecting Java exercises a different solver.
 4. Try switching a load, saving and reloading, then disconnecting and reconnecting it. Check both the device response and meter readings. Include the build, OS, backend, dependency versions, substep count and reproduction steps with any report. To return to stable, open the original instance and save.
+
+## Identify the native build
+
+Both platforms use the same numerical sources. The log line containing `Loaded guarded PG native solver` includes the SHA-256 in the directory name. Match it to the platform below. This distinguishes this build from the initial Yard.2 snapshot, whose Linux hash started with `472aa349`.
+
+| Platform | Native library SHA-256 |
+| --- | --- |
+| Windows | `8d9ab69c70721562a35d3793174d1602ccace9f0e2fc29f14a6d33f464cddd24` |
+| Linux | `d9cbe17c5d98bc7b415f3ce91f1489b635b6e0624f62968d0529deba2ba74600` |
+
+The [Linux worker pool](native/c/linux_pool.h) uses the CPU affinity visible to the solver thread at startup. With one CPU or an unavailable pool, factorization runs on the calling thread. Each matrix owns its own work buffers. The caller drains its callbacks before reusing those buffers, and the final client joins the workers.
 
 ## Where to review the changes
 
@@ -43,7 +54,25 @@ python3 tools/experimental/pivot5/native/build_windows.py \
   --output "$PWD/build/pivot5-windows"
 ```
 
-The builder verifies the DLL against the recorded hash. For the retained Linux build see [linux.py](../pivot4/native/linux.py) and [its inputs](../pivot4/native/linux-inputs.json). See the [experimental notice](../../../src/main/resources/META-INF/WWPG-EXPERIMENTAL-KLU.txt) and [third-party licenses](../../native/prebuilt/licenses/).
+The Windows builder verifies the DLL against the recorded hash. For Linux, [build_linux.py](native/build_linux.py) uses the same source map and modified KLU kernel. It reuses the [Linux dependency hashes](../pivot4/native/linux-inputs.json) and the earlier platform adaptations for timing and optional equation capture. The recorded build uses GCC 11.4 on Ubuntu 22.04 and a Linux JDK 21.
+
+```sh
+python3 -B tools/experimental/pivot5/native/build_linux.py \
+  --native "$NATIVE_BUILD" --suite "$SUITESPARSE" --jdk "$JDK" \
+  --out "$PWD/build/pivot5-linux"
+cmp build/pivot5-linux/libpowergridNative7.so tools/native/prebuilt/linux/libpowergridNative7.so
+cmp build/pivot5-linux/manifest.json tools/native/prebuilt/linux/manifest.json
+```
+
+To check Linux worker startup, cancellation and shutdown independently of the game, run the [pool test](tests/linux_pool_test.c) from the repository root. Run it with three or more CPUs available to exercise partial thread creation failure. Use `taskset` with a single allowed CPU to check the serial fallback.
+
+```sh
+mkdir -p build
+gcc -std=gnu11 -O2 -Wall -Werror -pthread tools/experimental/pivot5/tests/linux_pool_test.c -o build/linux-pool-test
+build/linux-pool-test
+```
+
+See the [experimental notice](../../../src/main/resources/META-INF/WWPG-EXPERIMENTAL-KLU.txt) and [third-party licenses](../../native/prebuilt/licenses/).
 
 ## Future prereleases
 

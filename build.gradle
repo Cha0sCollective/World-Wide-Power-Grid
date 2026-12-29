@@ -413,7 +413,7 @@ tasks.register('prepareGuardedPgNative') {
                     throw new GradleException("Guarded ${platform} native input changed; rebuild: ${path}")
             }
             def pivotHash = [windows: '8d9ab69c70721562a35d3793174d1602ccace9f0e2fc29f14a6d33f464cddd24',
-                             linux: '472aa349e6753cb822f0f8e8cbe1756cce5701301768aa684dc4a07d58aaf636']
+                             linux: 'd9cbe17c5d98bc7b415f3ce91f1489b635b6e0624f62968d0529deba2ba74600']
             if (manifest.sha256 != pivotHash[platform])
                 throw new GradleException("Unexpected native solver for the experimental Pivot branch on $platform")
             copy { from binary; into destination.get().dir(platform) }

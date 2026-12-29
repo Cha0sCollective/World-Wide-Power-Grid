@@ -1,9 +1,36 @@
-#define _WIN32_WINNT 0x0601
 /* Experimental guarded numeric refactor. Recompute coefficients on every call;
    fresh pivoting remains the fallback. No stale factors or relaxed PG criteria. */
+#ifdef _WIN32
+#define _WIN32_WINNT 0x0601
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
 #include <windows.h>
+#define tree_ms GetTickCount64
+#define tree_yield SwitchToThread
+#define tree_stamp LARGE_INTEGER
+#define tree_now QueryPerformanceCounter
+#define tree_hz QueryPerformanceFrequency
+#define tree_counter(x) ((x).QuadPart)
+#else
+#include <pthread.h>
+#include <sched.h>
+#include <stdint.h>
+#include <time.h>
+typedef uint64_t tree_stamp;
+static inline void tree_now(tree_stamp *stamp){
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC,&ts);
+    *stamp=(uint64_t)ts.tv_sec*UINT64_C(1000000000)+ts.tv_nsec;
+}
+static inline void tree_hz(tree_stamp *freq){*freq=UINT64_C(1000000000);}
+static inline uint64_t tree_ms(void){
+    tree_stamp stamp;
+    tree_now(&stamp);
+    return stamp/1000000;
+}
+#define tree_yield sched_yield
+#define tree_counter(x) (x)
+#endif
 #define wwpg_klu_factor wwpg_klu_full_factor
 #define wwpg_klu_solve wwpg_klu_original_solve
 #include "live_klu.c"
@@ -38,11 +65,8 @@ __declspec(dllexport) int wwpg_refactor_matrix_stats(sparsematrix_t *matrix,uint
 #define PARTS 8
 #define TREE_RECORD 1
 #include <limits.h>
-/* Local Win64 experiment. Compile a partition from the actual validated
+/* Compile a partition from the actual validated
  * pivoted U. Keep complete eight-column strips; order within a lane is fixed. */
-#define WIN32_LEAN_AND_MEAN
-#define NOMINMAX
-#include <windows.h>
 typedef struct tree_team tree_team;
 static void tree_close(tree_team *t);
 typedef struct {
@@ -61,7 +85,11 @@ struct tree_team {
     size_t bytes;
     int split,end,private_tasks,private_roots;
     unsigned epoch;
+#ifdef _WIN32
     PTP_WORK jobs;
+#else
+    int attached,active_jobs;
+#endif
     _Atomic int next_lane,next_queue;
     _Atomic int cancelled;
     _Atomic int next;
@@ -71,17 +99,23 @@ struct tree_team {
     tree_lane lanes[PARTS];
     uint64_t calls,leases[PARTS],helpers,replays,numeric,wraps;
 };
-/* One private Windows pool per loaded solver library. Its clients have
+/* One private pool per loaded solver library. Its clients have
  * independent factors, scratch and work objects. Only helpers are shared.
  * The lender never waits for a free CPU. The unfunded path is simple3. */
 enum { TREE_REPLAY=1, TREE_NUMERIC=2 };
 typedef struct {
+#ifdef _WIN32
     PTP_POOL handle;
+#else
+    pthread_t threads[PARTS-1];
+#endif
     unsigned users;
     int slots;
     _Atomic int running, peak;
 } worker_pool;
+#ifdef _WIN32
 static SRWLOCK service_lock=SRWLOCK_INIT;
+#endif
 static worker_pool service;
 static void tree_max(_Atomic int *a,int k){
     int old=atomic_load_explicit(a,memory_order_relaxed);
@@ -104,19 +138,21 @@ static _Atomic int injected;
  * stops and the owner drains the work before rebuilding from scratch. */
 static int tree_spin(tree_team *t,int col){
     unsigned spins=0;
-    ULONGLONG then=GetTickCount64();
+    uint64_t then=tree_ms();
     while(atomic_load_explicit(&t->published[col],memory_order_acquire)!=t->epoch){
         if(atomic_load_explicit(&t->cancelled,memory_order_acquire))return 0;
         _mm_pause();
         if(++spins==1024){
-            if(GetTickCount64()-then>=64){
+            if(tree_ms()-then>=64){
                 tree_cancel(t,TREE_REPLAY);return 0;
             }
-            SwitchToThread();spins=0;
+            tree_yield();spins=0;
         }
     }
     return 1;
 }
+static void report_budget(void);
+#ifdef _WIN32
 static void CALLBACK tree_callback(PTP_CALLBACK_INSTANCE ignored,PVOID raw,PTP_WORK work);
 static int tree_attach(tree_team *t){
     DWORD_PTR mask,system;
@@ -145,7 +181,6 @@ done:
     ReleaseSRWLockExclusive(&service_lock);
     return t->jobs!=NULL;
 }
-static void report_budget(void);
 static void tree_detach(tree_team *t){
     if(!t->jobs)return;
     /* All submissions are drained in the submitting factor call. */
@@ -161,49 +196,69 @@ static void tree_detach(tree_team *t){
     }
     ReleaseSRWLockExclusive(&service_lock);
 }
+#else
+#include "linux_pool.h"
+#endif
 /* Account for external solver calls as well as worker callbacks.
  * Never wait for another caller to finish a tick. If a helper has already
  * taken an incoming caller's slot it will release it at the end of this
  * numerical refactor, without any JNI callback or game lock. */
+#ifdef _WIN32
 static SRWLOCK budget_lock=SRWLOCK_INIT;
 static CONDITION_VARIABLE returned=CONDITION_VARIABLE_INIT;
+#define budget_acquire() AcquireSRWLockExclusive(&budget_lock)
+#define budget_release() ReleaseSRWLockExclusive(&budget_lock)
+#define budget_wait() SleepConditionVariableSRW(&returned,&budget_lock,2,0)
+#define budget_wake() WakeAllConditionVariable(&returned)
+#else
+static pthread_mutex_t budget_lock=PTHREAD_MUTEX_INITIALIZER;
+static pthread_cond_t returned=PTHREAD_COND_INITIALIZER;
+#define budget_acquire() pthread_mutex_lock(&budget_lock)
+#define budget_release() pthread_mutex_unlock(&budget_lock)
+#define budget_wait() pthread_cond_wait(&returned,&budget_lock)
+#define budget_wake() pthread_cond_broadcast(&returned)
+#endif
 static int admitted,waiting,loaned,ceiling,high_water,max_admitted;
 static uint64_t waits,wait_ns;
 static _Thread_local int local_depth;
 void tree_enter(void){
     if(local_depth++)return;
-    AcquireSRWLockExclusive(&budget_lock);
+    budget_acquire();
     if(!ceiling){
+#ifdef _WIN32
         DWORD_PTR m,z;
         ceiling=GetProcessAffinityMask(GetCurrentProcess(),&m,&z)?__builtin_popcountll((unsigned long long)m):1;
+#else
+        ceiling=linux_cpu_limit();
+#endif
         if(ceiling<1)ceiling=1;
         if(ceiling>PARTS)ceiling=PARTS;
     }
     waiting++;
     if(loaned && admitted+loaned>=ceiling){
-        LARGE_INTEGER a,b,f;QueryPerformanceCounter(&a);
+        tree_stamp a,b,f;tree_now(&a);
         while(loaned && admitted+loaned>=ceiling)
-            SleepConditionVariableSRW(&returned,&budget_lock,2,0);
-        QueryPerformanceCounter(&b);QueryPerformanceFrequency(&f);
-        waits++;wait_ns+=(uint64_t)((double)(b.QuadPart-a.QuadPart)*1.e9/f.QuadPart);
+            budget_wait();
+        tree_now(&b);tree_hz(&f);
+        waits++;wait_ns+=(uint64_t)((double)(tree_counter(b)-tree_counter(a))*1.e9/tree_counter(f));
     }
     waiting--;admitted++;
     /* External callers are not created here. If upstream already exceeds
        the cap, refuse all helpers until demand falls. */
     if(admitted>max_admitted)max_admitted=admitted;
     if(admitted+loaned>high_water)high_water=admitted+loaned;
-    ReleaseSRWLockExclusive(&budget_lock);
+    budget_release();
 }
 void tree_exit(void){
     if(--local_depth)return;
-    AcquireSRWLockExclusive(&budget_lock);
+    budget_acquire();
     admitted--;
-    if(waiting)WakeAllConditionVariable(&returned);
-    ReleaseSRWLockExclusive(&budget_lock);
+    if(waiting)budget_wake();
+    budget_release();
 }
 static int tree_borrow(void){
     if(!local_depth)return 0;
-    AcquireSRWLockExclusive(&budget_lock);
+    budget_acquire();
     int available=ceiling-admitted-loaned;
     int take=0;
     if(!waiting && available>0){
@@ -213,21 +268,21 @@ static int tree_borrow(void){
         loaned+=take;
         if(admitted+loaned>high_water)high_water=admitted+loaned;
     }
-    ReleaseSRWLockExclusive(&budget_lock);
+    budget_release();
     return take;
 }
 static void tree_give_back(int count){
-    AcquireSRWLockExclusive(&budget_lock);
+    budget_acquire();
     loaned-=count;
-    if(waiting)WakeAllConditionVariable(&returned);
-    ReleaseSRWLockExclusive(&budget_lock);
+    if(waiting)budget_wake();
+    budget_release();
 }
 static void report_budget(void){
 #ifdef TREE_RECORD
-    AcquireSRWLockExclusive(&budget_lock);
+    budget_acquire();
     fprintf(stderr,"Budget %d %d %d %d %llu %llu\n",ceiling,high_water,max_admitted,loaned,
         (unsigned long long)waits,(unsigned long long)wait_ns);
-    ReleaseSRWLockExclusive(&budget_lock);
+    budget_release();
 #endif
 }
 
@@ -607,8 +662,12 @@ static void tree_execute(tree_lane *l){
 fail:
     tree_cancel(t,TREE_NUMERIC);
 }
+#ifdef _WIN32
 static void CALLBACK tree_callback(PTP_CALLBACK_INSTANCE ignored,PVOID raw,PTP_WORK work){
     tree_team *t=raw;
+#else
+static void tree_callback(tree_team *t){
+#endif
     int lane=atomic_fetch_add_explicit(&t->next_lane,1,memory_order_relaxed);
     int active=atomic_fetch_add(&service.running,1)+1;
     tree_max(&service.peak,active);
@@ -676,9 +735,15 @@ static int tree_run(tree_team *t){
     atomic_store(&t->next,t->split);
     atomic_store(&t->next_lane,1);
     atomic_store(&t->next_queue,0);
+#ifdef _WIN32
     if(!lab("nohelpers"))for(int i=0;i<count;i++)SubmitThreadpoolWork(t->jobs);
     tree_execute(t->lanes);
     WaitForThreadpoolWorkCallbacks(t->jobs,TRUE);
+#else
+    if(!lab("nohelpers"))linux_submit(t,count);
+    tree_execute(t->lanes);
+    linux_drain(t);
+#endif
     t->helpers+=(uint64_t)(atomic_load(&t->next_lane)-1);
     tree_give_back(count);
     int status=atomic_load(&t->cancelled);

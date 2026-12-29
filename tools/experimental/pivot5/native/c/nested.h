@@ -73,7 +73,7 @@ static int ng_try(sparsematrix_t *m){
     if(w->base_work<1500000)return 0;
     size_t scratch=ng_space(n,nz)+(size_t)n*sizeof(int),total=scratch+(size_t)n;
     if(ng_inject("memory")||!reserve_bytes(total))return 0;
-    LARGE_INTEGER t0,t1,freq;QueryPerformanceFrequency(&freq);QueryPerformanceCounter(&t0);
+    tree_stamp t0,t1,freq;tree_hz(&freq);tree_now(&t0);
     void *pool=malloc(scratch);
     unsigned char *z=malloc((size_t)n);
     klu_symbolic *s=NULL;klu_numeric *v=NULL;
@@ -99,8 +99,8 @@ out:
     if(s)klu_free_symbolic(&s,c);
     free(z);free(pool);atomic_fetch_sub(&reserved,w->zones?scratch:total);
     c->status=KLU_OK;
-    QueryPerformanceCounter(&t1);
-    w->plan_us=(uint64_t)((t1.QuadPart-t0.QuadPart)*1.e6/freq.QuadPart);
+    tree_now(&t1);
+    w->plan_us=(uint64_t)((tree_counter(t1)-tree_counter(t0))*1.e6/tree_counter(freq));
     return w->zones!=NULL;
 }
 /* A failed factor attempt never changes a published result. Retain the same
