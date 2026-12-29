@@ -1,9 +1,10 @@
 package org.cha0scollective.wwpg.experimental;
 
-import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.BitSet;
 import java.util.Collections;
-import java.util.IdentityHashMap;
 import java.util.Set;
+import np.PointScope;
 import org.cha0scollective.wwpg.WorldWidePowerGrid;
 import org.cha0scollective.wwpg.bridge.PropertyCurrentSourceWire;
 import org.cha0scollective.wwpg.bridge.RestorationCoordinator;
@@ -48,7 +49,7 @@ public final class PlainWireBatch implements IMultiHooks {
     private static long propertyContributions, propertyScalarFallbacks;
     private static int largestPlainBatch, largestPropertyBatch;
     private final ElectricalNetwork network;
-    private final AbstractElectricWire[] hooks;
+    private final IMultiHooks[] hooks;
     // 0: original callback, 1: plain wire, 2: exact CEE property-source stamp.
     private final byte[] kinds;
     private final int[] first, second, rows;
@@ -60,19 +61,25 @@ public final class PlainWireBatch implements IMultiHooks {
 
     private PlainWireBatch(ElectricalNetwork network, Set<IMultiHooks> original) {
         this.network = network;
-        hooks = new AbstractElectricWire[original.size()];
+        hooks = new IMultiHooks[original.size()];
         kinds = new byte[hooks.length];
         first = new int[hooks.length];
         second = new int[hooks.length];
-        var nodeIds = new IdentityHashMap<IElectricNode, Integer>();
-        var unique = new ArrayList<IElectricNode>();
+        var used = new BitSet();
         boolean safe = network.getClass() == ElectricalNetwork.class
                 || network.getClass() == GraphedElectricalNetwork.class;
         var solver = ((ElectricalNetworkAccessor) network).wwpg$solver();
         safe &= solver != null && (solver.getClass() == JavaMNA.class || solver.getClass() == NativeMNA.class);
         int index = 0, plainCount = 0, propertyCount = 0;
         for (var hook : original) {
+            if (!safe) break;
             Class<?> type = hook.getClass();
+            // The two audited energy observers only read solved values. Keep their
+            // callbacks in PG order without disabling batching on the entire grid.
+            if (type == PgTickPower.BatterySource.class || type == PgTickPower.MeterShunt.class) {
+                hooks[index++] = hook;
+                continue;
+            }
             boolean plain = type == ElectricWire.class || type == TransmissionLine.class;
             boolean property = type == PropertyCurrentSourceWire.class;
             // These exact classes inherit the pure aggregation callback. Their
@@ -91,15 +98,31 @@ public final class PlainWireBatch implements IMultiHooks {
             // The final WWPG stamp inherits I = V * G. Its injected source
             // current belongs to RHS preparation, not its power formula.
             else if (property && PROPERTIES_ENABLED) { kinds[index] = 2; propertyCount++; }
-            first[index] = intern(wire.getNode1(), nodeIds, unique);
-            second[index] = intern(wire.getNode2(), nodeIds, unique);
+            first[index] = row(wire.getNode1(), used);
+            second[index] = row(wire.getNode2(), used);
             index++;
         }
         supported = safe && plainCount + propertyCount > 0;
-        nodes = unique.toArray(IElectricNode[]::new);
-        rows = new int[nodes.length];
-        voltages = new double[nodes.length];
-        for (int i = 0; i < nodes.length; i++) rows[i] = nodes[i].getIndex();
+        // The assignment check proves each requested row has one exact owner.
+        // Read those rows in solver order but keep every wire in its original hook slot.
+        if (!supported) used.clear();
+        rows = new int[used.cardinality()];
+        nodes = new IElectricNode[rows.length];
+        voltages = new double[rows.length];
+        int slot = 0;
+        for (int row = used.nextSetBit(0); row >= 0; row = used.nextSetBit(row + 1)) {
+            rows[slot] = row;
+            nodes[slot++] = (IElectricNode) network.getNodes().get(row);
+        }
+        if (supported && rows.length != used.length()) {
+            // Sparse high-numbered assignments should not reserve a full solver vector.
+            // Translate once. The two compact slots stay in the original wire order.
+            for (int i = 0; i < hooks.length; i++) {
+                if (kinds[i] == 0) continue;
+                if (first[i] >= 0) first[i] = Arrays.binarySearch(rows, first[i]);
+                if (second[i] >= 0) second[i] = Arrays.binarySearch(rows, second[i]);
+            }
+        }
         plans++;
         if (!supported) unsupportedPlans++;
         else {
@@ -125,19 +148,17 @@ public final class PlainWireBatch implements IMultiHooks {
                 && owner.getNodes().get(row) == node && !owner.isLeaf(node);
     }
 
-    private static int intern(IElectricNode node, IdentityHashMap<IElectricNode, Integer> ids,
-                              ArrayList<IElectricNode> unique) {
+    private static int row(IElectricNode node, BitSet used) {
         if (node == null) return -1;
-        Integer previous = ids.get(node);
-        if (previous != null) return previous;
-        int index = unique.size();
-        unique.add(node); ids.put(node, index);
+        int index = node.getIndex();
+        used.set(index);
         return index;
     }
 
     /** Select only after PG has solved and completed every postUpperSolve callback. */
     public Set<IMultiHooks> select(Set<IMultiHooks> original) {
-        if (!supported || RestorationCoordinator.paused(network) || network.isDirty() || !network.isConverged())
+        if (!supported || RestorationCoordinator.paused(network) || network.isDirty()
+                || !network.isConverged() || PointScope.discardPower(network))
             return original;
         var solver = ((ElectricalNetworkAccessor) network).wwpg$solver();
         if (solver == null) return original;

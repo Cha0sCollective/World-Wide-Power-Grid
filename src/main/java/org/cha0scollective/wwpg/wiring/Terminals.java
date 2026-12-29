@@ -4,6 +4,7 @@ import com.george_vi.electroenergetics.foundation.device.ElectricalDeviceBlock;
 import com.george_vi.electroenergetics.foundation.nodes.InWorldNode;
 import com.george_vi.electroenergetics.simulation.infrastructure.InfrastructureSavedData;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerChunkCache;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.chunk.LevelChunk;
@@ -19,6 +20,12 @@ import java.util.*;
 
 public final class Terminals {
     private Terminals() {}
+
+    /** Only for adjacent reads of one position, before any block entity or mod callback. */
+    public static boolean canReuseChunk(ServerLevel level, BlockPos pos, LevelChunk chunk) {
+        return chunk != null && chunk.getClass() == LevelChunk.class && pos.getClass() == BlockPos.class
+                && level.getClass() == ServerLevel.class && level.getChunkSource().getClass() == ServerChunkCache.class;
+    }
 
     public static BlockState loadedState(Level level, BlockPos pos) {
         if (level instanceof ServerLevel server) {
@@ -176,16 +183,24 @@ public final class Terminals {
         var cache = TerminalCache.get(level);
         if (cache == null || cache.cee().isEmpty()) return;
         cache.cee().entrySet().removeIf(e -> {
-            if (!level.hasChunkAt(e.getKey())) return false;
-            if (level instanceof ServerLevel server && server.getChunkSource().getChunkNow(e.getKey().getX() >> 4, e.getKey().getZ() >> 4) == null)
-                return false;
-            var adapter = e.getValue();
-            var state = loadedState(level, e.getKey());
-            if (state.getBlock() != adapter.block() && !adapter.updateNativeVariant(state)) {
-                adapter.behaviour().breakConnections();
-                return true;
+            var pos = e.getKey();
+            if (!level.hasChunkAt(pos)) return false;
+            BlockState observed = null;
+            if (level instanceof ServerLevel server) {
+                var chunk = server.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4);
+                if (chunk == null) return false;
+                if (canReuseChunk(server, pos, chunk)) observed = chunk.getBlockState(pos);
             }
-            adapter.removeInvalidConnections();
+            var adapter = e.getValue();
+            var state = observed == null ? loadedState(level, pos) : observed;
+            if (state.getBlock() != adapter.block()) {
+                if (!adapter.updateNativeVariant(state)) {
+                    adapter.behaviour().breakConnections();
+                    return true;
+                }
+                observed = null; // Variant checks can invoke the block's device provider.
+            }
+            adapter.removeInvalidConnections(level, pos, observed);
             return false;
         });
     }

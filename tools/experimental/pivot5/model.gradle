@@ -1,0 +1,42 @@
+// Generate the retained PG transistor and diode arithmetic from the pinned dependency.
+// Neither the extractor nor its build dependencies belong in the mod jar.
+def pgModel = new groovy.json.JsonSlurper().parse(file('release/artifacts.json')).artifacts.find { it.role == 'pg' }
+def modelDir = layout.buildDirectory.dir('generated/pivot-model')
+def schema = file('src/main/resources/nonlinear-points-schema.json')
+configurations { pivotModelInput }
+sourceSets {
+    pivotExtractor { java.srcDir 'tools/experimental/c76' }
+}
+dependencies {
+    pivotModelInput(pgModel.coordinate) { transitive = false }
+    pivotExtractorImplementation 'com.google.code.gson:gson:2.10.1'
+    pivotExtractorImplementation 'org.ow2.asm:asm-util:9.10.1'
+}
+def extract = tasks.register('extractPivotModel', JavaExec) {
+    classpath = sourceSets.pivotExtractor.runtimeClasspath
+    mainClass = 'offline.ExtractPointMath'
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    inputs.files configurations.pivotModelInput
+    inputs.file schema
+    def output = modelDir.get().file('offline/PurePoints.class').asFile
+    outputs.file output
+    def sha = { f -> java.security.MessageDigest.getInstance('SHA-256').digest(f.bytes).encodeHex().toString() }
+    def scratch
+    doFirst {
+        def pg = configurations.pivotModelInput.singleFile
+        if (sha(pg) != pgModel.sha256) throw new GradleException('Pivot model requires the pinned Power Grid jar')
+        scratch = java.nio.file.Files.createTempDirectory(temporaryDir.toPath(), 'model').toFile()
+        args pg, scratch, new File(scratch, 'model.json')
+    }
+    doLast {
+        def model = new File(scratch, 'offline/PurePoints.class')
+        def json = new groovy.json.JsonSlurper()
+        if (sha(model) != 'a6fa32592deee1e43736aebe3e766b3efdbe467e5628d568af59000ad333d6f1' ||
+            json.parse(new File(scratch, 'model.json')) != json.parse(schema))
+            throw new GradleException('PG arithmetic or device field layout changed')
+        output.parentFile.mkdirs()
+        java.nio.file.Files.copy(model.toPath(), output.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+    }
+}
+sourceSets.main.compileClasspath += files(modelDir).builtBy(extract)
+sourceSets.main.output.dir(modelDir, builtBy: extract)

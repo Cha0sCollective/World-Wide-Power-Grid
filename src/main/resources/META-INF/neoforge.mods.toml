@@ -6,7 +6,7 @@ issueTrackerURL="https://github.com/Cha0sCollective/World-Wide-Power-Grid/issues
 [[mods]]
 modId="wwpg"
 version="${version}"
-displayName="World-Wide Power Grid"
+displayName="World-Wide Power Grid (Pivot5 Gameplay Test)"
 authors="Cha0sCollective"
 description='''Direct electrical interoperability between Create: Electro Energetics and Power Grid.'''
 
@@ -15,6 +15,12 @@ config="wwpg.mixins.json"
 
 [[mixins]]
 config="wwpg.cio.mixins.json"
+
+[[mixins]]
+config="wwpg.c41-owner.mixins.json"
+
+[[mixins]]
+config="wwpg.pg-ground.mixins.json"
 
 [[dependencies.wwpg]]
 modId="neoforge"

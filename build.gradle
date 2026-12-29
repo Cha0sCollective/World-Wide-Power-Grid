@@ -20,6 +20,7 @@ sourceSets {
         compileClasspath = configurations.compileClasspath + sourceSets.extensionApi.output
     }
 }
+apply from: 'tools/experimental/pivot5/model.gradle'
 sourceSets.main.compileClasspath += sourceSets.extensionApi.output
 sourceSets.main.compileClasspath += sourceSets.ceeApi.output
 sourceSets.main.runtimeClasspath += sourceSets.extensionApi.output
@@ -393,7 +394,8 @@ tasks.register('prepareGuardedPgNative') {
         localBuild.asFile.exists() ? localBuild : layout.projectDirectory.dir('tools/native/prebuilt')
     }
     def destination = layout.buildDirectory.dir('guarded-native-resources/native/safe')
-    inputs.files(fileTree('tools/native'), file('tools/build_native_solver.py'))
+    inputs.files(fileTree('tools/native'), fileTree('tools/experimental/pivot4/native'),
+                 fileTree('tools/experimental/pivot5/native'), file('tools/build_native_solver.py'))
     inputs.dir(source)
     outputs.dir(destination)
     doLast {
@@ -410,6 +412,10 @@ tasks.register('prepareGuardedPgNative') {
                 if (!file(path).isFile() || digest(file(path)) != expected)
                     throw new GradleException("Guarded ${platform} native input changed; rebuild: ${path}")
             }
+            def pivotHash = [windows: '8d9ab69c70721562a35d3793174d1602ccace9f0e2fc29f14a6d33f464cddd24',
+                             linux: '472aa349e6753cb822f0f8e8cbe1756cce5701301768aa684dc4a07d58aaf636']
+            if (manifest.sha256 != pivotHash[platform])
+                throw new GradleException("Unexpected native solver for the experimental Pivot branch on $platform")
             copy { from binary; into destination.get().dir(platform) }
             hashes[platform] = manifest.sha256
         }

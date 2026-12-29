@@ -49,6 +49,9 @@ public final class CeeElectric implements IElectric {
         holder.setLevel(level);
         behaviour = new EndpointBehaviour(holder);
     }
+    boolean sameAddress(Level level, BlockPos pos, Object block) {
+        return this.level==level && this.pos.equals(pos) && this.block==block;
+    }
     ElectricalDeviceBlock<?> block() { return block; }
     boolean updateNativeVariant(BlockState state) {
         // Native bulb/fuse failure and repair retain the same device and terminals.
@@ -62,7 +65,9 @@ public final class CeeElectric implements IElectric {
     }
     public ElectricBehaviour behaviour() { return behaviour; }
     private Map<Integer, Vec3> accessible() {
-        var state = Terminals.loadedState(level, pos);
+        return accessible(Terminals.loadedState(level, pos));
+    }
+    private Map<Integer, Vec3> accessible(BlockState state) {
         if (state.getBlock() != block) return Map.of();
         var prepared = org.cha0scollective.wwpg.experimental.CeeStateGeometry.snapshot(block, level, pos, state);
         if (prepared != null) return prepared.positions();
@@ -141,11 +146,12 @@ public final class CeeElectric implements IElectric {
         return org.patryk3211.powergrid.electricity.wire.registry.WireRegistry.forItem(level,wireStack.getItem())!=null;
     }
 
-    void removeInvalidConnections() {
-        var connections = List.copyOf(behaviour.getConnections().entrySet());
+    void removeInvalidConnections(Level source, BlockPos at, BlockState observed) {
+        var connections = behaviour.getConnections();
         if (connections.isEmpty()) return;
-        Map<Integer, Vec3> terminals = null;
-        for (var e : connections) {
+        var entries = List.copyOf(connections.entrySet());
+        var terminals = observed != null && source == level && at == pos ? accessible(observed) : null;
+        for (var e : entries) {
             if (terminals == null) terminals = accessible();
             if (terminals.containsKey(e.getKey().getTerminal())) continue;
             for (var wire : List.copyOf(e.getValue())) wire.endpointRemoved(e.getKey());

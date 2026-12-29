@@ -1,0 +1,4 @@
+# The archived Pivot3.3 source is verified byte for byte on both platforms.
+/c/*.c text eol=lf
+/c/*.h text eol=lf
+/include/*.h text eol=lf

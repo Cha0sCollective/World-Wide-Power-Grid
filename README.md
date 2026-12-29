@@ -1,4 +1,20 @@
-# World-Wide Power Grid
+# World-Wide Power Grid · Pivot 5.12 Sustained + Yard
+
+**Experimental development branch** · [Solver notes and build instructions](tools/experimental/pivot5/README.md) · [Stable branch](https://github.com/Cha0sCollective/World-Wide-Power-Grid/tree/main) · [Latest stable download](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/latest)
+
+This branch tracks work on transistor switching, sparse matrix solves and restoring large electrical networks. The starting snapshot is `0.2.17-experimental-pivot5.12-sustained-yard.2`, based on WWPG 0.2.17. It is available here as source for review and testing.
+
+| Backend | What this snapshot runs |
+| --- | --- |
+| Windows x86-64 Native | Pivot 5.12 Sustained with Yard.2 |
+| Linux x86-64 Native | Pivot 4.11k with the shared Java-side changes |
+| Java | Power Grid's Java solver with the branch's integration changes |
+
+Both native libraries require AVX2. To test Pivot 5.12, use Windows Native and a **copy of your world**. Install only one WWPG jar in the test instance. This build uses the same mod ID as stable WWPG.
+
+Experimental builds will use distinct prerelease tags when ready. The guides and acceptance records below describe the stable 0.2.17 release.
+
+## Stable 0.2.17 reference
 
 **WWPG lets Create: Electro Energetics (CEE) and Power Grid (PG) work together in the same stationary factory.** Either mod can power the other's supported equipment using their native wires, controls and tools.
 

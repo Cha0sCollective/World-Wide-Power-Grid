@@ -37,7 +37,11 @@ public final class LinearBranch {
         norton.reconnect(graph, first, second);
     }
     public ElectricalNetwork network() { return norton.getNode1().getNetwork(); }
-    public boolean attached() { var network = network(); return network != null && norton.getNetwork() == network && (voltage == null || voltage.getNetwork() == network); }
+    public boolean attached() {
+        var owner = norton.getNetwork();
+        return owner != null && norton.getNode1().getNetwork() == owner && norton.getNode2().getNetwork() == owner
+                && (voltage == null || voltage.getNetwork() == owner);
+    }
     public double current() {
         return norton.current() + properties.currentSource() + (voltage == null ? 0 : voltage.getCurrent());
     }

@@ -13,6 +13,11 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import org.cha0scollective.wwpg.wiring.RestorationWalk;
+import org.spongepowered.asm.mixin.Unique;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -23,6 +28,20 @@ public abstract class PgWireTraceMixin {
     @Shadow @Final public Map<IWireEndpoint, OwnedFloatingNode> globalExternalNodes;
     @Shadow public abstract void addAndMigrateNode(IWireEndpoint endpoint);
     @Shadow protected abstract boolean makeTransmissionLine(TransmissionLinePart part);
+
+    @Unique private RestorationWalk wwpg$plan;
+
+    @WrapOperation(method="nodeHolderAdded",require=1,at=@At(value="INVOKE",
+            target="Lorg/patryk3211/powergrid/electricity/WorldNetworks;resolveTree(Lorg/patryk3211/powergrid/electricity/wire/IWireEndpoint;)V"))
+    private void wwpg$checkResolution(WorldNetworks world,IWireEndpoint ep,Operation<Void> original){
+        if(wwpg$plan==null)wwpg$plan=new RestorationWalk();
+        wwpg$plan.run(world,ep,partNodeMap,original);
+    }
+
+    @Inject(method="preTick",at=@At("HEAD"))
+    private void wwpg$clearResolutionPlan(CallbackInfo ci){
+        if(wwpg$plan!=null)wwpg$plan.clear();
+    }
 
     @Inject(method = "traceTree", at = @At("HEAD"), cancellable = true)
     private void wwpg$traceWithoutRecursion(IWireEndpoint endpoint, Set<IWireEndpoint> visited,
@@ -45,5 +64,6 @@ public abstract class PgWireTraceMixin {
             public boolean valid(IWireEndpoint node) { return node.isValid(owner.world); }
             public void resolve(TransmissionLinePart part) { makeTransmissionLine(part); }
         }));
+        if(wwpg$plan!=null)wwpg$plan.seen(endpoint,visited);
     }
 }

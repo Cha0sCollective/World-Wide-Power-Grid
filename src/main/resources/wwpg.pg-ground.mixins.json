@@ -1,0 +1,23 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "mixinextras": { "minVersion": "0.5.0" },
+  "package": "org.cha0scollective.wwpg.mixin",
+  "plugin": "org.cha0scollective.wwpg.compat.pg.PgGroundingPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "PgGroundingMixin",
+    "PgCompoundWireAccessor",
+    "PgBjtConductanceMixin",
+    "LateBjtAccess",
+    "LateNetworkAccess",
+    "LateCapacitorAccess",
+    "PgJavaTrialMixin",
+    "PgPowerOutcomeMixin",
+    "PgWirePowerMixin",
+    "PgBatteryPowerMixin",
+    "PgEnergyMeterMixin",
+    "PgContactorRebuildMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

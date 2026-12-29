@@ -72,7 +72,12 @@ import com.george_vi.electroenergetics.simulation.util.DataPacker;
 import it.unimi.dsi.fastutil.objects.Object2DoubleOpenHashMap;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.chunk.LevelChunk;
+import org.cha0scollective.wwpg.extension.ApiTerminals;
+import org.cha0scollective.wwpg.wiring.Terminals;
 import net.neoforged.neoforge.common.NeoForge;
+import org.cha0scollective.wwpg.experimental.SolvedRows;
 import org.cha0scollective.wwpg.WorldWidePowerGrid;
 import org.cha0scollective.wwpg.mixin.CircuitBuilderAccessor;
 import org.cha0scollective.wwpg.mixin.ElectricalNetworkAccessor;
@@ -132,7 +137,6 @@ public final class WorldBridge {
     private CircuitBuilder builder;
     private InfrastructureSavedData infrastructure;
     private double[] voltages = new double[0];
-    private boolean[] sampledOrdinals = new boolean[0];
     private final Set<BlockPos> pausedDevices = new HashSet<>(), statefulDevices = new HashSet<>();
     private SimulationResults results;
     private Phase phase = Phase.IDLE;
@@ -279,8 +283,8 @@ public final class WorldBridge {
         for (var d : dynamics) { d.before(voltages, 0, substeps); var inverse=d.properties.invert(); supportedInversions.add(inverse); if(d.properties.getClass().getName().endsWith("$ACSource"))acSourceInversions.add(inverse); }
         synchronize(GlobalElectricNetworks.getWorldNetworks(level));
         for (var dynamic : dynamics) {
-            dynamic.firstNode = nodes.get(preparedKeys.get(builder.getNode(dynamic.first).node));
-            dynamic.secondNode = nodes.get(preparedKeys.get(builder.getNode(dynamic.second).node));
+            dynamic.firstNode = dynamicNode(dynamic.first);
+            dynamic.secondNode = dynamicNode(dynamic.second);
         }
         if (RestorationCoordinator.active(level)) restorationOwners();
         steps.clear();
@@ -375,6 +379,8 @@ public final class WorldBridge {
 
     private void synchronize(WorldNetworks world) {
         if (catenaryHandovers.isEmpty() && stableDescription != null && stableDescription.update(world)) return;
+        // A structural rebuild can replace entries in nodes, even if preparation later fails.
+        stableDescription = null;
         var previousTopology = topologyState();
         var wantedNodes = new HashMap<EndpointKey, Node>();
         var wanted = new HashMap<BranchKey, Desired>();
@@ -507,6 +513,17 @@ public final class WorldBridge {
                     continue;
                 }
                 var network = world.prepareForConnection(a, b);
+                // A connector can expose a temporary pin while its lamp is switching
+                // controllers. PG may return a network after joining just one end.
+                // Keep the saved span, mask the missing pin and resolve again next frame.
+                boolean firstJoined = network != null && a.getNetwork() == network;
+                boolean secondJoined = network != null && b.getNetwork() == network;
+                if (!firstJoined || !secondJoined) {
+                    String reason = "Waiting for Power Grid terminal to join its network";
+                    if (!firstJoined) isolate(key.first(), reason);
+                    if (!secondJoined) isolate(key.second(), reason);
+                    continue;
+                }
                 branch = new Branch(new LinearBranch(network, a, b, desired.properties, desired.voltageSource));
                 branches.put(key, branch); ++created;
             } else branch.element.update(desired.properties);
@@ -725,17 +742,23 @@ public final class WorldBridge {
         }
         expectedNetworks = (int) world.subnetworks.stream().filter(n -> !n.isEmpty()).count();
         resultNodes.clear(); resultBranches.clear(); resultWindings.clear();
-        sampledOrdinals = new boolean[builder.allNodes().size()];
+        var sampledOrdinals = new boolean[builder.allNodes().size()];
         for (var n : builder.allNodes()) {
-            EndpointKey key;
-            try { key = preparedKey(n.node); } catch (IllegalArgumentException e) { continue; }
-            var pg = nodes.get(key);
-            if (pg != null && pg.getNetwork() != null && !isolated.contains(key)) {
-                resultNodes.computeIfAbsent(pg.getNetwork(), k -> new ArrayList<>()).add(new ResultNode(n.ordinal, key, pg));
+            ResultNode result;
+            try { result = preparedResult(n.ordinal, n.node); } catch (IllegalArgumentException e) { continue; }
+            var network = result.node == null ? null : result.node.getNetwork();
+            if (network != null && !isolated.contains(result.key)) {
+                resultNodes.computeIfAbsent(network, k -> new ArrayList<>()).add(result);
                 sampledOrdinals[n.ordinal] = true;
             }
         }
-        branches.values().forEach(b -> resultBranches.computeIfAbsent(b.element.network(), k -> new ArrayList<>()).add(b));
+        // Bind positions only after reference selection and live node grouping.
+        // Recompute them for each frame, including changes to the substep count.
+        var ordered = stableDescription == null ? branches.values() : stableDescription.bindings;
+        for (var branch : ordered) {
+            branch.bindSamples(sampledOrdinals, substeps);
+            resultBranches.computeIfAbsent(branch.element.network(), k -> new ArrayList<>()).add(branch);
+        }
         transformers.values().forEach(w -> resultWindings.computeIfAbsent(w.element.network(), k -> new ArrayList<>()).add(w));
     }
 
@@ -749,10 +772,11 @@ public final class WorldBridge {
         for (var n : builder.allNodes()) {
             boolean preferred = priorities.containsKey(n.ordinal);
             if (!preferred && regions.isEmpty()) continue;
-            EndpointKey key;
-            try { key = preparedKey(n.node); } catch (IllegalArgumentException e) { continue; }
+            ResultNode result;
+            try { result = preparedResult(n.ordinal, n.node); } catch (IllegalArgumentException e) { continue; }
+            var key = result.key;
             if (isolated.contains(key)) continue;
-            var node = nodes.get(key);
+            var node = result.node;
             var network = node == null ? null : node.getNetwork();
             if (network == null) continue;
             var region = regions.get(node);
@@ -798,10 +822,13 @@ public final class WorldBridge {
         }
         var numericalReferences = Collections.newSetFromMap(new IdentityHashMap<AbstractElectricWire, Boolean>());
         numericalReferences.addAll(references.values());
-        var regions = new IdentityHashMap<IElectricNode, ReferenceIslands.Region>();
-        for (var network : networks)
-            regions.putAll(ReferenceIslands.partition(network, ((ElectricalNetworkAccessor) network).wwpg$wires(),
-                    numericalReferences, windings));
+        Map<IElectricNode, ReferenceIslands.Region> regions = Map.of();
+        for (var network : networks) {
+            var partition = ReferenceIslands.partition(network, ((ElectricalNetworkAccessor) network).wwpg$wires(),
+                    numericalReferences, windings);
+            if (regions.isEmpty()) regions = partition;
+            else regions.putAll(partition);
+        }
         return regions;
     }
     /** Preferred numerical anchors do not establish a shared physical earth. */
@@ -868,15 +895,20 @@ public final class WorldBridge {
         phase = Phase.RESULTS;
         var backend = ((ElectricalNetworkAccessor) network).wwpg$solver().type();
         backendSubsteps.merge(backend, 1L, Long::sum);
+        var rows = SolvedRows.open(network);
         for (var n : resultNodes.getOrDefault(network, List.of())) {
-            double v = n.node.getVoltage();
+            double v = rows == null ? Double.NaN : rows.read(n.node);
+            if (Double.isNaN(v)) {
+                rows = null;
+                v = n.node.getVoltage();
+            }
             voltages[n.ordinal * substeps + activeStep] = Double.isFinite(v) ? v : 0;
             if (!Double.isFinite(v)) rejectNumericalSample(network, "Non-finite voltage at " + n.key);
         }
         for (var branch : resultBranches.getOrDefault(network, List.of())) {
-            double i = sampledOrdinals[branch.desired.firstOrdinal] && sampledOrdinals[branch.desired.secondOrdinal]
-                    ? branch.element.current(voltages[branch.desired.firstOrdinal * substeps + activeStep],
-                            voltages[branch.desired.secondOrdinal * substeps + activeStep]) : branch.element.current();
+            double i = branch.firstSample < 0 ? branch.element.current()
+                    : branch.element.current(voltages[branch.firstSample + activeStep],
+                            voltages[branch.secondSample + activeStep]);
             if (!Double.isFinite(i)) { rejectNumericalSample(network, "Non-finite current at " + branch.desired.first); i = 0; }
             branch.currentSum += i; branch.currentSquares += i * i;
             branch.currentThisStep = i;
@@ -951,8 +983,12 @@ public final class WorldBridge {
         for(var adapter:adapters) {
             var branch=directedBranch(new DirectionalNodeConnection(builder.getNode(adapter.first).node,builder.getNode(adapter.second).node)).branch;
             var network=branch==null?null:branch.element.network();
-            if (network!=null && (unavailableNetworks.get(network)==Unavailability.INITIALIZING
-                    || RestorationCoordinator.paused(network))) adapter.binding.defer();
+            if (network != null && unavailableNetworks.get(network) == Unavailability.INITIALIZING) {
+                // This adapter restores its checkpoint. PG storage on the same
+                // circuit must also hold, even after numerical warm-up.
+                adapter.binding.defer();
+                org.cha0scollective.wwpg.extension.ApiCircuits.get(level).invalidate(network);
+            } else if (network != null && RestorationCoordinator.paused(network)) adapter.binding.defer();
             adapter.finish(branch!=null&&!unavailableNetworks.containsKey(network)&&!RestorationCoordinator.paused(network)
                     && steps.getOrDefault(branch.element.network(),0)==substeps);
             adapter.binding.failureReason().ifPresent(reason->adapterFault(adapter,reason));
@@ -984,7 +1020,10 @@ public final class WorldBridge {
                 if (isSavedAlternator(device) || device instanceof ConverterDevice)
                     statefulDevices.add(device.pos);
             for (var dynamic : dynamics) for (int ordinal : new int[]{dynamic.first, dynamic.second}) {
-                var owner = ownerOf(preparedKeys.get(builder.getNode(ordinal).node)); if (owner != null) statefulDevices.add(owner);
+                var key = stableDescription == null ? preparedKeys.get(builder.getNode(ordinal).node)
+                        : stableDescription.mapped[ordinal].key;
+                var owner = ownerOf(key);
+                if (owner != null) statefulDevices.add(owner);
             }
         }
         // Project circuit status onto the current descriptors and device owners
@@ -992,12 +1031,14 @@ public final class WorldBridge {
         // notifications must not scan resultNodes, which may belong to the prior frame.
         // Healthy, fully mapped circuits have no availability work to perform.
         // An unmapped descriptor must still take the checked path and be masked.
+        int mappedNodes = stableDescription == null ? preparedKeys.size() : stableDescription.mapped.length;
         if (paused || !isolated.isEmpty() || !adapterPreparationFailures.isEmpty()
-                || !unavailableNetworks.isEmpty() || preparedKeys.size() != builder.allNodes().size()) {
+                || !unavailableNetworks.isEmpty() || mappedNodes != builder.allNodes().size()) {
             for (var indexed : builder.allNodes()) {
                 try {
-                    var key = preparedKey(indexed.node);
-                    var node = nodes.get(key);
+                    var result = preparedResult(indexed.ordinal, indexed.node);
+                    var key = result.key;
+                    var node = result.node;
                     if (node != null && RestorationCoordinator.paused(node.getNetwork())) {
                         unavailable.add(indexed.node);
                         var owner = ownerOf(key); if (owner != null) { pausedDevices.add(owner); RestorationCoordinator.markOwner(level, owner); }
@@ -1099,6 +1140,22 @@ public final class WorldBridge {
             return new BlockPos(Integer.parseInt(coordinates[0]),Integer.parseInt(coordinates[1]),Integer.parseInt(coordinates[2]));
         });
     }
+    // Only the current, fully validated descriptor can use the ordinal binding.
+    // The owner can still change during reference selection. Read it from the live node.
+    private ResultNode preparedResult(int ordinal, Node descriptor) {
+        if (stableDescription != null && ordinal >= 0 && ordinal < stableDescription.mapped.length
+                && stableDescription.descriptions[ordinal].equals(descriptor))
+            return stableDescription.mapped[ordinal];
+        var key = preparedKey(descriptor);
+        return new ResultNode(ordinal, key, nodes.get(key));
+    }
+
+    private OwnedFloatingNode dynamicNode(int ordinal) {
+        // Called immediately after synchronize. Unmapped endpoints still need rollback.
+        if (stableDescription != null) return stableDescription.mapped[ordinal].node;
+        return nodes.get(preparedKeys.get(builder.getNode(ordinal).node));
+    }
+
     private EndpointKey preparedKey(Node node) {
         var key = preparedKeys.get(node);
         return key == null ? EndpointKey.of(node) : key;
@@ -1316,26 +1373,35 @@ public final class WorldBridge {
     /** Validate structure and ownership, then update parameters without rebuilding desired-key maps. */
     private final class StableDescription {
         final Node[] descriptions = builder.allNodes().stream().map(indexed -> indexed.node).toArray(Node[]::new);
-        final EndpointKey[] keys = Arrays.stream(descriptions).map(preparedKeys::get).toArray(EndpointKey[]::new);
-        final OwnedFloatingNode[] mapped = Arrays.stream(keys).map(nodes::get).toArray(OwnedFloatingNode[]::new);
+        final ResultNode[] mapped = new ResultNode[descriptions.length];
         final int[] adjacencySizes = builder.allNodes().stream().mapToInt(indexed -> indexed.adjacency.size()).toArray();
         final double[] grounding = builder.allNodes().stream().mapToDouble(indexed -> indexed.groundConductance).toArray();
         final it.unimi.dsi.fastutil.ints.Int2IntMap priorities = new it.unimi.dsi.fastutil.ints.Int2IntOpenHashMap(((CircuitBuilderAccessor)builder).wwpg$groundPriorities());
         final List<Branch> bindings = List.copyOf(branches.values());
-        final Map<Branch, Boolean> primaryWindings = new IdentityHashMap<>();
         final Map<BlockPos, Anchor> anchors = new HashMap<>();
         final Map<WindingKey, Winding> windings = Map.copyOf(transformers);
         StableDescription() {
-            for (var branch : bindings) if (branch.desired.properties instanceof TransformerElectricalProperties transformer)
-                primaryWindings.put(branch, transformer.isPrimary());
+            for (int i = 0; i < descriptions.length; i++) {
+                var key = preparedKeys.get(descriptions[i]);
+                mapped[i] = new ResultNode(i, key, nodes.get(key));
+            }
             for (var description : descriptions) if (description instanceof InWorldNode inWorld) {
-                anchors.computeIfAbsent(inWorld.sourcePos(), pos -> {
-                    var block = org.cha0scollective.wwpg.wiring.Terminals.loadedState(level, pos).getBlock();
-                    var entity = org.cha0scollective.wwpg.extension.ApiTerminals.loadedBlockEntity(level, pos);
-                    return new Anchor(block, entity == null ? block : entity);
-                });
+                anchors.computeIfAbsent(inWorld.sourcePos(), pos -> readAnchor(pos, null));
             }
         }
+
+        // Compare both identities without allocating a new anchor for an unchanged owner.
+        private Anchor readAnchor(BlockPos pos, Anchor previous) {
+            var chunk = level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4);
+            var block = (chunk == null ? Blocks.AIR.defaultBlockState() : chunk.getBlockState(pos)).getBlock();
+            var entity = Terminals.canReuseChunk(level, pos, chunk)
+                    ? chunk.getBlockEntity(pos, LevelChunk.EntityCreationType.CHECK)
+                    : ApiTerminals.loadedBlockEntity(level, pos);
+            Object owner = entity == null ? block : entity;
+            return previous != null && previous.block == block && previous.owner == owner
+                    ? previous : new Anchor(block, owner);
+        }
+
         boolean update(WorldNetworks world) {
             if (!adapters.isEmpty() || !adapterPreparationFailures.isEmpty()
                     || !((RejectedConnections)builder).wwpg$rejectedConnections().isEmpty()
@@ -1343,19 +1409,21 @@ public final class WorldBridge {
                     || !priorities.equals(((CircuitBuilderAccessor)builder).wwpg$groundPriorities())) return false;
             for (var winding : windings.values()) if (winding.element.network() == null) return false;
             for (var entry : anchors.entrySet()) {
-                var pos = entry.getKey(); var state = org.cha0scollective.wwpg.wiring.Terminals.loadedState(level, pos);
-                var entity = org.cha0scollective.wwpg.extension.ApiTerminals.loadedBlockEntity(level, pos);
                 var anchor = entry.getValue();
-                if (state.getBlock() != anchor.block || (entity == null ? state.getBlock() : entity) != anchor.owner) return false;
+                if (readAnchor(entry.getKey(), anchor) != anchor) return false;
             }
             for (int ordinal = 0; ordinal < descriptions.length; ordinal++) {
                 var current = builder.getNode(ordinal);
                 if (!descriptions[ordinal].equals(current.node) || current.adjacency.size() != adjacencySizes[ordinal]
                         || Double.compare(current.groundConductance, grounding[ordinal]) != 0) return false;
-                var pg = mapped[ordinal];
+                var pg = mapped[ordinal].node;
                 if (pg == null || !(pg.endpoint instanceof InternalEndpoint) && world.globalExternalNodes.get(pg.endpoint) != pg) return false;
             }
-            for (var branch : bindings) {
+            // Only stable, supported branches reach this pass. Keep the live properties
+            // until every branch validates, without changing any stamp on a failed pass.
+            var validated = new ElectricalProperties[bindings.size()];
+            for (int i = 0; i < bindings.size(); i++) {
+                var branch = bindings.get(i);
                 var old = branch.desired; var properties = builder.getNode(old.firstOrdinal).adjacency.get(old.secondOrdinal);
                 if (properties == null || properties.getClass() != old.properties.getClass() || !supported(properties) || !branch.element.attached()) return false;
                 boolean voltage = properties.isVoltageSource() || properties.conductance() == 0 &&
@@ -1363,17 +1431,20 @@ public final class WorldBridge {
                 if (voltage != branch.element.hasVoltageSource()) return false;
                 try { LinearBranch.validate(properties); } catch (IllegalArgumentException invalid) { return false; }
                 if (properties instanceof TransformerElectricalProperties transformer) {
-                    if (transformer.isPrimary() != primaryWindings.get(branch)) return false;
+                    // Both properties have the same validated class and an immutable winding role.
+                    if (transformer.isPrimary() != ((TransformerElectricalProperties) old.properties).isPrimary()) return false;
                     if (transformer.isPrimary() && !windings.containsKey(WindingKey.of(transformer))) return false;
                     try { TransformerStamp.ratio(transformer.ratio()); } catch (IllegalArgumentException invalid) { return false; }
                 }
+                validated[i] = properties;
             }
-            // Validation is complete. Rebind fresh descriptors in the privately owned map.
-            // The structural-rebuild path still keeps its old map while resolving new keys.
-            preparedKeys.clear();
-            for (int ordinal = 0; ordinal < keys.length; ordinal++) preparedKeys.put(builder.getNode(ordinal).node, keys[ordinal]);
-            for (var branch : bindings) {
-                var old = branch.desired; var properties = builder.getNode(old.firstOrdinal).adjacency.get(old.secondOrdinal);
+            // All endpoints have a validated ordinal binding for this frame.
+            // Drop the previous builder's identity map. Rebuilds and adapters create their own.
+            preparedKeys = Map.of();
+            for (int i = 0; i < bindings.size(); i++) {
+                var branch = bindings.get(i);
+                var old = branch.desired;
+                var properties = validated[i];
                 branch.element.update(properties); branch.currentSum = branch.currentSquares = branch.currentThisStep = 0;
                 old.refresh(properties, builder.getNode(old.firstOrdinal).node, builder.getNode(old.secondOrdinal).node);
                 if (properties instanceof TransformerElectricalProperties transformer && transformer.isPrimary()) {
@@ -1385,7 +1456,7 @@ public final class WorldBridge {
             var changing = Collections.newSetFromMap(new IdentityHashMap<Branch, Boolean>());
             for (var entry : builder.microTickers.long2ObjectEntrySet()) {
                 int first = DataPacker.unpackFirstI(entry.getLongKey()), second = DataPacker.unpackSecondI(entry.getLongKey());
-                var branch = branches.get(BranchKey.of(keys[first], keys[second])); if (branch != null) changing.add(branch);
+                var branch = branches.get(BranchKey.of(mapped[first].key, mapped[second].key)); if (branch != null) changing.add(branch);
             }
             substepBranches = List.copyOf(changing);
             return true;
@@ -1413,7 +1484,15 @@ public final class WorldBridge {
         final LinearBranch element;
         Desired desired;
         double currentSum, currentSquares, currentThisStep;
+        // A missing endpoint requires the live PG read for both ends.
+        private int firstSample = -1, secondSample;
         Branch(LinearBranch element) { this.element = element; }
+
+        void bindSamples(boolean[] sampled, int substeps) {
+            int a = desired.firstOrdinal, b = desired.secondOrdinal;
+            firstSample = sampled[a] && sampled[b] ? a * substeps : -1;
+            secondSample = b * substeps;
+        }
     }
     private static final class Dynamic {
         final MicroTickingElectricalProperties properties;

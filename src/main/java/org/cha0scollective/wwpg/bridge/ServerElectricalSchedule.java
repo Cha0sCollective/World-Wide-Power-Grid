@@ -13,6 +13,8 @@ import org.patryk3211.powergrid.collections.ModdedConfigs;
 import org.patryk3211.powergrid.electricity.GlobalElectricNetworks;
 import org.patryk3211.powergrid.electricity.WorldNetworks;
 import org.patryk3211.powergrid.electricity.sim.ElectricalNetwork;
+import org.patryk3211.powergrid.electricity.sim.solver.JavaMNA;
+import org.patryk3211.powergrid.electricity.sim.solver.NativeMNA;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -127,7 +129,11 @@ public final class ServerElectricalSchedule {
                 int warmAfter = solver instanceof PgSolverStateAccessor warm ? warm.wwpg$warmUpTicks() : 0;
                 if (SubstepAcceptance.settling(warmBefore, warmAfter, false)) {
                     PentodeInitialization.converged(network);
-                    api.invalidate(network);
+                    // Only these backends decrement exactly once on numerical success.
+                    if (warmBefore == 1 && ((ElectricalNetworkAccessor) network).wwpg$solver() == solver
+                            && (solver.getClass() == JavaMNA.class || solver.getClass() == NativeMNA.class)) {
+                        api.warmingUp(network);
+                    } else api.invalidate(network);
                     bridge.unavailable(network);
                 } else if(PentodeInitialization.hold(network,warmBefore)) {
                     // PG limits a fresh pentode's bias to 0.25 V/iteration at

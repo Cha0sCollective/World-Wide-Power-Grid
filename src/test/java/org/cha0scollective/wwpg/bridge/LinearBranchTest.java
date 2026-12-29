@@ -9,6 +9,25 @@ import org.patryk3211.powergrid.electricity.sim.node.FloatingNode;
 import static org.junit.jupiter.api.Assertions.*;
 
 class LinearBranchTest {
+    @Test void aRecordedWireOwnerCannotHideEitherDetachedTerminal() {
+        var network = new ElectricalNetwork(false);
+        var other = new ElectricalNetwork(false);
+        var a = new FloatingNode();
+        var b = new FloatingNode();
+        network.addNode(a);
+        network.addNode(b);
+        var branch = new LinearBranch(network, a, b, ElectricalProperties.resistor(10), false);
+        for (var end : new FloatingNode[]{a, b}) {
+            assertTrue(branch.attached());
+            end.setNetwork(null);
+            assertFalse(branch.attached());
+            end.setNetwork(other);
+            assertFalse(branch.attached());
+            end.setNetwork(network);
+        }
+        assertTrue(branch.attached());
+    }
+
     @Test void nortonSourceHasCeePolarityAndRespondsToParameterChanges() {
         var network = new ElectricalNetwork(false);
         network.warmUp(-1);

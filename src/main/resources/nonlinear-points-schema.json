@@ -1,0 +1,217 @@
+{
+  "models": [
+    {
+      "fields": [
+        {
+          "owner": "org/patryk3211/powergrid/electricity/sim/special/BJTWire",
+          "name": "prevEmitter",
+          "desc": "D",
+          "index": 0
+        },
+        {
+          "owner": "org/patryk3211/powergrid/electricity/sim/special/BJTWire",
+          "name": "prevCollector",
+          "desc": "D",
+          "index": 1
+        },
+        {
+          "owner": "org/patryk3211/powergrid/electricity/sim/special/BJTWire",
+          "name": "pnp",
+          "desc": "I",
+          "index": 2
+        },
+        {
+          "owner": "org/patryk3211/powergrid/electricity/sim/special/BJTWire",
+          "name": "Vcrit",
+          "desc": "D",
+          "index": 3
+        },
+        {
+          "owner": "org/patryk3211/powergrid/electricity/sim/special/BJTWire",
+          "name": "lastIter",
+          "desc": "I",
+          "index": 4
+        },
+        {
+          "owner": "org/patryk3211/powergrid/electricity/sim/special/BJTWire",
+          "name": "OmegaLogE",
+          "desc": "D",
+          "index": 5
+        },
+        {
+          "owner": "org/patryk3211/powergrid/electricity/sim/special/BJTWire",
+          "name": "saturationCurrent",
+          "desc": "D",
+          "index": 6
+        },
+        {
+          "owner": "org/patryk3211/powergrid/electricity/sim/special/BJTWire",
+          "name": "emitterResistance",
+          "desc": "D",
+          "index": 7
+        },
+        {
+          "owner": "org/patryk3211/powergrid/electricity/sim/special/BJTWire",
+          "name": "OmegaLogC",
+          "desc": "D",
+          "index": 8
+        },
+        {
+          "owner": "org/patryk3211/powergrid/electricity/sim/special/BJTWire",
+          "name": "collectorResistance",
+          "desc": "D",
+          "index": 9
+        },
+        {
+          "owner": "org/patryk3211/powergrid/electricity/sim/special/BJTWire",
+          "name": "reverseGain",
+          "desc": "D",
+          "index": 10
+        },
+        {
+          "owner": "org/patryk3211/powergrid/electricity/sim/special/BJTWire",
+          "name": "forwardGain",
+          "desc": "D",
+          "index": 11
+        },
+        {
+          "owner": "org/patryk3211/powergrid/electricity/sim/special/BJTWire",
+          "name": "Ib",
+          "desc": "D",
+          "index": 12
+        },
+        {
+          "owner": "org/patryk3211/powergrid/electricity/sim/special/BJTWire",
+          "name": "Ic",
+          "desc": "D",
+          "index": 13
+        },
+        {
+          "owner": "org/patryk3211/powergrid/electricity/sim/special/BJTWire",
+          "name": "Ie",
+          "desc": "D",
+          "index": 14
+        },
+        {
+          "owner": "org/patryk3211/powergrid/electricity/sim/special/BJTWire",
+          "name": "power",
+          "desc": "D",
+          "index": 15
+        }
+      ],
+      "pre": [
+        "prevEmitter",
+        "prevCollector",
+        "lastIter"
+      ],
+      "voltages": {
+        "collector": 16,
+        "node1": 17,
+        "node2": 18
+      },
+      "class": "org.patryk3211.powergrid.electricity.sim.special.BJTWire",
+      "kind": "bjt",
+      "post": [
+        "Ib",
+        "Ic",
+        "Ie",
+        "power"
+      ],
+      "size": 24,
+      "conductances": [
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "presence": {}
+    },
+    {
+      "fields": [
+        {
+          "owner": "org/patryk3211/powergrid/electricity/sim/special/PNJunctionWire",
+          "name": "iterationLimit",
+          "desc": "I",
+          "index": 0
+        },
+        {
+          "owner": "org/patryk3211/powergrid/electricity/sim/special/PNJunctionWire",
+          "name": "temperatureCelsius",
+          "desc": "D",
+          "index": 1
+        },
+        {
+          "owner": "org/patryk3211/powergrid/electricity/sim/special/PNJunctionWire",
+          "name": "idealityFactor",
+          "desc": "D",
+          "index": 2
+        },
+        {
+          "owner": "org/patryk3211/powergrid/electricity/sim/special/PNJunctionWire",
+          "name": "reverseSaturationCurrent",
+          "desc": "D",
+          "index": 3
+        },
+        {
+          "owner": "org/patryk3211/powergrid/electricity/sim/special/PNJunctionWire",
+          "name": "prevV",
+          "desc": "D",
+          "index": 4
+        },
+        {
+          "owner": "org/patryk3211/powergrid/electricity/sim/special/PNJunctionWire",
+          "name": "seriesResistance",
+          "desc": "D",
+          "index": 5
+        },
+        {
+          "owner": "org/patryk3211/powergrid/electricity/sim/special/PNJunctionWire",
+          "name": "breakdownVoltage",
+          "desc": "D",
+          "index": 6
+        },
+        {
+          "owner": "org/patryk3211/powergrid/electricity/sim/special/PNJunctionWire",
+          "name": "breakdownSaturationCurrent",
+          "desc": "D",
+          "index": 7
+        },
+        {
+          "owner": "org/patryk3211/powergrid/electricity/sim/special/PNJunctionWire",
+          "name": "G",
+          "desc": "D",
+          "index": 8
+        },
+        {
+          "owner": "org/patryk3211/powergrid/electricity/sim/special/PNJunctionWire",
+          "name": "Ieq",
+          "desc": "D",
+          "index": 9
+        }
+      ],
+      "pre": [
+        "prevV"
+      ],
+      "voltages": {
+        "node1": 10,
+        "node2": 11
+      },
+      "class": "org.patryk3211.powergrid.electricity.sim.special.PNJunctionWire",
+      "kind": "pn",
+      "post": [
+        "G",
+        "Ieq"
+      ],
+      "size": 14,
+      "conductances": [],
+      "presence": {
+        "node1": 12,
+        "node2": 13
+      }
+    }
+  ],
+  "primitive_only": true,
+  "original_pg_jar_modified": false,
+  "schema": 1
+}

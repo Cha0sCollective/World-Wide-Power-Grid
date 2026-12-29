@@ -312,6 +312,11 @@ public final class ApiCircuits {
     public void invalidate(ElectricalNetwork network) {
         unavailable(network,false);
     }
+    /** A converged PG warm-up still holds all extension storage and measurements. */
+    public void warmingUp(ElectricalNetwork network) {
+        if (networkWork.containsKey(network)) invalidate(network);
+        else NativeApiReadings.warmingUp(level, network);
+    }
     public void defer(ElectricalNetwork network) {
         unavailable(network,true);
     }

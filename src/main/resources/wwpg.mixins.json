@@ -21,6 +21,8 @@
     "CeeRotorHistoryAccessor",
     "PropertyConductanceMixin",
     "CoupledNodeConductanceMixin",
+    "BjtWireAccessor",
+    "BjtCrossWireAccessor",
     "CeeSolverAuditMixin",
     "SimulationTickerMixin",
     "WireLifetimeAvailabilityMixin",

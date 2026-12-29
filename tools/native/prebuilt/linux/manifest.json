@@ -1,6 +1,6 @@
 {
   "platform": "linux",
-  "sha256": "f68a904a6e11426e1892848a8fc40073c8e65375523e6cce80972719c8ae5195",
+  "sha256": "472aa349e6753cb822f0f8e8cbe1756cce5701301768aa684dc4a07d58aaf636",
   "inputs": {
     "tools/build_native_solver.py": "bc5b4db6b1869000a1d5f33bdcbdc3c08ddca31dbd042a9722f0d1c85d328169",
     "tools/native/CMakeLists.txt": "cd6c0301ea0c991b9f36afbd8b8a347aa0ffdc2f5a472c15751aecae59c9d45e",
@@ -13,7 +13,53 @@
     "tools/native/reduction_checks.c": "a863c4499f952ef0a20b922fdcb62f2e645488fa63b6bed756821c93d08aa89c",
     "tools/native/solver_allocation_checks.c": "1f8f0fdc1336ad0579a490db3938e250c632186f255a01b89a50b1f870ea46e8",
     "tools/native/sources.lock.json": "b1eb66114de651215076bbd8ad2b7b65d0af0ae724cb983ccbd081e5ed466c5d",
-    "tools/native/superlu-safety.patch": "86b00296b8e32812760cc9785705e1ace503c346f5761ce9110b3102d79c9dbc"
+    "tools/native/superlu-safety.patch": "86b00296b8e32812760cc9785705e1ace503c346f5761ce9110b3102d79c9dbc",
+    "tools/native/experimental-c76/c/coupled_repair.h": "08feb369e4c85c675ed94e11bbf834300c55cdb089dcc3089a0f4bf3ca5b7989",
+    "tools/native/experimental-c76/c/exception_handler.c": "554ee30827b97946cde9ee2fae3593e0b63a30decfae0a772a3df6fb321a7ec8",
+    "tools/native/experimental-c76/c/native_profile.c": "379833ef8bba746f727584acd4476c7759c303c92fcaa3b19367eeb3c174735b",
+    "tools/native/experimental-c76/c/rejected_capture.c": "bcfc21d366bdf833b742b6e950e7488ad3209773a16207b6909aaeaf53f7ac9f",
+    "tools/native/experimental-c76/c/rejected_capture.h": "07241df7dd43747fbd28894ed1aec8465e1338438dd0f2ac3f3da9a1c4929d38",
+    "tools/native/experimental-c76/c/verify.c": "ab90a5c791d6b558d6ddeb5c8b8837f27faf883cfc7c7d7b09fcd125568e86dd",
+    "tools/native/experimental-c76/include/blas.h": "f64c416c91218f4bb52717a66550cad966bc55844fb973b5ccc5bd37e79136e5",
+    "tools/native/experimental-c76/include/exception_handler.h": "9bb4af55d5c322e0ae3ad69463c2d71225bf9ee3bf13031e36b46a5bcb8f8ad8",
+    "tools/native/experimental-c76/include/native_profile.h": "4b776bb07d76178aeaa8f97c810215a991db06e96ce498bfed144496a796eaa1",
+    "tools/native/experimental-c76/include/reduction.h": "eacf5d2af2b326940d7157f44a557801edc67184b232183a0c99c2bc346b8f1c",
+    "tools/native/experimental-c76/include/util.h": "9d939d3bf772d018ceef72961f9acc7a48032c6ab80989647678adbdb82a5812",
+    "tools/native/experimental-c76/tests/coupled_checks.c": "7aea623fb55d7f6f9f62b028feae5550805b0c8e18e9d94c0a893e45b3273b0c",
+    "tools/experimental/pivot4/native/c/buckets.h": "64cbfe1269bd3cf5772a241fdb442ce29bd65cb917517bd26624d3634811faa4",
+    "tools/experimental/pivot4/native/c/cells.h": "77d23a2fced9e99ca500264fcfa66e675def121f33cd2dd3646a96256b0c0d60",
+    "tools/experimental/pivot4/native/c/cells_forward.h": "5e5a2d7238e857649f5aeb18e2e23e078030436d35bd321a45ad50e298c19c4b",
+    "tools/experimental/pivot4/native/c/direct_core.h": "6137bc80923b6029863189e240ba3124a7ccbbd7cf4062327aecfe58f24f860e",
+    "tools/experimental/pivot4/native/c/first_rows.h": "0cb89eceda91f5b1818dc3e865817df5cf5dfaab543bd3e2aa287c309f8cc11b",
+    "tools/experimental/pivot4/native/c/five.h": "b0551e00ed7c2f115c79a724fd28a0c37ec87097f3f01a71094c418729c61ed2",
+    "tools/experimental/pivot4/native/c/four_scan.h": "909cfafdbe815a8804feec557c8ddd5aadc36bb577abb56f8dc3de28b19eb800",
+    "tools/experimental/pivot4/native/c/full_low.h": "447d8c8020050565c93cea8c82fd704962d73e43567dc8b713aa049af00c0752",
+    "tools/experimental/pivot4/native/c/game_tracker.h": "fa00418dc4bdbfafc7d001b7c4fcbc70a53cb9082a969a7f1e173e854d1113a4",
+    "tools/experimental/pivot4/native/c/layout.h": "d3aafa051d8eb543f7b55a48987d0f8b0ca8833767287ad8cc1163286682f913",
+    "tools/experimental/pivot4/native/c/live_klu.c": "8233a38778db4baeb768d167f924bc694d45a61850911266ddad93a17ee54381",
+    "tools/experimental/pivot4/native/c/mna.c": "06fdea76eab858bae1eb31f01a90c9100549602b9e41ec1ad6924667fb7c8c3b",
+    "tools/experimental/pivot4/native/c/oneblock.h": "8020b23d0c555ef5efd1f4d7440376822c1b70c67c5ed4646152e22339271f27",
+    "tools/experimental/pivot4/native/c/pair.h": "85a500e5a671855088f8254fd0a3d5b450d9b4e5ab897e068262fb3879bd68fd",
+    "tools/experimental/pivot4/native/c/pass_rows.h": "8c5fccc6b6e174e6eede6aa189910628d4e75338a82daa77e3ed7a86113677ee",
+    "tools/experimental/pivot4/native/c/range_claim.h": "edaf6a9a39b199901568f5828745b274e2798a66cff7608fc4aa37c7fe794067",
+    "tools/experimental/pivot4/native/c/refactor_klu.c": "aa54a948679dc0d9ff672714a3cd2d931eb9b65006ba80056d39d38ad146b8a3",
+    "tools/experimental/pivot4/native/c/relay.h": "9bddbeee80b21793f9be465ef9d5781f40de9c61507d915b3aa2ba5cef4fd3ee",
+    "tools/experimental/pivot4/native/c/slots.h": "592f52ae0b100978e22132d211f96b1af674109d34efbced1b0e43568702a5e7",
+    "tools/experimental/pivot4/native/c/solver.c": "07f72cfab6b3cd8ddff24419919a93bc6f3532a07e5134cd6f2dcc357c260523",
+    "tools/experimental/pivot4/native/c/sparse.c": "f8c6038fd3189ef9ea608aa27a220ba2d3e78c15c2be295d31456936797838c5",
+    "tools/experimental/pivot4/native/c/step_assemble.h": "6d4eb2e5c4774cd89e91664df8b3024346c9200e660d33b8e3fbe7c4e3858442",
+    "tools/experimental/pivot4/native/c/step_error.h": "dc702742bd0829e5b696a14fe5c0c66a2610863942268cb628fa295d5312ecc4",
+    "tools/experimental/pivot4/native/c/step_mask.h": "0aa370608e6494d09e8a7fc2fe03aac6e690676d2962e29414f53d2ad8c9568e",
+    "tools/experimental/pivot4/native/c/tail.h": "869d99ba59a84ff485aa3c80e6bcfc268e655d511d26ae57524af8cd96b2f5e4",
+    "tools/experimental/pivot4/native/c/tape.h": "d3ffada30d857b983d8be8448285b0ef3ed7d96389eaaa01da523f37be6e971b",
+    "tools/experimental/pivot4/native/c/trial_single.h": "b29179e4a50218de62c3d595fc73201dc9431c3caaa6804c187546665ba267c5",
+    "tools/experimental/pivot4/native/include/live_klu.h": "c5c34061f04aea4e327ab700eaa49a0aef0032d16dfe398916835af31fc89823",
+    "tools/experimental/pivot4/native/include/solver.h": "4599adec2f7f90c2029d7f521eae8aa8637b5b3083010016fc16a3775a7f644a",
+    "tools/experimental/pivot4/native/include/sparse.h": "0c714755edc61c02fc1050ea9317f8aebb8345dd5fe974f729788cfa5fde870a",
+    "tools/experimental/pivot4/native/include/trial_witness.h": "a390108428ebb8a6b2cf928010140a16d17ccc4b31d198cbe07d6b2dbd25334c",
+    "tools/experimental/pivot4/native/baseline.py": "c5419c67c503f25f41d7837c1e40520d660eef0c15ad6edd13f2665d8d55da0c",
+    "tools/experimental/pivot4/native/linux.py": "4190b2b9815f066ec53467b61dfbde421d80038bde8bfac702c2bcc74f787b7c",
+    "tools/experimental/pivot4/native/linux-inputs.json": "21f18346be93252ccbed12d881faa28eee1e9be67165a356bea3843d748d2199"
   },
   "source_lock": {
     "PowerGrid": {
@@ -30,6 +76,19 @@
       "repository": "OpenMathLib/OpenBLAS",
       "commit": "cd02751b12a909f13ad51163dfe8a54f69af5c94",
       "archive_sha256": "e243a8c6ebdf26a63d30866d3970339c7dd59eac9e32a2dfea88466ed82a30ac"
+    },
+    "SuiteSparse": {
+      "repository": "DrTimothyAldenDavis/SuiteSparse",
+      "commit": "b35a1f9318f4bd42085f4b5ea56f29c89d342d4d"
     }
+  },
+  "experiment": {
+    "id": "Pivot4.11k",
+    "architecture": "x86_64 AVX2",
+    "glibc": "2.35",
+    "compiler": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "compiler_sha256": "821af3c74506283c179ca413bb33e6b528805a4dd8a5c09df125e5ad560a9e89",
+    "source_snapshot_sha256": "ad07eaed9d299e923c6e6814c5ffbdae3131ff4548d919ec18ee563d92233662",
+    "build_record_sha256": "342e3588e3baed1f0554cca79d3096cec05c78d93c98dadff32998469a3aeb09"
   }
 }

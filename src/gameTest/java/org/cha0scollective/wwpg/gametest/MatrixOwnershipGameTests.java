@@ -7,6 +7,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.cha0scollective.wwpg.mixin.ElectricalNetworkAccessor;
+import org.cha0scollective.wwpg.bridge.MatrixBuildScope;
 import org.patryk3211.powergrid.collections.ModdedConfigs;
 import org.patryk3211.powergrid.config.CSolver;
 import org.patryk3211.powergrid.electricity.sim.ElectricalNetwork;
@@ -15,7 +16,9 @@ import org.patryk3211.powergrid.electricity.sim.node.CurrentSourceWire;
 import org.patryk3211.powergrid.electricity.sim.node.FloatingNode;
 import org.patryk3211.powergrid.electricity.sim.node.IElectricNode;
 import org.patryk3211.powergrid.electricity.sim.solver.IAdmittanceAdder;
+import org.patryk3211.powergrid.electricity.sim.solver.NativeMNA;
 import java.util.ArrayList;
+import java.nio.ByteBuffer;
 
 /** Actual mixed dense/sparse and native/Java ownership, not a modeled interceptor. */
 @GameTestHolder("wwpg_matrix_ownership")
@@ -109,6 +112,93 @@ public final class MatrixOwnershipGameTests {
             next.settle(); near(h,next.first.getVoltage(),2,"Fresh owner after cleanup");
         }
         h.succeed();
+    }
+
+    @GameTest(template="empty", batch="matrix_ownership", timeoutTicks=60)
+    public static void scopedAndImmediateWritesKeepContributionOrderAcrossBufferBoundaries(GameTestHelper h) {
+        var network = new ElectricalNetwork(false);
+        network.switchBackend(ModdedConfigs.server().electricity.solver.solverBackend.get());
+        int rows = 257; // More than PG's native command-buffer capacity.
+        for (int row = 0; row < rows; row++) network.addNode(new FloatingNode());
+        var solver = ((ElectricalNetworkAccessor) network).wwpg$solver();
+        try {
+            solver.allocate(rows);
+            solver.setPrecision(1e-7, 1e-12, 1e-6, .99);
+            network.maxIterations = hooks -> 32;
+            for (boolean scoped : new boolean[]{false, true}) {
+                solver.jacobianPrepareForWrite();
+                try (var scope = scoped ? MatrixBuildScope.begin(solver) : null) {
+                    for (int row = 0; row < rows; row++) {
+                        // Reordering these values would change the coefficient.
+                        for (double value : new double[]{1e16, 1, -1e16, 4})
+                            solver.jacobianAdd(row, row, value);
+                    }
+                    if (scoped) MatrixBuildScope.flush(solver);
+                }
+                solver.finishJacobianWrite();
+                for (int step = 0; step <= 16; step++) {
+                    solver.zeroRHS();
+                    for (int row = 0; row < rows; row++) {
+                        if (step > 0) solver.jacobianAdd(row, row, 1);
+                        solver.rhsAdd(row, (4 + step) * (step + 1));
+                    }
+                    solver.finishJacobianWrite();
+                    for (int warm = 0; warm < 3; warm++) solver.singleTick();
+                    h.assertTrue(solver.isConverged(), "Matrix writes did not converge");
+                    for (int row = 0; row < rows; row++)
+                        near(h, solver.stateVector().get(row, 0), step + 1,
+                                "Scoped=" + scoped + ", step=" + step + ", row=" + row);
+                }
+            }
+            h.succeed();
+        } finally { network.cleanup(); }
+    }
+
+    @GameTest(template="empty", batch="matrix_ownership", timeoutTicks=60)
+    public static void nativeScopePreservesStructuralZerosAndUnscopedInvalidValues(GameTestHelper h) {
+        var network = new ElectricalNetwork(false);
+        network.switchBackend(CSolver.SolverBackend.NATIVE);
+        var solver = ((ElectricalNetworkAccessor) network).wwpg$solver();
+        try {
+            solver.allocate(3);
+            solver.jacobianPrepareForWrite();
+            var buffer = nativeCommands((NativeMNA) solver);
+            try (var scope = MatrixBuildScope.begin(solver)) {
+                solver.jacobianAdd(2, 1, 3);
+                solver.jacobianAdd(2, 1, -3);
+                solver.jacobianAdd(0, 0, 0);
+                solver.jacobianAdd(0, 0, -0.0);
+                h.assertTrue(buffer.position() == 0, "Scoped write escaped before flush");
+                MatrixBuildScope.flush(solver);
+            }
+            h.assertTrue(buffer.position() == 32, "Cancelling contributions lost their structural zero");
+            var commands = buffer.duplicate().order(buffer.order());
+            commands.flip();
+            for (double value : new double[]{3, -3})
+                h.assertTrue(commands.getInt() == 2 && commands.getInt() == 1 && commands.getDouble() == value,
+                        "Structural zero did not use PG's two ordinary writes");
+            for (double value : new double[]{Double.NaN, Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY})
+                solver.jacobianAdd(1, 2, value);
+            solver.jacobianAdd(0, 0, -0.0);
+            h.assertTrue(buffer.position() == 80, "Immediate values were swallowed or zero was emitted");
+            commands = buffer.duplicate().order(buffer.order());
+            commands.position(32);
+            for (double value : new double[]{Double.NaN, Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY})
+                h.assertTrue(commands.getInt() == 1 && commands.getInt() == 2
+                                && Double.doubleToRawLongBits(commands.getDouble()) == Double.doubleToRawLongBits(value),
+                        "Unscoped invalid value changed before native validation");
+            // Do not solve this deliberately invalid matrix. The ordinary failure
+            // fixtures separately verify rejection and recovery through JNI.
+            h.succeed();
+        } finally { network.cleanup(); }
+    }
+
+    private static ByteBuffer nativeCommands(NativeMNA solver) {
+        try {
+            var field = NativeMNA.class.getDeclaredField("jacobianOps");
+            field.setAccessible(true);
+            return (ByteBuffer) field.get(solver);
+        } catch (ReflectiveOperationException error) { throw new AssertionError(error); }
     }
 
     private static void near(GameTestHelper h,double actual,double expected,String detail) {

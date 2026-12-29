@@ -10,13 +10,17 @@ import org.patryk3211.powergrid.electricity.sim.solver.JavaMNA;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(value = JavaMNA.class, remap = false)
-public abstract class PgJavaMnaMixin {
+public abstract class PgJavaMnaMixin implements MatrixBuildScope.Owner {
+    @Unique private volatile MatrixBuildScope wwpg$matrixBuild;
+    @Override public MatrixBuildScope wwpg$matrixBuild() { return wwpg$matrixBuild; }
+    @Override public void wwpg$matrixBuild(MatrixBuildScope scope) { wwpg$matrixBuild = scope; }
     @Shadow @Final public ElectricalNetwork network;
     @Shadow private double[] columnScales;
     @Shadow private double[] rowScales;

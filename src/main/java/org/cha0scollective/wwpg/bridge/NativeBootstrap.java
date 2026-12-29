@@ -13,11 +13,23 @@ import java.util.Properties;
 public final class NativeBootstrap {
     private NativeBootstrap() {}
 
+    // The experimental build pins both libraries. JNI extensions must have
+    // the same platform boundary as the guarded loader.
+    private static final String PLATFORM = platform(System.getProperty("os.name", ""),
+            System.getProperty("os.arch", ""));
+
+    static String platform(String os, String arch) {
+        if (!arch.equalsIgnoreCase("amd64") && !arch.equalsIgnoreCase("x86_64")) return null;
+        String name = os.toLowerCase(Locale.ROOT);
+        return name.startsWith("windows") ? "windows" : name.equals("linux") ? "linux" : null;
+    }
+
+    public static boolean isSupportedPlatform() {
+        return PLATFORM != null;
+    }
+
     public static Path installGuarded() throws IOException {
-        String arch = System.getProperty("os.arch", "").toLowerCase(Locale.ROOT);
-        if (!arch.equals("amd64") && !arch.equals("x86_64")) return null;
-        String os = System.getProperty("os.name", "").toLowerCase(Locale.ROOT);
-        String platform = os.startsWith("windows") ? "windows" : os.equals("linux") ? "linux" : null;
+        String platform = PLATFORM;
         if (platform == null) return null;
         String name = platform.equals("windows") ? "libpowergridNative7.dll" : "libpowergridNative7.so";
         var manifest = new Properties();

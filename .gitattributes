@@ -36,3 +36,5 @@ tools/experimental/native-stage-profile/** -text
 tools/experimental/native-reduction/*.c -text
 tools/experimental/native-reduction/*.h -text
 tools/experimental/native-residual/** -text
+tools/experimental/pivot5/native/** -text
+tools/experimental/pivot4/native/*.py text eol=lf

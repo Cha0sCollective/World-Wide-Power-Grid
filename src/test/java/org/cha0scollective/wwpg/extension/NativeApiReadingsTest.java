@@ -3,9 +3,14 @@ package org.cha0scollective.wwpg.extension;
 import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import org.junit.jupiter.api.Test;
 import org.patryk3211.powergrid.electricity.base.IElectric;
 import org.patryk3211.powergrid.electricity.base.ITerminalPlacement;
+import org.junit.jupiter.api.Test;
+import net.minecraft.core.BlockPos;
+import org.patryk3211.powergrid.electricity.wire.BlockWireEndpoint;
+import org.cha0scollective.wwpg.extension.NativeApiReadings.Frame;
+import org.cha0scollective.wwpg.extension.NativeApiReadings.FrameTable;
+import org.cha0scollective.wwpg.extension.NativeApiReadings.Key;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -40,6 +45,130 @@ class NativeApiReadingsTest {
         assertThrows(IllegalArgumentException.class, () -> NativeApiReadings.summarize(new double[]{Double.POSITIVE_INFINITY}));
         assertThrows(IllegalArgumentException.class, () -> NativeApiReadings.summarize(new double[]{2e15}));
         assertEquals(1e15, NativeApiReadings.summarize(new double[]{1e15, 1e15}).rmsVoltageVolts(), 1);
+    }
+
+    private static Frame frame(int id) {
+        return new Frame(new Key(BlockPos.ZERO, id), null, null, new Object(), 16);
+    }
+
+    private static Frame bind(FrameTable table, int position, Frame expected) {
+        return table.bind(position, expected.key.pos(), expected.key.nativeId(),
+                expected.node, expected.block, expected.anchor, expected.values.length);
+    }
+
+    @Test void matchingSlotStartsANewWaveformButReusesItsKeyAndStorage() {
+        var previous = new FrameTable();
+        var old = frame(2);
+        previous.add(new BlockWireEndpoint(BlockPos.ZERO, 2), old);
+        old.sample(0, 8.5, true);
+        old.sample(1, 0, false);
+        assertNotNull(old.status);
+        var next = previous.bind(0, new BlockPos(0, 0, 0), 2, null, null, old.anchor, 16);
+        assertSame(old, next);
+        assertEquals(0, next.count);
+        assertNull(next.status);
+        next.sample(0, -7.25, true);
+        assertEquals(-7.25, next.values[0]);
+        assertEquals(1, next.count);
+    }
+
+    @Test void aSlotCannotMaskReplacementDifferentPositionOrChangedSubsteps() {
+        var previous = new FrameTable();
+        var old = frame(2);
+        previous.add(new BlockWireEndpoint(BlockPos.ZERO, 2), old);
+        old.sample(0, 4, true);
+        var owner = new Object();
+        var replaced = previous.bind(0, BlockPos.ZERO, 2, null, null, owner, 16);
+        assertNotSame(old, replaced);
+        assertSame(owner, replaced.anchor);
+        var wider = previous.bind(0, BlockPos.ZERO, 2, null, null, old.anchor, 32);
+        assertNotSame(old, wider);
+        assertEquals(32, wider.values.length);
+        var moved = previous.bind(0, new BlockPos(7, 0, 0), 2, null, null, old.anchor, 16);
+        assertNotSame(old, moved);
+        assertEquals(7, moved.key.pos().getX());
+        assertEquals(1, old.count);
+    }
+
+    @Test void mutableSourceIsSnapshottedEvenWhenTheSlotLooksRight() {
+        var previous = new FrameTable();
+        var old = frame(2);
+        previous.add(new BlockWireEndpoint(BlockPos.ZERO, 2), old);
+        var pos = new BlockPos.MutableBlockPos(0, 0, 0);
+        assertSame(old, previous.bind(0, pos, 2, null, null, old.anchor, 16));
+        pos.set(1, 0, 0);
+        var moved = previous.bind(0, pos, 2, null, null, old.anchor, 16);
+        pos.set(2, 0, 0);
+        assertEquals(0, old.key.pos().getX());
+        assertEquals(1, moved.key.pos().getX());
+    }
+
+    @Test void terminalLookupSupportsReorderingAppearanceAndRemoval() {
+        var table = new FrameTable();
+        var a = frame(0);
+        var b = frame(1);
+        table.add(new BlockWireEndpoint(BlockPos.ZERO, 0), a);
+        table.add(new BlockWireEndpoint(BlockPos.ZERO, 1), b);
+        assertSame(a, bind(table, 0, a));
+        assertSame(b, bind(table, 0, b));
+        assertSame(a, bind(table, 1, a));
+        assertEquals(new Key(BlockPos.ZERO, 2), bind(table, 2, frame(2)).key);
+        assertNull(table.get(new Key(BlockPos.ZERO, 2)));
+        table.clear();
+        assertNotSame(a, bind(table, 0, a));
+        assertTrue(table.values().isEmpty());
+    }
+
+    @Test void queryDuringCollectionAlsoFindsLaterTerminalsAndReplacements() {
+        var table = new FrameTable();
+        var a = frame(0);
+        var b = frame(1);
+        table.add(new BlockWireEndpoint(BlockPos.ZERO, 0), a);
+        assertNull(table.get(b.key));
+        table.add(new BlockWireEndpoint(BlockPos.ZERO, 1), b);
+        assertSame(b, table.get(b.key));
+        var replacement = frame(0);
+        table.add(new BlockWireEndpoint(BlockPos.ZERO, 0) {}, replacement);
+        assertSame(replacement, bind(table, 0, replacement));
+        assertEquals(2, table.values().size());
+        assertFalse(table.values().contains(a));
+    }
+
+    @Test void mutablePositionMayAliasAnOrdinaryEndpointBeforeTheFirstLookup() {
+        var table = new FrameTable();
+        var first = frame(0);
+        var replacement = frame(0);
+        var pos = new BlockPos.MutableBlockPos(1, 0, 0);
+        var endpoint = new BlockWireEndpoint(pos, 0);
+        table.add(new BlockWireEndpoint(BlockPos.ZERO, 0), first);
+        pos.set(0, 0, 0);
+        assertEquals(first.key.pos(), endpoint.getPos());
+        table.add(endpoint, replacement);
+        assertSame(replacement, bind(table, 0, replacement));
+        assertEquals(1, table.values().size());
+    }
+
+    @Test void readingTheOldTableBeforeAReorderPreservesEachKey() {
+        var previous = new FrameTable();
+        var first = frame(0);
+        var second = frame(1);
+        previous.add(new BlockWireEndpoint(BlockPos.ZERO, 0), first);
+        previous.add(new BlockWireEndpoint(BlockPos.ZERO, 1), second);
+        assertSame(first, previous.get(first.key));
+        assertSame(second, bind(previous, 0, second));
+        assertSame(first, bind(previous, 1, first));
+        assertEquals(new Key(BlockPos.ZERO, 2), bind(previous, 2, frame(2)).key);
+        assertNull(previous.get(new Key(BlockPos.ZERO, 2)));
+    }
+
+    @Test void aCustomAliasAlwaysUsesTheFinalBindingEvenBeforeAMeterRead() {
+        var table = new FrameTable();
+        var a = frame(0);
+        var b = frame(0);
+        table.add(new BlockWireEndpoint(BlockPos.ZERO, 0) {}, a);
+        table.add(new BlockWireEndpoint(BlockPos.ZERO, 0), b);
+        assertSame(b, bind(table, 0, b));
+        assertEquals(1, table.values().size());
     }
 
     @Test void troughEditsKeepPgFirstHitsAndDoNotRepeatHeadSearches() {
