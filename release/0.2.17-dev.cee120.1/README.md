@@ -55,7 +55,7 @@ Local files: local/headless-0217-1/validation/alpha-review-0217-1/review-downloa
 Candidate verification SHA256: 13472a4d9a0a549c3d0f4b07e309c0a4704470e1047e8b7bff1a0ecc3d6b0434.
 The archive is deliberately marked not publishable. It is not an accepted
 release bundle. All five files were independently checked against the layout.
-The approved 24 release-process checks from this campaign were retained after
+The 24 passing release-process checks from this campaign were retained after
 confirming the tool sources were unchanged; they were not rerun for grouping.
 
 The proposed notes contain 195 words and three highlights. SDK documentation
