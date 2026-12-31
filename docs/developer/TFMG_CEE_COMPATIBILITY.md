@@ -1,6 +1,11 @@
 # TFMG-CEE compatibility development
 
-This page covers the unpublished `.2` campaign and the subsequent
+For `0.2.17-dev.cee120.4`, both [focused tests](../../release/0.2.17-dev.cee120.4/tfmg-checks.json)
+passed on each solver with the separately supplied 1.3.4-beta fork.
+The optional fork was outside the standard 286 headless jobs.
+Graphical acceptance has not been run for this build.
+
+The development history below covers the unpublished `.2` campaign and the subsequent
 `0.2.17-dev.cee120.3` physical-post correction. The published
 `.1` alpha and its acceptance record are unchanged. TFMG remains a separately
 obtained optional mod; its jar, sources and assets are not included in WWPG.

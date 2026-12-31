@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "repository": "Cha0sCollective/World-Wide-Power-Grid",
+  "documentation_ref": "0.2.17-dev.cee120.4",
+  "summary": "This WWPG 0.2.17 alpha adds support for [TFMG-CEE 1.3.4-beta](https://github.com/ShallowAssumption/Create-TFMG-CEE/releases/tag/v1.3.4-beta) alongside Power Grid on CEE 1.2.0 build 132. **Test on a copy of your world.** The fork removes some original TFMG content. All 286 required headless checks passed across two runs. TFMG-CEE passed separate checks on both solvers. Graphical acceptance has not been run.",
+  "changes": [
+    "Power TFMG-CEE bulbs, traffic lights, freezers, polarizers and electrode holders with Power Grid sources and wires.",
+    "Wire the large switch using one visible post on each half. Closing the arm now completes the circuit with CEE or Power Grid wires.",
+    "Fixed a Linux Native solver issue that could leave capacitors discharged when a diode switched from blocking current to conducting it."
+  ],
+  "installation": "Use Minecraft 1.21.1, NeoForge 21.1.268, Java 21, Create 6.0.10, CEE 1.21.1-1.2.0-132, Power Grid 0.6.2 and Architectury 13.0.12. Set Power Grid\u2019s `multiTicks` to 16. Match server and client mod versions. The combined Stationary Yard requires CC:Tweaked 1.121.0 and Pinout 0.2.1. Download TFMG-CEE separately if you use it.",
+  "optional_installation": "TFMG-CEE 1.3.4-beta is optional and distributed separately. The combined Stationary Yard requires CC:Tweaked 1.121.0 and Pinout 0.2.1. Graphical acceptance has not been run."
+}

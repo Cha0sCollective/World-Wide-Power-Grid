@@ -1,6 +1,11 @@
 # Install and try WWPG
 
-The current CEE 1.2 alpha is **`0.2.17-dev.cee120.1`**, integrating the
+[**WWPG 0.2.17-dev.cee120.4**](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.17-dev.cee120.4) is the current CEE 1.2 alpha.
+Use CEE 1.2.0-132, Power Grid 0.6.2 and NeoForge 21.1.268. The alpha adds
+optional TFMG-CEE support and fixes a Linux Native diode switching issue.
+**Test on a copy of your save.** Graphical acceptance has not been run.
+
+The previous CEE 1.2 alpha is **`0.2.17-dev.cee120.1`**, integrating the
 0.2.17 Modernized trough, panel, chaseway and gear-cell improvements with
 CEE 1.2.0-132 / PG 0.6.2 on NeoForge 21.1.268. All 286 required headless entries
 passed across Windows/Linux and both solvers. Graphical acceptance has not
@@ -34,14 +39,11 @@ alpha exception for this exact build.
 
 WWPG lets stationary equipment from **Create: Electro Energetics (CEE)** and **Power Grid (PG)** share power and wires. You can run mixed factories, use either mod's handheld meters, and control equipment with panels and circuit boards.
 
-This guide targets the **`0.2.17-dev.cee120.1`** alpha for
-CEE **1.2.0-132**. Use the supplied gameplay jar and copies of your saves.
-The [readiness record](developer/CEE_120_READINESS.md) records this candidate's
-passing full headless campaign and exact inputs. Graphical acceptance remains
-pending for this candidate.
+For **0.2.17-dev.cee120.4**, use the exact versions below. If you want the extra
+machines, install [TFMG-CEE 1.3.4-beta](https://github.com/ShallowAssumption/Create-TFMG-CEE/releases/tag/v1.3.4-beta)
+separately on both server and client. The fork removes some original TFMG
+content. Back up your world and test a copy before switching.
 
-The [published `.12` alpha guide](https://github.com/Cha0sCollective/World-Wide-Power-Grid/blob/0.2.12-dev.cee120.1/docs/INSTALL.md)
-retains its NeoForge 21.1.262 / CC:Tweaked 1.120.2 inputs and 286-job result.
 WWPG 0.2.17 is the stable release for CEE 1.1.5; use its
 [stable installation guide](https://github.com/Cha0sCollective/World-Wide-Power-Grid/blob/0.2.17/docs/INSTALL.md)
 for ordinary play. See [supported content](SUPPORT.md).
@@ -58,15 +60,11 @@ Use this development dependency set, with the same mod versions on the server an
 | Create: Electro Energetics | 1.21.1-1.2.0-132 |
 | Power Grid | Minecraft 1.21.1, 0.6.2 |
 | Architectury API | NeoForge 13.0.12 |
-| WWPG | 0.2.17-dev.cee120.1 |
+| WWPG | 0.2.17-dev.cee120.4 |
 
 Power Dock 0.3.0-preview and Sable 2.0.5 are optional for moving connectors.
 The published `.8` alpha's wire-coordinate checks also cover CEE 1.1.3 and 1.1.4; those are
 additional compatibility observations. See [Version compatibility](VERSION_COMPATIBILITY.md).
-
-The published `.14` alpha includes Stationary Yard and API Workshop exports
-that passed its headless campaign and exact-archive reopens. Those archives
-retain their original identities and have not been retested on this candidate.
 
 Use the full Create release jar. The [historical .8 alpha verification download](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/download/0.2.10-dev.cee120.8/wwpg-0.2.10-dev.cee120.8-verification.zip) records its dependency versions, checksums and limited test scope. WWPG does not include these other mods; download and install them separately.
 
@@ -76,12 +74,12 @@ No experimental JVM flags are needed. Keep PG at **16 electrical substeps** as s
 
 To control circuits with computers, also install **CC;CPG: Pinout 0.2.1** and **CC:Tweaked 1.121.0** on the server and every client. Use the **Stationary Test Yard — Pinout** world for its ready-made programs. These two mods are optional for ordinary WWPG factories; [Pinout downloads](../release/optional-artifacts.json) and [the current CC:Tweaked input](../tools/test-suites.json) identify the exact files.
 
-Use CC:Tweaked 1.121.0 with NeoForge 21.1.266 for this development candidate.
+Use CC:Tweaked 1.121.0 with NeoForge 21.1.268 for this alpha.
 Older-loader compatibility checks retain their separate 1.120.2 input.
 
 ## Installation
 
-1. Download `wwpg-0.2.16-dev.cee120.1.jar` from the [alpha release](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.16-dev.cee120.1). For the published `.15` alpha, follow [its versioned guide](https://github.com/Cha0sCollective/World-Wide-Power-Grid/blob/0.2.15-dev.cee120.1/docs/INSTALL.md).
+1. Download `wwpg-0.2.17-dev.cee120.4.jar` from the [alpha release](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.17-dev.cee120.4).
 2. Put it and the required dependency jars in the instance's `mods` directory.
 3. Launch once to generate configuration, then stop the game or server.
 4. In `config/powergrid-server.toml`, edit the existing solver settings to the values below. Keep the other PG solver settings at their defaults.
@@ -150,7 +148,7 @@ These diagnostic commands require operator permission level 2:
 
 ## Download a world to try
 
-Download the [example-worlds bundle](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/download/0.2.16-dev.cee120.1/wwpg-0.2.16-dev.cee120.1-example-worlds.zip) and extract it. Its `worlds` folder has one combined `wwpg-0.2.16-dev.cee120.1-stationary-yard.zip`. It includes the ordinary yard and the computer stations. Install CC:Tweaked and Pinout on the server and every client before opening it; ordinary factories still do not require those optional mods.
+Download the [example-worlds bundle](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/download/0.2.17-dev.cee120.4/wwpg-0.2.17-dev.cee120.4-example-worlds.zip) and extract it. Its `worlds` folder has one combined `wwpg-0.2.17-dev.cee120.4-stationary-yard.zip`. It includes the ordinary yard and the computer stations. Install CC:Tweaked and Pinout on the server and every client before opening it; ordinary factories still do not require those optional mods.
 
 Extract the named save folder into your instance's `saves` directory. Goggles and tools are at spawn. Try switching the factory lamps, watching the pump and heater, changing transformer voltages, or operating panels and boards. The [station guide](STATIONARY_YARD.md) explains what to do, what you should see and how to reset each example.
 
@@ -165,7 +163,7 @@ Read the [benchmark guide](BENCHMARK_YARD.md) before opening it. Its actual size
 
 ## Extension API Workshop
 
-The [example-worlds bundle](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/download/0.2.16-dev.cee120.1/wwpg-0.2.16-dev.cee120.1-example-worlds.zip) also contains `wwpg-0.2.16-dev.cee120.1-api-workshop.zip` and its Pinout edition in `worlds`. This separate world requires both example add-ons from the bundle's `workshop-mods` folder on the server and every client:
+The [example-worlds bundle](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/download/0.2.17-dev.cee120.4/wwpg-0.2.17-dev.cee120.4-example-worlds.zip) also contains `wwpg-0.2.17-dev.cee120.4-api-workshop.zip` and its Pinout edition in `worlds`. This separate world requires both example add-ons from the bundle's `workshop-mods` folder on the server and every client:
 
 - `wwpg-api-example-1.0.0.jar` — general API machines
 - `wwpg-upstream-api-example-1.0.0.jar` — native panel and board extensions

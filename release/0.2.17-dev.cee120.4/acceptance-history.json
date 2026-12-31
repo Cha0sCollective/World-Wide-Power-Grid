@@ -1,0 +1,36 @@
+{
+  "original_run": 53007405808,
+  "original_conclusion": "failure",
+  "retained": 244,
+  "continuation_run": 53013888166,
+  "continuation_conclusion": "success",
+  "executed": 42,
+  "records": {
+    "final-verification.json": {
+      "path": "alpha-review-0217-4/evidence/final-verification.json.original.bin",
+      "sha256": "39e43c13832240256cb86787a8f27d83ec2e454d1205ebad6bca256229262696",
+      "bytes": 27401
+    },
+    "completion/53013888166/coverage.json": {
+      "path": "alpha-review-0217-4/evidence/coverage.json.original.bin",
+      "sha256": "4f0014001ac281682d18c41f471fd2dc417c2f70e74c74f7f4362b7befbc41e7",
+      "bytes": 1668
+    },
+    "preparation-verification.json": {
+      "path": "alpha-review-0217-4/evidence/preparation-verification.json.original.bin",
+      "sha256": "ed956c58d0c085b9d18e31860ad75b448aef54b3423e1ab570da67bb8dbb561a",
+      "bytes": 711
+    },
+    "reference-review.json": {
+      "path": "alpha-review-0217-4/evidence/reference-review.json.original.bin",
+      "sha256": "c5a75e135b13aa96c45cb0a010e7d8ae51e9a3ccc9c7097a18ca5b12b7c95730",
+      "bytes": 3486
+    },
+    "packaged-jar.json": {
+      "path": "alpha-review-0217-4/evidence/packaged-jar.json.original.bin",
+      "sha256": "685323303d5ec4cb412c7e5cf72326c13532b2698c9fef99526d1240c27105fc",
+      "bytes": 548
+    }
+  },
+  "detail": "Two Pinout Lua restart checks timed out during Windows Java ADDONS setup. The same frozen jars passed all 42 missing jobs on continuation. Timeout cause unconfirmed."
+}

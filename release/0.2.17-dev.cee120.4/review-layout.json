@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "state": "review_only_not_publishable",
+  "version": "0.2.17-dev.cee120.4",
+  "source_sha": "3eb5a341a260aa9a59d38eed50c9a20d89bf8c3b",
+  "documentation_source_sha": "3eb5a341a260aa9a59d38eed50c9a20d89bf8c3b",
+  "notes_sha256": "2292f97c51ad70e22d55de909171dd7d0e4ef15b0ca7178bdc6334eb30d2fec1",
+  "assets": [
+    {
+      "filename": "wwpg-0.2.17-dev.cee120.4.jar",
+      "sha256": "e4bae55764a4292bee74df65fd6136e4b4bd48ff7bd64fbe93af77fe424577d9",
+      "bytes": 5257215
+    },
+    {
+      "filename": "wwpg-0.2.17-dev.cee120.4-example-worlds.zip",
+      "sha256": "a0ec6c5915c67ab6e5b563b7aabbf7aa8587b91efae6e9e101f232bb4ba4f31a",
+      "bytes": 2051524
+    },
+    {
+      "filename": "wwpg-0.2.17-dev.cee120.4-developer-sdk.zip",
+      "sha256": "dde65d4db70e7657c0f6f6f6d29764620611a9dfd58cb60699558324210d5d32",
+      "bytes": 1094528
+    },
+    {
+      "filename": "wwpg-0.2.17-dev.cee120.4-verification.zip",
+      "sha256": "fc07b23fbe01c03ad61a33719317aeba521b76364986048fe5490d8e9c90e7e8",
+      "bytes": 181913629
+    },
+    {
+      "filename": "wwpg-0.2.17-dev.cee120.4-checksums.txt",
+      "sha256": "ba34b285b19e56901ae738c10e87ec29d60af2f7a2676bb03490032e337309b1",
+      "bytes": 422
+    }
+  ],
+  "headless_acceptance_passed": true,
+  "graphical_acceptance_passed": false,
+  "publication_authorized": false
+}

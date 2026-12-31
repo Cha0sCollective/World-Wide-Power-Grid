@@ -104,6 +104,14 @@ CEE 132 / PG 0.6.2 and platform-specific runtime hashes, three tested/reopened
 exports and approved notes. Only graphical acceptance is excepted; earlier
 exact-build gates and published evidence remain unchanged.
 
+The owner approved the notes, publication and a headless-only exception
+for `0.2.17-dev.cee120.4` with gameplay SHA-256
+`e4bae55764a4292bee74df65fd6136e4b4bd48ff7bd64fbe93af77fe424577d9`.
+`release_alpha_0217_4_exception.py` checks the original 244 passes, the 42
+Windows Java ADDONS continuation passes, both sets of 168 JVM tests, the
+separate TFMG-CEE checks, runtime dependencies, companion, SDK, worlds
+and approved notes. Only graphical acceptance is excepted.
+
 Full-suite runs require an explicit user request, including the end-of-day
 run. During development, check the changed area. A release that changes only
 the runtime's version metadata may reuse preserved passing full acceptance:

@@ -1,11 +1,17 @@
 # CEE 1.2 development readiness
 
-Current alpha: `0.2.17-dev.cee120.1`, integrating stable 0.2.17 (`fe6d8d5`).
+Current alpha: `0.2.17-dev.cee120.4`, integrating stable 0.2.17 (`fe6d8d5`).
 Runtime: CEE 1.2.0-132 / PG 0.6.2 / NeoForge 21.1.268. The requested full
 headless campaign passed against one GitHub-built frozen candidate. Graphical
 acceptance was not run; the owner approved the notes, publication and an
 exact-build headless-only alpha exception. Earlier records below retain
 their original sources, hashes and outcomes.
+
+## 0.2.17-dev.cee120.4
+
+The [release record](../../release/0.2.17-dev.cee120.4/README.md) identifies
+the 244 retained passes and 42 continuation passes at commit `3eb5a34`.
+The separate TFMG-CEE checks passed on both solvers.
 
 ## Published alpha: 0.2.17-dev.cee120.1
 

@@ -1,6 +1,11 @@
 # World-Wide Power Grid
 
-The current CEE 1.2 alpha is **`0.2.17-dev.cee120.1`**, integrating the
+[**WWPG 0.2.17-dev.cee120.4**](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.17-dev.cee120.4) is the current CEE 1.2 alpha.
+Use CEE 1.2.0-132, Power Grid 0.6.2 and NeoForge 21.1.268. The alpha adds
+optional TFMG-CEE support and fixes a Linux Native diode switching issue.
+**Test on a copy of your save.** Graphical acceptance has not been run.
+
+The previous CEE 1.2 alpha is **`0.2.17-dev.cee120.1`**, integrating the
 0.2.17 Modernized trough, panel, chaseway and gear-cell improvements with
 CEE 1.2.0-132 / PG 0.6.2 on NeoForge 21.1.268. All 286 required headless entries
 passed across Windows/Linux and both solvers. Graphical acceptance has not

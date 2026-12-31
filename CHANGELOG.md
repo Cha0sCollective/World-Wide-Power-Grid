@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.17-dev.cee120.4 (unreleased)
+## [0.2.17-dev.cee120.4](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.17-dev.cee120.4)
 
 - Keep a stable voltage reference on floating circuits with CEE diodes. This
   fixes a Linux Native failure that could leave a capacitor discharged after
@@ -8,14 +8,14 @@
 - Restore the level cache in the upstream test jar so its reference worlds
   save cleanly when chunks unload.
 
-## 0.2.17-dev.cee120.3 (unreleased)
+### Included changes from internal build .3
 
 - Join the visible post on each physical half of a TFMG-CEE large switch. Only
   the main arm controls its single contact; the secondary device adds no branch.
 - Retain only a verified scalar contact across unload, without keeping block
   entities or worlds alive or forcing the companion chunk to load.
 
-## 0.2.17-dev.cee120.2 (unreleased)
+### Included changes from internal build .2
 
 - Recognize the CEE edition of TFMG without activating Power Grid's incompatible
   legacy TFMG bridge. Original TFMG keeps its existing bridge.
