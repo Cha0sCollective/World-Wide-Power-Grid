@@ -539,7 +539,8 @@ tasks.register('prepareReferenceConfig') {
         target.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson([
             required: true, minVersion: '0.8', package: 'org.cha0scollective.wwpg.mixin',
             compatibilityLevel: 'JAVA_21', plugin: 'org.cha0scollective.wwpg.mixin.CeeReferenceControlPlugin',
-            mixins: ['NativeResourceMixin', 'PgNativeFailureMixin', 'PgSolverFailureMixin', 'RegistrateCallbacksMixin', 'ElectricalNetworkAccessor', 'ReferenceTeardownMixin', 'CeeReferencePrecisionMixin'],
+            // API chunk-unload listeners still need the level-owned cache when saving the control world.
+            mixins: ['NativeResourceMixin', 'PgNativeFailureMixin', 'PgSolverFailureMixin', 'RegistrateCallbacksMixin', 'ElectricalNetworkAccessor', 'LevelTerminalCacheMixin', 'ReferenceTeardownMixin', 'CeeReferencePrecisionMixin'],
             client: [], injectors: [defaultRequire: 1]
         ])) + '\n'
     }

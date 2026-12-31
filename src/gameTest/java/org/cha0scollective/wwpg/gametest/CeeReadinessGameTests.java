@@ -98,6 +98,35 @@ public final class CeeReadinessGameTests {
             fixture.record("reverse-hold");audit(h);h.succeed();
         }finally{fixture.close();}});
     }
+    @GameTest(template="empty",batch="wwpg_cee_readiness",timeoutTicks=80)
+    public static void floatingDiodeWithoutPreferredZeroStillHasAReference(GameTestHelper h) {
+        if (!CeeCompatibility.modern()) { h.succeed(); return; }
+        var fixture = new Fixture(h, "diode-no-preference");
+        fixture.preferred = null;
+        fixture.source = supply(1, 10);
+        fixture.series = ElectricalProperties.resistor(99);
+        fixture.load = diode();
+        fixture.start();
+        h.runAtTickTime(20, () -> {
+            var bridge = org.cha0scollective.wwpg.bridge.Bridges.get(h.getLevel());
+            var branch = (org.cha0scollective.wwpg.bridge.LinearBranch) bridge.branchIdentity(fixture.b, fixture.g);
+            var network = branch.network();
+            var access = (org.cha0scollective.wwpg.mixin.ElectricalNetworkAccessor) network;
+            h.assertTrue(!bridge.hasPhysicalReference(network) && access.wwpg$groundCount() == 2,
+                    "Diode without preferred zero needs a numerical reference beside its leakage");
+            fixture.preferred = fixture.g;
+        });
+        h.runAtTickTime(30, () -> {
+            try {
+                var result = InfrastructureSavedData.load(h.getLevel()).ticker.lastResults;
+                BoardComponentGameTests.near(h, result.getVoltageAt(fixture.g), 0, .0001, "Nominated zero");
+                double current = result.getCurrentThrough(fixture.b, fixture.g);
+                h.assertTrue(current > .08 && current < .101, "Forward diode current: " + current);
+                audit(h);
+                h.succeed();
+            } finally { fixture.close(); }
+        });
+    }
     @GameTest(template="empty",batch="wwpg_cee_readiness",timeoutTicks=100)
     public static void lateRejectionRestoresAllNumericalHistoryBesideHealthyCircuit(GameTestHelper h) {
         if(Boolean.getBoolean("wwpg.test.upstreamReference")){h.succeed();return;}
@@ -250,7 +279,7 @@ public final class CeeReadinessGameTests {
         void prepare(AddToElectricGraphEvent event){if(!active||event.level!=helper.getLevel())return;
             connect(event.builder,a,g,source);connect(event.builder,a,b,series);connect(event.builder,b,g,load);
             if(leak){event.builder.connect(b,c,ElectricalProperties.resistor(999));event.builder.connect(c,g,ElectricalProperties.resistor(1));}
-            event.builder.defaultZeroPotential(preferred,priority);}
+            if(preferred!=null)event.builder.defaultZeroPotential(preferred,priority);}
         void check(double voltage,double sourceCurrent,double loadCurrent){
             var results=InfrastructureSavedData.load(helper.getLevel()).ticker.lastResults;
             if(results instanceof CeeResultsAvailability availability)helper.assertTrue(availability.available(a,g)&&availability.available(b),"Synthetic circuit unavailable");

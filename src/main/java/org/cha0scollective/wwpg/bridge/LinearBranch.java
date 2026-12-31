@@ -2,14 +2,17 @@ package org.cha0scollective.wwpg.bridge;
 
 import com.george_vi.electroenergetics.simulation.electrical_properties.ElectricalProperties;
 import org.patryk3211.powergrid.electricity.sim.ElectricalNetwork;
+import org.patryk3211.powergrid.electricity.sim.node.CurrentSourceWire;
 import org.patryk3211.powergrid.electricity.sim.node.IElectricNode;
 import org.patryk3211.powergrid.electricity.sim.node.VoltageSourceCoupling;
+
+import java.util.function.Consumer;
 
 /** A persistent PG stamp. Parameter changes do not replace its nodes or wires. */
 public final class LinearBranch {
     private final PropertyCurrentSourceWire norton;
     private final VoltageSourceCoupling voltage;
-    private final java.util.List<org.patryk3211.powergrid.electricity.sim.node.CurrentSourceWire> nonlinearGrounds=new java.util.ArrayList<>();
+    private final java.util.List<CurrentSourceWire> nonlinearGrounds = new java.util.ArrayList<>();
     private ElectricalProperties properties;
 
     public LinearBranch(ElectricalNetwork network, IElectricNode first, IElectricNode second,
@@ -45,6 +48,9 @@ public final class LinearBranch {
     }
 
     public void beginFrame(){if(norton instanceof NonlinearPropertyWire nonlinear)nonlinear.beginFrame();}
+    void forEachLeakage(Consumer<CurrentSourceWire> action) {
+        nonlinearGrounds.forEach(action);
+    }
     public boolean hasVoltageSource() { return voltage != null; }
     void reconnect(org.patryk3211.powergrid.electricity.sim.NetworkGraph graph, IElectricNode first, IElectricNode second) {
         if (voltage != null) throw new IllegalStateException("Cannot move an ideal source");
@@ -63,7 +69,7 @@ public final class LinearBranch {
     }
     public void remove() {
         norton.remove();
-        nonlinearGrounds.forEach(org.patryk3211.powergrid.electricity.sim.node.CurrentSourceWire::remove);
+        nonlinearGrounds.forEach(CurrentSourceWire::remove);
         if (voltage != null) voltage.remove();
     }
     public void remove(org.patryk3211.powergrid.electricity.sim.NetworkGraph graph) {

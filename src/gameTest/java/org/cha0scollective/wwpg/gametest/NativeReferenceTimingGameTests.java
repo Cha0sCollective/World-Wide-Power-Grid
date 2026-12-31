@@ -23,6 +23,8 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import org.cha0scollective.wwpg.bridge.Bridges;
+import org.cha0scollective.wwpg.mixin.ElectricalNetworkAccessor;
 import org.patryk3211.powergrid.collections.ModdedBlocks;
 import org.patryk3211.powergrid.electricity.wire.BlockWireEndpoint;
 import org.patryk3211.powergrid.electricity.wire.WireEntity;
@@ -272,6 +274,20 @@ public final class NativeReferenceTimingGameTests {
         });
         h.runAtTickTime(50, () -> setSupply(h, true, 0));
         h.runAtTickTime(90, () -> setSupply(h, true, -10));
+        if (!upstream()) h.runAtTickTime(125, () -> {
+            // Reversed diode leakage cannot replace the floating circuit's reference.
+            // Assert this even when a lucky pivot order preserves the transient.
+            var network = new BlockWireEndpoint(h.absolutePos(LOAD), 0).getNode(h.getLevel()).getNetwork();
+            var bridge = Bridges.get(h.getLevel());
+            h.assertTrue(!bridge.hasPhysicalReference(network)
+                    && bridge.physicalReferenceNetworks(java.util.List.of(network)).isEmpty(),
+                    "Diode leakage incorrectly established a physical earth");
+            var shunts = ((ElectricalNetworkAccessor) network).wwpg$wires().stream()
+                    .filter(w -> w.getNode1() == null || w.getNode2() == null)
+                    .map(w -> w.conductance()).sorted().toList();
+            h.assertTrue(shunts.equals(java.util.List.of(1e-12, 1000.0)),
+                    "Expected CEE 132 diode leakage and one floating reference, got " + shunts);
+        });
         h.runAtTickTime(130, () -> setSupply(h, true, 5));
         for (int tick = 16; tick <= 180; tick++) {
             final int at = tick;

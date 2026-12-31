@@ -98,6 +98,9 @@ public final class WorldBridge {
     private final Map<BranchKey, Branch> branches = new HashMap<>();
     private final Map<EndpointKey, CurrentSourceWire> grounds = new HashMap<>();
     private final Map<EndpointKey, CurrentSourceWire> references = new HashMap<>();
+    // PG counts every null-ended wire as earth. CEE diode gMin stamps are
+    // numerical leakage only and can disappear in roundoff during Newton updates.
+    private final Set<CurrentSourceWire> leakage = Collections.newSetFromMap(new IdentityHashMap<>());
     private final Map<EndpointKey, Integer> referencePriorities = new HashMap<>();
     private final Map<WindingKey, Winding> transformers = new HashMap<>();
     private Set<EndpointKey> isolated = Set.of();
@@ -486,6 +489,7 @@ public final class WorldBridge {
                     || changed.contains(entry.getKey().first()) || changed.contains(entry.getKey().second())) {
                 var network = entry.getValue().element.network();
                 entry.getValue().element.remove(world.globalGraph);
+                entry.getValue().element.forEachLeakage(leakage::remove);
                 world.scheduleIslandDiscovery(network);
                 stale.remove(); ++removed;
             }
@@ -517,6 +521,7 @@ public final class WorldBridge {
                 }
                 var network = world.prepareForConnection(a, b);
                 branch = new Branch(new LinearBranch(network, a, b, desired.properties, desired.voltageSource));
+                branch.element.forEachLeakage(leakage::add);
                 branches.put(key, branch); ++created;
             } else branch.element.update(desired.properties);
             branch.desired = desired;
@@ -748,12 +753,23 @@ public final class WorldBridge {
         transformers.values().forEach(w -> resultWindings.computeIfAbsent(w.element.network(), k -> new ArrayList<>()).add(w));
     }
 
-    private void selectReferences() {
-        var previousTopology = topologyState();
+    private Map<ElectricalNetwork, Integer> numericalGroundCounts() {
         var ownCounts = new IdentityHashMap<ElectricalNetwork, Integer>();
         references.values().forEach(g -> ownCounts.merge(g.getNode1().getNetwork(), 1, Integer::sum));
+        leakage.forEach(g -> ownCounts.merge(g.getNode1().getNetwork(), 1, Integer::sum));
+        return ownCounts;
+    }
+
+    private void selectReferences() {
+        var previousTopology = topologyState();
+        var ownCounts = numericalGroundCounts();
         var priorities = ((CircuitBuilderAccessor) builder).wwpg$groundPriorities();
         var regions = transformerReferenceIslands();
+        // A diode shunt also disables PG's automatic reference when no CEE
+        // device nominated a zero. Allow a fallback only on those networks.
+        Set<ElectricalNetwork> withLeakage = leakage.isEmpty() ? Set.of()
+                : Collections.newSetFromMap(new IdentityHashMap<>());
+        for (var wire : leakage) withLeakage.add(wire.getNode1().getNetwork());
         var dynamicOwners = new HashSet<String>();
         if (CeeCompatibility.modern()) for (var dynamic : dynamics)
             for (int ordinal : new int[]{dynamic.first, dynamic.second}) {
@@ -774,9 +790,10 @@ public final class WorldBridge {
             if (network == null || (region == null
                     ? ((ElectricalNetworkAccessor) network).wwpg$groundCount() > ownCounts.getOrDefault(network, 0)
                     : region.grounded)) continue;
-            if (region == null && !priorities.containsKey(n.ordinal)) continue;
+            boolean fallback = region == null && !priorities.containsKey(n.ordinal);
+            if (fallback && !withLeakage.contains(network)) continue;
             Object group = region == null ? network : region;
-            int rank = priorities.get(n.ordinal);
+            int rank = fallback ? Integer.MIN_VALUE : priorities.get(n.ordinal);
             ownerRanks.computeIfAbsent(group, ignored -> new HashMap<>()).merge(key.owner(), rank, Math::max);
             var old = best.get(group);
             // CEE's dfsAndGround uses priority, then the native node hash.
@@ -833,6 +850,7 @@ public final class WorldBridge {
         }
         var own = Collections.newSetFromMap(new IdentityHashMap<org.patryk3211.powergrid.electricity.sim.AbstractElectricWire, Boolean>());
         own.addAll(references.values());
+        own.addAll(leakage);
         var result = new IdentityHashMap<org.patryk3211.powergrid.electricity.sim.node.IElectricNode, ReferenceIslands.Region>();
         for (var network : networks) if (network != null)
             result.putAll(ReferenceIslands.partition(network, ((ElectricalNetworkAccessor) network).wwpg$wires(), own, windings));
@@ -840,14 +858,12 @@ public final class WorldBridge {
     }
     /** Preferred numerical anchors do not establish a shared physical earth. */
     public boolean hasPhysicalReference(ElectricalNetwork network) {
-        long preferred=references.values().stream().filter(wire->wire.getNode1().getNetwork()==network).count();
-        return ((ElectricalNetworkAccessor)network).wwpg$groundCount()>preferred;
+        return ((ElectricalNetworkAccessor) network).wwpg$groundCount() > numericalGroundCounts().getOrDefault(network, 0);
     }
 
     /** One snapshot for all networks, without rescanning every anchor per island. */
     public Set<ElectricalNetwork> physicalReferenceNetworks(Collection<ElectricalNetwork> networks) {
-        var ownCounts = new IdentityHashMap<ElectricalNetwork, Integer>();
-        references.values().forEach(wire -> ownCounts.merge(wire.getNode1().getNetwork(), 1, Integer::sum));
+        var ownCounts = numericalGroundCounts();
         var physical = Collections.newSetFromMap(new IdentityHashMap<ElectricalNetwork, Boolean>());
         for (var network : networks)
             if (((ElectricalNetworkAccessor) network).wwpg$groundCount() > ownCounts.getOrDefault(network, 0))

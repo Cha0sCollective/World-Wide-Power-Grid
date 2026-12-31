@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.17-dev.cee120.4 (unreleased)
+
+- Keep a stable voltage reference on floating circuits with CEE diodes. This
+  fixes a Linux Native failure that could leave a capacitor discharged after
+  the supply switched from reverse to forward bias.
+- Restore the level cache in the upstream test jar so its reference worlds
+  save cleanly when chunks unload.
+
 ## 0.2.17-dev.cee120.3 (unreleased)
 
 - Join the visible post on each physical half of a TFMG-CEE large switch. Only
