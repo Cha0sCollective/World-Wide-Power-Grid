@@ -209,6 +209,7 @@ public final class WorldBridge {
                     return false;
                 })
                 .filter(device -> {
+                    if (!org.cha0scollective.wwpg.compat.tfmg.TfmgCeeOwners.prepare(level, device.pos, device)) return false;
                     if (participatesInElectricalTick(device)) return true;
                     if (hasActiveMomentaryControl(device)) momentaryWithoutSolve.add(device);
                     return false;
@@ -218,7 +219,8 @@ public final class WorldBridge {
         deviceOwners.clear();
         for (var device : devices) {
             int firstNewNode = builder.allNodes().size();
-            ((TickingElectricalDevice) device).preTick(collector);
+            if (!org.cha0scollective.wwpg.compat.tfmg.TfmgCeeOwners.collectContact(level, device.pos, device, collector))
+                ((TickingElectricalDevice) device).preTick(collector);
             // Diagnostic ownership is reconstructed during preparation. These
             // positions never replace the endpoint's native persistent identity.
             for (int index = firstNewNode; index < builder.allNodes().size(); ++index) {
@@ -311,7 +313,8 @@ public final class WorldBridge {
     }
 
     private static boolean supportsUnloadedTick(SimulatedDevice device) {
-        if (device.getClass() != ElectricalPanelDevice.class) return UNLOADED_CEE_DEVICES.contains(device.getClass());
+        if (device.getClass() != ElectricalPanelDevice.class) return UNLOADED_CEE_DEVICES.contains(device.getClass())
+                || org.cha0scollective.wwpg.compat.tfmg.TfmgCeeOwners.savedModel(device);
 
         // CEE runs attachments together and initializes the whole panel once. Keep panels with
         // unknown callbacks on the loaded path so those callbacks initialize with their block present.
@@ -1089,10 +1092,12 @@ public final class WorldBridge {
         for (var device : devices) {
             if (!device.isValid()) continue;
             if (failedAdapterDevices.contains(device.pos)) {
+                org.cha0scollective.wwpg.compat.tfmg.TfmgCeeOwners.unavailable(level, device.pos, device);
                 tickMomentaryControlsWithoutSample(device);
                 continue;
             }
             if (pausedDevices.contains(device.pos)) {
+                org.cha0scollective.wwpg.compat.tfmg.TfmgCeeOwners.unavailable(level, device.pos, device);
                 if (!statefulDevices.contains(device.pos)) ((TickingElectricalDevice) device).postTick(pausedResults);
             } else ((TickingElectricalDevice) device).postTick(results);
         }

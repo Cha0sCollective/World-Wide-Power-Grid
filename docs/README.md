@@ -37,7 +37,9 @@ Windows/Linux and both solvers. Graphical acceptance is pending. Its
 [release record](../release/0.2.12-dev.cee120.1/README.md) preserves the exact
 source, artifact hashes, approved graphical exception and publication receipt.
 
-This branch develops **0.2.17-dev.cee120.1** for CEE 1.2.0-132. The previous `.3`
+This branch develops **0.2.17-dev.cee120.3** for CEE 1.2.0-132, with TFMG-CEE
+compatibility under separate validation. The published alpha above retains its
+original acceptance record. The previous `.3`
 [alpha prerelease](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.11-dev.cee120.3) has focused checks only. The
 [installation guide](INSTALL.md) lists the development requirements. The
 published [.8 alpha](../release/0.2.10-dev.cee120.8/README.md) is a historical
@@ -80,6 +82,7 @@ The combined Stationary Yard requires Pinout and CC:Tweaked and includes the ord
 | Submit a change | [Contributing](../CONTRIBUTING.md) |
 | Understand preserved behavior and intentional model differences | [Upstream behavior](UPSTREAM_BEHAVIOR.md) |
 | Review the isolated CEE 1.2 development port and its focused evidence | [CEE 1.2 readiness](developer/CEE_120_READINESS.md) |
+| Review the optional TFMG-CEE bridge and validation | [TFMG-CEE development](developer/TFMG_CEE_COMPATIBILITY.md) |
 | Understand API release requirements | [API release checks](API_RELEASE_CHECKS.md) and [completed API plan](EXTENSION_API_PLAN.md) |
 | Package and publish the five downloads with short notes | [Release process](RELEASING.md) |
 | Inspect a published release's files and test records | [Release records](../release/README.md) |

@@ -535,6 +535,7 @@
     }
   },
   "special_namespaces": {
+    "wwpg_tfmg": "opt-in TFMG-CEE 1.3.4-beta artifact: five real loads, PG hanging wires, empty/refill, healthy neighbors, owner replacement and mechanical switch contacts with both wire families; requires a separately supplied addon jar",
       "wwpg_transformer_logging": "focused real constructor logging: WWPG CEE/API ideal couplings quiet, foreign PG warnings preserved, constructor-failure scope cleanup",
       "wwpg_cee_transformer_reference": "focused CEE 132 stock node-reference parity: floating, physical earth takeover/removal, native PG bonding and isolated cascades on both solvers",
     "wwpg_cee_electrocution": "focused CEE 132 actual electrocution contact, bounded initialization, protected/insulated controls, rejected current and healthy-neighbor recovery; no graphical acceptance claim",

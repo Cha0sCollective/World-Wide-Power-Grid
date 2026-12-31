@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.2.17-dev.cee120.3 (unreleased)
+
+- Join the visible post on each physical half of a TFMG-CEE large switch. Only
+  the main arm controls its single contact; the secondary device adds no branch.
+- Retain only a verified scalar contact across unload, without keeping block
+  entities or worlds alive or forcing the companion chunk to load.
+
+## 0.2.17-dev.cee120.2 (unreleased)
+
+- Recognize the CEE edition of TFMG without activating Power Grid's incompatible
+  legacy TFMG bridge. Original TFMG keeps its existing bridge.
+- Bind TFMG-CEE devices to their current machine before preparing a solve, retain
+  cached passive models across chunk unload and clear unavailable machine readings.
+- Add a separate opt-in TFMG-CEE regression for PG wires, empty/refill recovery,
+  healthy neighboring loads and machine replacement.
+- Correct the TFMG-CEE large switch's reversed contact condition so its existing
+  resistive contact conducts with the arm closed and disconnects with the arm open.
+
 ## [0.2.17-dev.cee120.1](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.17-dev.cee120.1)
 
 - Integrate the 0.2.17 Modernized trough/panel lookup and chaseway/gear-cell

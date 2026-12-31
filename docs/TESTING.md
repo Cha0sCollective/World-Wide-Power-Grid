@@ -81,6 +81,13 @@ scale, render interpolation, panel covers, occlusion and live owner replacement.
 They do not establish client frame rate or full moving-factory electrical
 compatibility. Retain separate evidence for checks using the actual Sable mod.
 
+`wwpg_tfmg` is an opt-in TFMG-CEE artifact namespace. Its real PG-wired loads
+cover empty/refill recovery, healthy neighboring machines, block-entity
+replacement and mechanical switch contacts with CEE and PG wires. Supply the
+verified addon separately; the ordinary matrix does not
+install it. See [TFMG-CEE development](developer/TFMG_CEE_COMPATIBILITY.md) for
+the exact stack, input hashes, focused command and remaining boundaries.
+
 `wwpg_cee_electrocution` is an opt-in CEE 1.2.0-132 namespace. Its four focused
 checks use actual susceptible mobs on energized copper, dielectric protection,
 within-rating insulation, and deliberately rejected solves followed by recovery.

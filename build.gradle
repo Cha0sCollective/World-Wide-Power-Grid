@@ -218,6 +218,8 @@ tasks.named('processGameTestResources') {
         from('src/gameTest/resources/data/wwpg/structure/empty.nbt') { into "data/${namespace}/structure" }
     }
     from('src/gameTest/resources/data/wwpg_trains/structure/empty.nbt') { into 'data/wwpg_cee_baseline_train/structure' }
+    // Optional TFMG fixtures occupy up to 18 x 4 x 16 blocks and run together.
+    from('src/gameTest/resources/data/wwpg_circuit_regulator/structure/empty.nbt') { into 'data/wwpg_tfmg/structure' }
 }
 
 tasks.register('gameTestJar', Jar) {
