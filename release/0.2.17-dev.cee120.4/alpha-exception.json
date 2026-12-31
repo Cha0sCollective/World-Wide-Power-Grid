@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "scope": "cee120-0217-headless-alpha-4",
+  "wwpg_version": "0.2.17-dev.cee120.4",
+  "source_sha": "7e6697732140cf215d59df50c9fbf5c94f56b822",
+  "runtime_source_sha": "3eb5a341a260aa9a59d38eed50c9a20d89bf8c3b",
+  "runtime_sha256": "e4bae55764a4292bee74df65fd6136e4b4bd48ff7bd64fbe93af77fe424577d9",
+  "gametest_sha256": "49e0af11ace05d12e913dd306c63f4f742c013391feb49eba1a239e68bc49d43",
+  "owner_authorization": "those notes look good, i approve the headless-only alpha exception for this exact build, go ahead and publish 0.2.17-dev.cee120.4",
+  "full_headless_acceptance": true,
+  "full_graphical_acceptance": false,
+  "new_graphical_client_run": false,
+  "source_scope": {
+    "path": "alpha-publication-0217-4/source-scope.json",
+    "sha256": "e6d30447ca513025aec2a2f9522f200018c4ec041a68308151adfdc63b54508e",
+    "bytes": 211
+  },
+  "catalog": {
+    "path": "build/ci-v2/portable-continued/ubuntu-24.04-NATIVE-ADDONS-21.1.268/objects/28c51c25097ff48e52dda1db4d7b6cb448c5b9f4ea47665da481d41e1a95f180.json",
+    "sha256": "28c51c25097ff48e52dda1db4d7b6cb448c5b9f4ea47665da481d41e1a95f180",
+    "bytes": 17599
+  },
+  "presentation": {
+    "path": "alpha-review-0217-4/presentation.json",
+    "sha256": "9c2c2083302deb775c98172631e7e6d4a9d1f649abd6a0885e64fd8a2d89f739",
+    "bytes": 1523
+  },
+  "publication_checks": [
+    {
+      "path": "alpha-publication-0217-4/alpha-boundaries.log",
+      "sha256": "6ef2f5c81dc9e134444662c01fe89f6e4f61f297928b2aaf459fc51a656d18ba",
+      "bytes": 163
+    },
+    {
+      "path": "alpha-publication-0217-4/release-process.log",
+      "sha256": "a50d06f1996c86e3f38ef63be7f0849dfbc4a4a5df1b811708df43e5ce8fba54",
+      "bytes": 128
+    },
+    {
+      "path": "alpha-publication-0217-4/api-contracts.log",
+      "sha256": "cfee40730b3affdf81f9642582e0a2cdb3aed1f881dc6ab1c1134867e6a47802",
+      "bytes": 128
+    }
+  ],
+  "original_headless_run": 53007405808,
+  "retained_jobs": 244,
+  "continuation_run": 53013888166,
+  "continuation_jobs": 42,
+  "accepted_cohort_sha256": "2878ec353a01bbbed776cbc2bcf7d268ced523df5ca6eab2ec3b338d9fdd849f"
+}

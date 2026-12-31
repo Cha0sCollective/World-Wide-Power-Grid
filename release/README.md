@@ -8,7 +8,16 @@ Use the [installation guide](../docs/INSTALL.md) to choose the dependencies and
 world downloads for WWPG 0.2.17. This directory records what shipped and which
 checks passed.
 
-## CEE 1.2 alpha: 0.2.17-dev.cee120.1
+## CEE 1.2 alpha 0.2.17-dev.cee120.4
+
+[Downloads](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.17-dev.cee120.4) · [Release record](0.2.17-dev.cee120.4/README.md) · [Verified file list](0.2.17-dev.cee120.4/download-layout.json)
+
+Adds TFMG-CEE support and fixes Linux Native diode switching. All 286
+headless jobs passed across two runs. Separate TFMG-CEE checks passed
+on Native and Java. The owner approved a headless-only exception for this
+build. All five downloads were verified.
+
+## Historical CEE 1.2 alpha: 0.2.17-dev.cee120.1
 
 [Downloads](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.17-dev.cee120.1)
 · [Release record](0.2.17-dev.cee120.1/README.md)

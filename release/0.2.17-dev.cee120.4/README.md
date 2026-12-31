@@ -1,5 +1,12 @@
 # WWPG 0.2.17-dev.cee120.4 for CEE 1.2
 
+[GitHub prerelease](https://github.com/Cha0sCollective/World-Wide-Power-Grid/releases/tag/0.2.17-dev.cee120.4) · [Receipt](publication-receipt.json) · [Downloads and hashes](download-layout.json) · [Exception](alpha-exception.json)
+
+Published by `Cha0sArbiter`. All five public files were downloaded and
+verified against the staged SHA-256 values. The tag targets `7e6697732140cf215d59df50c9fbf5c94f56b822`.
+Only documentation, release records and publication tooling changed
+after gameplay acceptance. All 106 focused publication checks passed.
+
 [Approved notes](release-notes.md) · [Presentation](presentation.json) · [Acceptance history](acceptance-history.json)
 
 The owner approved publication and a headless-only alpha exception for
